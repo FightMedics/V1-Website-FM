@@ -9,7 +9,7 @@ evidenceChecked: 2026-12-05
 keyPoints:
   - "Professional fighters in California regained an average of 8.1% of body mass in MMA and 7.2% in boxing between the weigh-in and the bout."
   - "The best-supported reform is a minimum competition weight set before the season, introduced in US college wrestling after three deaths in 1997."
-  - "Moving the weigh-in has not been shown to help: an early weigh-in policy in MMA was followed by more fighters missing weight, and Japan's switch to day-before weigh-ins by no change in boxing deaths."
+  - "Moving the weigh-in has not been shown to help: an early weigh-in policy in MMA was followed by more fighters missing weight, and Japan's switch to day-before weigh-ins by no significant change in the rate of boxing deaths."
   - "Urine specific gravity misclassified 35% to 42% of athletes in studies that included rehydration or sauna dehydration."
   - "In large Californian data sets, each extra 1% of body mass regained went with a higher chance of winning, which raises fairness and safety questions."
 limitations: "Almost all fight-day data come from one American commission, and the wrestling evidence is before-and-after comparison without a control group. No study links any weigh-in rule to injury rates. Two documents, from the California commission and the Association of Ringside Physicians, were read only as web search extracts."
@@ -276,17 +276,17 @@ California is unusual in weighing professional fighters twice, once at the offic
 
 Almost everyone gains: 98% of the MMA fighters and 97.5% of the boxers were heavier on fight night than at the weigh-in [4,5]. The small UK study also measured the way down. The seven fighters lost an average of 5.6 kg, or 8% of their body mass, in the week before the weigh-in, and urine tests at the weigh-in classed all of them as dehydrated, three severely [6].
 
-The systematic review found that the time allowed for regaining weight ranged from 3 to 32 hours across studies, and that the amount regained depended on the sport, the competition format and the length of that window [2].
+The systematic review found that the time allowed for regaining weight ranged from 3 to 32 hours across studies, and that the amount regained appeared to be influenced by the sport, the competition format and the length of that window [2].
 
 ## The wrestling deaths and the reform that followed
 
 The strongest evidence for any weigh-in rule comes from American college wrestling, and it began with three deaths. Between 7 November and 9 December 1997, three previously healthy collegiate wrestlers in three different states died while cutting weight to qualify for competition. Each had restricted food and fluid, worn a vapour-proof suit under a tracksuit and exercised hard in a hot environment in the hours before the weigh-in. The cause was overheating brought on by dehydration [7].
 
-The National Collegiate Athletic Association (NCAA) responded with a weight certification programme. As described in a later review, every wrestler is assessed at the start of the season, while properly hydrated and with a hydration test to confirm it, and a minimum competition weight is set from their body fat and body weight. No wrestler may enter a weight class if reaching it would mean losing more than 1.5% of body weight a week [8]. The programme also brought weigh-ins to the mat side, close to the start of competition [9].
+The National Collegiate Athletic Association (NCAA) responded with a weight certification programme. As described in a later commentary, every wrestler is assessed at the start of the season, while properly hydrated and with a hydration test to confirm it, and a minimum competition weight is set from their body fat and body weight. No wrestler may enter a weight class if reaching it would mean losing more than 1.5% of body weight a week [8]. The programme also brought weigh-ins to the mat side, close to the start of competition [9].
 
 The before and after figures are striking. At the national championships before the reform, 668 wrestlers gained an average of 3.3 kg, or 4.9% of body mass, in the 20 hours or so between weigh-in and their first match [10]. In the six championships from 1999 to 2004, 811 wrestlers lost an average of 1.2 kg (1.7%) in the 20 hours before the weigh-in and regained 0.9 kg (1.3%) during the first day [9]. The authors concluded that the programme appeared effective in reducing unhealthy weight cutting [9].
 
-Two cautions apply. The comparison is with earlier studies, not with a control group measured at the same time. And the behaviour did not vanish. In a survey of 741 college wrestlers in the first autumn under the new rules, 40.2% said the rules had deterred extreme weight loss, yet 54.8% still fasted, 27.6% used saunas and 26.7% used rubber or plastic suits at least once a month [11].
+Two cautions apply. The comparison is with earlier studies, not with a control group measured at the same time. And the behaviour did not vanish. In a survey of 741 college wrestlers in the autumn of 1999, after the new rules had come in, 40.2% said the rules had deterred extreme weight loss, yet 54.8% still fasted, 27.6% used saunas and 26.7% used rubber or plastic suits at least once a month [11].
 
 A similar scheme for high school wrestlers in Wisconsin, which combined a minimum weight based on body fat with nutrition teaching, was followed by smaller cuts. Between surveys in 1990 and 1993 the most weight lost fell from 3.2 kg to 2.6 kg and the longest fast from 20.5 hours to 16.5 hours [12].
 
@@ -294,7 +294,7 @@ A similar scheme for high school wrestlers in Wisconsin, which combined a minimu
 
 If fighters regain weight in the gap, the obvious lever is the length of the gap. The evidence that moving it helps is weak in both directions.
 
-**Earlier weigh-ins.** Several North American commissions adopted an early weigh-in policy for professional MMA, which lengthens the gap before the fight. A study of weigh-in results from the two years around the change found that the share of fighters missing weight rose from 5.7% to 8.4%, and the average amount by which they missed rose from 1.3 kg to 1.8 kg [13]. The authors concluded that the policy had not changed the weight-cutting culture for the better [13].
+**Earlier weigh-ins.** Several North American commissions adopted an early weigh-in policy for professional MMA, which lengthens the gap before the fight. A study of weigh-in results from the two years around the change found that the share of fighters missing weight rose from 5.7% to 8.4%, and the average amount by which they missed rose from 1.3 kg to 1.8 kg [13]. The authors concluded that the policy did not appear to have changed the weight-cutting culture for the better [13].
 
 **Day-before weigh-ins.** Japan moved professional boxing weigh-ins from the day of the fight to the day before. An analysis of deaths from injuries in Japan Boxing Commission bouts, 38 in all since 1952, found no significant change in the fatality rate over the 5 or 10 years after the change compared with the same periods before it [14].
 
@@ -338,8 +338,8 @@ The Association of Ringside Physicians published a consensus statement on weight
 ## What this means for promoters and fighters
 
 - **The weigh-in figure is not the fighting weight.** Professionals typically regain 7% to 8% of body mass, and a sizeable minority regain more than 10% [4,5].
-- **A minimum weight set before the season is the best-supported reform.** It is the only approach followed by a measured fall in weight cutting, and even there the evidence is before and after, not a controlled trial [9,11].
-- **Changing the time of the weigh-in has not been shown to help.** Earlier weigh-ins were followed by more fighters missing weight, and day-before weigh-ins in Japan by no change in deaths [13,14].
+- **A minimum weight set before the season is the best-supported reform.** It is the only approach followed by a measured fall in weight cutting, although the college programme also moved weigh-ins to the mat side and the evidence is before and after, not a controlled trial [9,11].
+- **Changing the time of the weigh-in has not been shown to help.** Earlier weigh-ins were followed by more fighters missing weight, and day-before weigh-ins in Japan by no significant change in the rate of deaths [13,14].
 - **A urine test on the day is a weak gatekeeper.** It misclassifies too many athletes to carry a pass or fail decision alone [21,23].
 - **A fight-day weight check gives a promoter and doctor real information** about mismatches in size, even though no study shows it changes outcomes [3,17].
 
