@@ -7,11 +7,11 @@ audience: ["fighters", "coaches", "clinicians", "promoters"]
 publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
 keyPoints:
-  - "Cuts are the commonest injury in ringside records: 51% of injuries in a Nevada study of professional boxing, and between 36.7% and 59.4% across six MMA studies."
-  - "Most are around the eye. In Nevada commission reports, eyelid and eyebrow cuts made up 81% of eye injuries in boxing and 67% in MMA."
+  - "Cuts are the commonest injury in ringside records: 51% of injuries in a Nevada study of professional boxing, and between 36.7% and 59.4% in the competition data of a review of six MMA studies."
+  - "Cuts are the commonest injury around the eye. In Nevada commission reports, eyelid and eyebrow cuts made up 81% of eye injuries in boxing and 67% in MMA."
   - "After headguards were removed from elite amateur boxing, cuts rose from 60.5 to 320.4 per 1,000 hours of boxing, while stoppages for head blows fell."
   - "We found no trial of adrenaline, pressure or the enswell in fighters. The trial evidence for adrenaline on bleeding skin comes from skin graft surgery."
-  - "For simple cuts, glue and stitches leave similar scars. Glue is quicker and less painful, and about one extra wound in 25 comes apart."
+  - "For simple cuts, glue and stitches leave similar scars. Glue is quicker and less painful, and about one extra wound in 40 comes apart."
   - "In 2,663 emergency department patients, wounds closed more than 12 hours after injury were no more likely to become infected, and facial cuts had the lowest infection rates."
 limitations: "Injury figures come from ringside reports that seldom record how long or deep a cut was. No trial has tested any corner treatment in fighters, the closure and infection studies were run in emergency departments, and we could read the World Boxing handbook only as extracts returned by a web search."
 references:
@@ -185,7 +185,7 @@ references:
     type: systematic-review
 ---
 
-Blood on a fighter's face is the most familiar sight in combat sport and, going by ringside records, the most common injury. In professional boxing in Nevada between September 2001 and March 2003, facial lacerations made up 51% of all recorded injuries [1]. In mixed martial arts (MMA), a pooled review of six studies found that lacerations and abrasions were, overall, the most common type of injury, at between 36.7% and 59.4% of the total across its data sets [2].
+Blood on a fighter's face is the most familiar sight in combat sport and, going by ringside records, the most common injury. In professional boxing in Nevada between September 2001 and March 2003, facial lacerations made up 51% of all recorded injuries [1]. In mixed martial arts (MMA), a pooled review of six studies found that lacerations and abrasions were, overall, the most common type of injury, at between 36.7% and 59.4% of the total in its three competition data sets [2].
 
 Familiar does not mean well studied. How a cut is handled in the minute between rounds rests on custom and on rule books, with almost no research behind either. The trials that compare stitches, glue and tape were run in emergency departments, on people who were not about to be hit in the same place again.
 
@@ -210,7 +210,7 @@ One caution applies to all of these figures. They tell us that a cut was recorde
 
 ## Where cuts fall, and why they end fights
 
-Most cuts are around the eye. A study of Nevada Athletic Commission reports from 2000 to 2020 covered 1,539 injuries from 4,313 boxing contests and 1,442 injuries from 2,704 MMA contests [5]. Injuries to the eye region, which the authors defined as the eyeball, eyelid, eyebrow or the bony wall of the eye socket, made up 47.63% of boxing injuries and 25.59% of MMA injuries. Eyelid and eyebrow lacerations accounted for 81.31% of those eye injuries in boxing and 67.21% in MMA [5]. More rounds fought and losing the bout were both linked with eye and face injuries [5].
+Cuts are the commonest injury around the eye, and the eye region takes a large share of fight injuries. A study of Nevada Athletic Commission reports from 2000 to 2020 covered 1,539 injuries from 4,313 boxing contests and 1,442 injuries from 2,704 MMA contests [5]. Injuries to the eye region, which the authors defined as the eyeball, eyelid, eyebrow or the bony wall of the eye socket, made up 47.63% of boxing injuries and 25.59% of MMA injuries. Eyelid and eyebrow lacerations accounted for 81.31% of those eye injuries in boxing and 67.21% in MMA [5]. More rounds fought and losing the bout were both linked with eye and face injuries [5].
 
 The position matters more than the size. The same authors point out that a cut by the eye can obscure a fighter's vision, and they recommend that officials give serious consideration to stopping a bout when an injury around the eye reduces or blocks vision, giving large eyelid lacerations and haematomas (collections of blood under the skin) as examples [5]. They also note a weakness in their own data: the reports were written by ringside doctors who were not eye specialists [5].
 
@@ -218,7 +218,7 @@ When a doctor does stop an MMA fight, a cut is usually the reason. A study of 44
 
 ## What headguards change
 
-The clearest evidence that equipment affects cuts comes from amateur boxing, which removed headguards from elite men's competition in 2013. An observational study of international tournaments before and after the change found that stoppages for blows to the head fell once headguards came off, and that cuts rose notably [7].
+The clearest evidence that equipment affects cuts comes from amateur boxing, which removed headguards from elite men's competition in 2013. An observational study compared a competition boxed without headguards with other competitions boxed with them, and the world championships before and after the change, and found fewer stoppages for blows to the head without headguards and a notable increase in cuts [7].
 
 A 2025 review gives that study's numbers. With headguards there were 45 cuts, a rate of 60.5 per 1,000 hours of boxing. Without them there were 223, a rate of 320.4 per 1,000 hours, which is 5.3 times higher [8]. Over the same comparison, stoppages for head blows went from 43 (57.8 per 1,000 hours) with headguards to 23 (33 per 1,000 hours) without [8]. The review's authors describe a noticeable lack of evidence overall and count only two studies that have looked at headguards and cuts [8].
 
@@ -238,7 +238,7 @@ The cold metal press that corners hold against a swelling, known as an enswell, 
 
 Once the bout is over the question becomes how to close the wound. Here there are proper trials, with the caveat that none involved fighters.
 
-A Cochrane review pooled eight randomised trials that compared tissue adhesive (medical skin glue) with standard closure such as stitches or adhesive strips, for straight, low-tension cuts treated in emergency departments and primary care [13]. There was no significant difference in how the scars looked. Glue was less painful and quicker, saving 5.6 minutes on average [13]. Glued wounds were slightly more likely to reopen: one extra wound came apart for every 25 treated with glue, and the reviewers noted that no trial was large enough to compare complications properly [13].
+A Cochrane review with searches to October 2007 pooled eleven randomised trials that compared tissue adhesive (medical skin glue) with standard closure such as stitches or adhesive strips, for straight, low-tension cuts treated in emergency departments and primary care [13]. There was no significant difference in how the scars looked. Glue was less painful and quicker, saving 4.7 minutes on average [13]. Glued wounds were slightly more likely to reopen: about one extra wound came apart for every 40 treated with glue, with a wide margin of uncertainty [13].
 
 The type of thread appears to matter little. In the TORN Face trial in Cambridge, 200 adults with facial lacerations were randomised to absorbable or non-absorbable stitches [14]. Scar scores did not differ significantly. Early complications at one week were more common with the non-absorbable stitches, and there were no long-term differences [14].
 
@@ -250,7 +250,7 @@ For boxers, the governing body's rules narrow the choice. The World Boxing handb
 
 Fighters are often told a cut must be stitched within a few hours or it cannot be closed at all. The evidence does not support a fixed deadline.
 
-A prospective study followed 2,663 patients whose lacerations were treated in three emergency departments [16]. Overall, 69 wounds (2.6%) became infected. Cuts on the face did better than cuts elsewhere, with 9 infections in 783 wounds (1.1%), and the factors that raised the risk were diabetes, a wound on the lower limb, contamination and a length over 5 cm [16]. Wounds closed more than 12 hours after injury were no more likely to become infected than those closed sooner, although only 72 patients fell into the later group [16].
+A prospective study followed 2,663 patients whose lacerations were treated in three emergency departments [16]. Overall, 69 wounds (2.6%) became infected. Cuts on the face did better than cuts on the arms, hands, legs and feet, with 9 infections among 792 wounds (1.1%), and the factors that raised the risk were diabetes, a wound on the lower limb, contamination and a length over 5 cm [16]. Wounds closed more than 12 hours after injury were no more likely to become infected than those closed sooner, although only 72 patients fell into the later group [16].
 
 A separate Cochrane review looked for trials comparing immediate closure with delayed closure of wounds seen within 24 hours. It found none, and concluded that there is no systematic evidence to guide the timing [17].
 
@@ -262,7 +262,7 @@ A few practical points follow from the evidence, with the limits already describ
 
 - **Expect cuts on any card.** They are the commonest recorded injury in professional boxing and MMA [1,2], so the medical plan should say who assesses them, where they are closed and with what.
 - **Vision decides more than blood.** A small cut on the eyelid that blocks sight can matter more than a longer one on the forehead, and the published advice is to think seriously about stopping when vision is reduced or obscured [5].
-- **Corner methods are custom, not tested treatment.** Nobody has trialled adrenaline, pressure or the enswell in fighters [11,12].
+- **Corner methods are custom, not tested treatment.** We found no trial of adrenaline, pressure or the enswell in fighters [11,12].
 - **Glue, strips and stitches give similar scars** for simple, straight cuts, with glue quicker and a little more likely to come apart [13].
 - **A few hours' delay is not known to raise infection risk** for a clean facial cut [16,17].
 - **Headguards in sparring reduce cuts**, which matters most in the weeks before a bout [9].

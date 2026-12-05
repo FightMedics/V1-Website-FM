@@ -8,11 +8,11 @@ publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
 keyPoints:
   - "There is no systematic review of injury rates in Muay Thai or kickboxing, and published figures differ more than tenfold depending on who records the injuries."
-  - "Ringside records put the head first, at 52% to 58% of injuries. When fighters are asked a week later, 70% of Muay Thai injuries are to the legs."
+  - "Ringside records put the head first, at 49% to 58% of injuries. When fighters are asked a week later, 70% of Muay Thai injuries are to the legs."
   - "Doctors' ringside records missed 78% of the injuries that went on to cost training time in a Western Australian comparison."
   - "Concussion is under-recorded: Nevada records show one concussion among 380 injuries, although about four in ten contests ended by knockout or technical knockout."
   - "About three-quarters of cuts in one fighter survey came from elbows. Shin pads and headguards were not linked with fewer injuries once other factors were allowed for."
-limitations: "The evidence is a handful of studies using different definitions, mostly regulator records or self-reported surveys. None reports injury severity in objective terms, three were read in abstract only, and there is no published UK regulator data."
+limitations: "The evidence is a handful of studies using different definitions, mostly regulator records or self-reported surveys. The kickboxing studies based on regulator records do not report injury severity in objective terms, at least six of the sixteen sources were read in abstract only, and there is no published UK regulator data."
 references:
   - id: 1
     authors: "Lystad RP"
@@ -103,7 +103,7 @@ references:
     pmid: "40925822"
     doi: "10.1016/j.jsams.2025.08.018"
     url: "https://pubmed.ncbi.nlm.nih.gov/40925822/"
-    type: cohort-study
+    type: cross-sectional-study
   - id: 10
     authors: "Strotmeyer S Jr, Coben JH, Fabio A, et al."
     title: "Epidemiology of Muay Thai fight-related injuries"
@@ -176,7 +176,7 @@ references:
     type: cross-sectional-study
 ---
 
-Muay Thai and kickboxing add kicks, and in Muay Thai knees, elbows and the clinch, to the punches of boxing. Rule sets vary a great deal between promotions, from padded amateur bouts in headguards and shin pads to professional fights with bare shins and elbows [1]. Anyone planning medical cover for a show, or deciding whether to step up from sparring to a first fight, would like a simple answer to the question of how often fighters are hurt.
+Muay Thai and kickboxing add kicks, and in Muay Thai knees, elbows and the clinch, to the punches of boxing. Rule sets vary a great deal between contests: some allow clinch fighting, knees or elbows, and headguards and padded kick-boots are often compulsory for amateurs [1]. Anyone planning medical cover for a show, or deciding whether to step up from sparring to a first fight, would like a simple answer to the question of how often fighters are hurt.
 
 The research does not offer one. We found no systematic review of injury rates in either sport. What exists is a small set of studies, each counting in its own way, whose headline figures differ by more than tenfold. An Australian team writing in 2025 could identify only five earlier studies of Muay Thai injuries [2].
 
@@ -196,7 +196,7 @@ The biggest difference between studies is who does the counting.
 | Bell 2026 [7] | Medical team at the 2024 British amateur Muay Thai championships | 31.2 injuries per 100 bout exposures |
 | Doherty 2025 [2] | Fighters themselves, by questionnaire seven days after 26 events in Western Australia | 136.8 injuries per 100 athlete exposures in Muay Thai |
 
-The last figure is more than ten times the first, and the reason is method more than danger. Regulator records hold what a ringside doctor chose to write down. The Nevada study had no strict definition of an injury, left recording to the doctor's discretion and, by its author's own account, probably missed minor injuries [1]. The Western Australian study asked every fighter a week later to list every health problem, however small, following the recording methods recommended by the International Olympic Committee [2,8].
+The last figure is more than ten times the first, and the reason is method more than danger. Regulator records hold what a ringside doctor chose to write down. The Nevada study had no strict definition of an injury, left recording to the doctor's discretion and, by its author's own account, probably missed minor injuries [1]. The Western Australian study invited adult fighters to list every health problem, however small, a week after their bout, following the recording methods recommended by the International Olympic Committee, and 38% of the potential participants took part [2,8].
 
 The same Australian team then put the two methods side by side. Across 29 events, 39% of fighters' questionnaires reported an injury, while doctors had recorded an injury or note for 10% [9]. The two sources agreed in only 15% of cases, and the doctors' records missed 78% of the injuries that went on to cost training time [9]. We read that comparison in abstract only.
 
@@ -206,13 +206,13 @@ The British championship study shows the same effect inside one data set. Its ra
 
 Records made at ringside put the head first. In Victoria, the head, neck and face took 52.5% of recorded injuries and the legs 39.8%. The most common specific sites were the lower leg (23.3%), the face (19.4%) and the brain (17.2%, recorded as intracranial injury), and more than 64% of all injuries were superficial bruises or cuts [3]. In Nevada the head accounted for 57.8% and the legs for 26.1% of the injuries that had a location recorded, although nearly half of the entries gave no location at all [1]. At the British amateur championships the head took 48.9% [7].
 
-Ask the fighters and the picture turns upside down. In Western Australia, 70.4% of the injuries reported by Muay Thai fighters were to the legs, mostly the thigh, lower leg and knee, and only 10.4% were to the head. The commonest diagnosis was a superficial bruise [2]. MMA fighters in the same study, asked the same questions, reported 34.8% of their injuries in the legs [2]. In an online survey of 195 Muay Thai fighters from the UK and North America, 55.4% said they had been injured in their most recent fight, and just over half of those injuries were to the legs [10]. An older UK study that interviewed 152 people at gyms and competitions also found the legs were the most commonly injured region at every level, from beginner to professional [11].
+Ask the fighters and the picture turns upside down. In Western Australia, 70.4% of the injuries reported by Muay Thai fighters were to the legs, mostly the thigh, lower leg and knee, and only 10.4% were to the head. The commonest diagnosis was a superficial bruise [2]. MMA fighters in the same study, asked the same questions, reported 34.8% of their injuries in the legs [2]. In an online survey of 195 Muay Thai fighters from the UK and North America, 55.4% said they had been injured in their most recent fight, and just over half of those injuries were to the legs [10]. An older study that interviewed 152 people at gyms and competitions in the UK and at a gala in Holland about injuries from training and practice also found the legs were the most commonly injured region at every level, from beginner to professional [11].
 
 The likeliest explanation is that both are true. A bruised shin or a dead leg from a low kick rarely stops a fight or sends a fighter to the doctor's table, so it never reaches the record. The authors of the fighter survey suggest that knocks to the leg are accepted as normal and that shin pads may hide them, while a blow to the head is plain for the referee and doctor to see [10].
 
 ## Head injuries and stoppages
 
-Head injury is the main reason these bouts are stopped on medical grounds. In the 74 amateur kickboxing matches watched by one ringside doctor, 23 were stopped for injury, and 15 of those 23 (65.2%) were for a traumatic brain injury, more than every other cause put together [5].
+In one ringside study of amateur kickboxing, head injury was the main reason bouts were stopped on medical grounds. In the 74 amateur kickboxing matches watched by one ringside doctor, 23 were stopped for injury, and 15 of those 23 (65.2%) were for a traumatic brain injury, more than every other cause put together [5].
 
 Recorded concussion figures are almost certainly too low. In the Nevada records about four in ten contests ended by knockout or technical knockout, yet only a single concussion appears among 380 injuries. The author says there is good reason to believe concussion was significantly under-reported [1]. The fighter survey used a pain-based definition of injury, which its authors accept may also have missed concussions. It recorded six, five of them in professionals, and all six ended the fight [10].
 
@@ -262,4 +262,4 @@ Training has been studied even less than competition. A Swiss survey of 419 peop
 
 ## What we still do not know
 
-No study in either sport reports how severe the injuries were in objective terms, a gap the Nevada author points out [1]. There is no published injury data from a UK regulator, no long-term follow-up of fighters, and nothing reliable on training. The Australian team has called for a combat sports consensus on how injuries should be recorded, so that future studies can be compared [2]. Until then, each figure in this article is best read alongside the method that produced it.
+The Nevada author noted in 2015 that no kickboxing study up to that point had reported how severe the injuries were in objective terms [1]. There is no published injury data from a UK regulator, no long-term follow-up of fighters, and nothing reliable on training. The Australian team has called for a combat sports consensus on how injuries should be recorded, so that future studies can be compared [2]. Until then, each figure in this article is best read alongside the method that produced it.

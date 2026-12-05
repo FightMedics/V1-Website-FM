@@ -9,11 +9,11 @@ evidenceChecked: 2026-12-05
 keyPoints:
   - "Doctors beside the mat at eight Hawaii tournaments recorded 9.2 injuries per 1,000 match participations, far below published rates for striking sports."
   - "Training is where most injuries happen: 89% in one survey of 881 practitioners, and four in five of those were in sparring."
-  - "The knee is the most commonly injured joint in training surveys, at about a quarter of injuries. In one large tournament series the elbow led, mostly from arm bars, while in another the knee and elbow were level."
+  - "The knee is the most commonly injured joint in the large surveys of people who train, at about a quarter of injuries in two of them. In one large tournament series the elbow led, mostly from arm bars, while in another the knee and elbow were level."
   - "Submission holds cause about 28% to 30% of injuries. Takedowns and guard passing account for most of the rest."
   - "Where heel hooks were legal, exposed competitors had 12 times the knee injury rate, but the estimate is very imprecise."
-  - "Serious harm from chokes is rare but documented: a review found 40 published cases of injury to the neck arteries in martial arts over 60 years."
-limitations: "Nearly all of the evidence is from questionnaires that rely on memory and attract people who have been injured. Only two studies had clinicians record injuries as they happened, both at tournaments. One key study on heel hooks was read in abstract only."
+  - "Serious harm from chokes is rare but documented: a review found 40 published cases of injury to the neck arteries in martial arts over 60 years, 19 of them caused by chokeholds."
+limitations: "Nearly all of the evidence is from questionnaires that rely on memory and attract people who have been injured. Only a few studies had clinicians record injuries as they happened, all of them at tournaments. One key study on heel hooks was read in abstract only."
 references:
   - id: 1
     authors: "Scoggin JF 3rd, Brusovanik G, Izuka BH, et al."
@@ -169,7 +169,7 @@ references:
 
 Brazilian jiu-jitsu (BJJ) and submission grappling have no punches or kicks. Matches are won by controlling an opponent on the ground and applying a joint lock or a choke until they tap. That has given the sport a reputation as the safe corner of combat sports.
 
-The reputation is half right. Injuries recorded by doctors at tournaments are few compared with striking sports [1]. Surveys of people who train tell a different story, in which most practitioners pick up at least one injury a year and most of it happens in ordinary sparring [2,3].
+The reputation is half right. Injuries recorded by doctors at tournaments are few compared with striking sports [1]. Surveys of people who train tell a different story, in which most practitioners pick up at least one injury a year [2] and most of it happens in ordinary sparring [2,3].
 
 This article goes through the competition figures, the training figures, which joints are hurt and by what, the rarer problems linked to chokes, and who seems most at risk. Almost all of the evidence comes from questionnaires, and we point out where that weakens it.
 
@@ -259,7 +259,7 @@ One way to square these is that experienced grapplers are hurt less often per ho
 
 Nothing has yet been shown to prevent injury. In the international survey, athletes who reported strength training, mobility work, or attention to diet and sleep had no fewer injuries than those who did not [3]. A 2024 review found only seven studies to include, with 2,847 practitioners in total, and every one was a questionnaire given at a single point in time [15].
 
-Children appear to be injured less often in competition. In Hawaii the rate was 4.1 per 1,000 match participations for competitors aged 15 or younger and 10.8 for those aged 16 and over [1]. In the emergency department data, under-18s made up 29.5% of BJJ visits and had more fractures and more falls than adults [10]. Those are counts of hospital visits, and without knowing how many children train they say nothing about the risk to any one child.
+Children appear to be injured less often in competition. In Hawaii the rate was 4.1 per 1,000 match participations for competitors aged 15 or younger and 10.8 for those aged 16 and over [1]. In the emergency department data, under-18s made up 29.5% of BJJ visits, and a larger share of their visits than of adult visits involved a fracture or a fall [10]. Those are counts of hospital visits, and without knowing how many children train they say nothing about the risk to any one child.
 
 ## What this means for clubs and events
 
