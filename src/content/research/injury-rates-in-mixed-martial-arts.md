@@ -217,7 +217,7 @@ The most consistent finding is that the loser gets hurt. Pooled across studies, 
 
 ### Bout length
 
-Longer fights mean more injuries per fighter. In the 2014 review's tabulation, each extra round raised the odds of injury in the first Nevada study (odds ratio 1.44) and each extra minute did so in the second (1.04) [1]. McClain found the same for number of rounds [5]. Bouts that went to a decision produced twice as many injuries per fighter as submissions but fewer per minute fought (rate ratio 0.57), a finding from a single dataset [1].
+In the Nevada data, longer fights meant more injuries per fighter. In the 2014 review's tabulation, each extra round raised the odds of injury in the first Nevada study (odds ratio 1.44) and each extra minute did so in the second (1.04) [1]. McClain found the same for number of rounds [5]. Not every dataset agrees: in Calgary, bout length was not significantly associated with injury after adjustment [6], and a United States series found no significant difference between bouts that ended in a decision and those that ended another way [8]. Bouts that went to a decision produced twice as many injuries per fighter as submissions but fewer per minute fought (rate ratio 0.57), a finding from a single dataset [1].
 
 ### Weight, age, level and sex
 

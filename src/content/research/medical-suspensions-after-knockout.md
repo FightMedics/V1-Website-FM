@@ -11,7 +11,7 @@ keyPoints:
   - "These periods are expert consensus built on existing commission practice; we found no study comparing one suspension length with another in fighters."
   - "Across studies of sport-related concussion, athletes are on average symptom free at about two weeks and back in sport at about three, but in one large cohort 15% were still not fully cleared at a month."
   - "Loss of consciousness, which several suspension scales are graded on, is a weak predictor of recovery time; the severity of early symptoms is a better one."
-  - "An expired suspension is not proof of recovery: both the ringside physicians' guidance and British professional boxing rules require a doctor's clearance before a return."
+  - "An expired suspension is not proof of recovery: the ringside physicians' guidance recommends, and British professional boxing rules require, a doctor's clearance before a return."
 limitations: "Studies of concussion recovery in fighters are scarce, so timelines are borrowed from sport in general, mostly from North America. We found no study testing whether any suspension length reduces harm in fighters."
 references:
   - id: 1
@@ -203,7 +203,7 @@ That is a defensible judgement, but it is not a measurement. The PubMed searches
 
 ## How long recovery takes in sport generally
 
-Because studies in fighters are lacking, recovery times have to be borrowed from sport in general [1]. The current international consensus statement on concussion in sport, from the 2022 Amsterdam conference, was informed by ten systematic reviews [5]. A systematic review and meta-analysis published in the same journal that year pooled 278 studies, 92.8% of them from North America. The mean time until athletes were free of symptoms was 14.0 days, and the mean time to return to sport was 19.8 days. Results varied widely between studies, and only 7.9% were judged to be high quality [6].
+Because studies in fighters are lacking, recovery times have to be borrowed from sport in general [1]. The current international consensus statement on concussion in sport, from the 2022 Amsterdam conference, was informed by ten systematic reviews [5]. A systematic review and meta-analysis published alongside it in 2023 included 278 studies, 92.8% of them from North America. The mean time until athletes were free of symptoms was 14.0 days, and the mean time to return to sport was 19.8 days. Results varied widely between studies, and only 7.9% were judged to be high quality [6].
 
 Averages hide the tail. In a prospective study of 34,709 American college athletes, 1,751 were concussed. The median time to full clearance was 12.8 days, but it took until one month after injury for 85% to be cleared for unrestricted sport, which leaves 15% who were not [7].
 
@@ -245,12 +245,12 @@ What clearance should consist of is not settled either. The ARP recommends basel
 
 ## What this means in practice
 
-For promoters and matchmakers, the date on a suspension is the earliest a fighter could be eligible. Under both the ARP recommendations and the British professional boxing rule, a fighter coming off a stoppage needs a doctor's clearance as well as an expired suspension [1,2]. It makes sense to ask for that clearance in writing before a bout is agreed, and to think hard before matching anyone with a recent run of stoppage losses [14].
+For promoters and matchmakers, the date on a suspension is the earliest a fighter could be eligible. Under both the ARP recommendations and the British professional boxing rule, a fighter who has been knocked out or stopped because of blows to the head needs a doctor's clearance as well as an expired suspension [1,2]. It makes sense to ask for that clearance in writing before a bout is agreed, and to think hard before matching anyone with a recent run of stoppage losses [14].
 
-For coaches, the ARP's recommended suspension covers sparring as well as competition. Non-contact work can restart if symptoms are improving and builds up in stages, with sparring last. A fighter who still has symptoms after 10 days should be seen by a doctor [1].
+For coaches, the ARP's recommended suspension covers sparring as well as competition. After at least a week, non-contact work can restart if symptoms are improving, and it builds up in stages with sparring last. A fighter who still has symptoms after 10 days should be seen by a doctor [1].
 
 For fighters, a suspension measured in days is a minimum that assumes an uncomplicated recovery. Symptoms that persist, or that come back with training, are a reason to get assessed by a doctor. The clearance examination only works if the fighter tells the doctor the truth, and survey data suggest a fair number do not [15].
 
-For ringside clinicians, the evidence supports recording any loss of consciousness and, above all, the symptoms and signs at ringside and at a repeat check in a quiet room, then writing the clearance condition on the same form as the suspension [1,8]. Red-flag signs such as a Glasgow Coma Scale score (a bedside measure of consciousness) below 15, more than one episode of vomiting or a seizure call for emergency transfer to hospital [1].
+For ringside clinicians, the evidence supports recording any loss of consciousness and, above all, the symptoms and signs at ringside and at a repeat check in a quiet room [1,8]. Writing the clearance condition on the same form as the suspension is a practical suggestion of ours and is not set out in either source. Red-flag signs such as a Glasgow Coma Scale score (a bedside measure of consciousness) below 15, more than one episode of vomiting or a seizure call for emergency transfer to hospital [1].
 
 At FightMedics events every fighter has a post-fight check, and those who need time out leave with a written suspension and a return-to-training plan.

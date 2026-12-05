@@ -185,7 +185,7 @@ references:
     type: systematic-review
 ---
 
-Blood on a fighter's face is the most familiar sight in combat sport and, going by ringside records, the most common injury. In professional boxing in Nevada between September 2001 and March 2003, facial lacerations made up 51% of all recorded injuries [1]. In mixed martial arts (MMA), a pooled review of six studies found lacerations were the most frequent type of injury in every data set, at between 36.7% and 59.4% of the total [2].
+Blood on a fighter's face is the most familiar sight in combat sport and, going by ringside records, the most common injury. In professional boxing in Nevada between September 2001 and March 2003, facial lacerations made up 51% of all recorded injuries [1]. In mixed martial arts (MMA), a pooled review of six studies found that lacerations and abrasions were, overall, the most common type of injury, at between 36.7% and 59.4% of the total across its data sets [2].
 
 Familiar does not mean well studied. How a cut is handled in the minute between rounds rests on custom and on rule books, with almost no research behind either. The trials that compare stitches, glue and tape were run in emergency departments, on people who were not about to be hit in the same place again.
 
@@ -204,7 +204,7 @@ Four sources give a sense of scale. Each counts injuries written down by the rin
 
 In the Nevada boxing records the next most common injuries were to the hand (17%), the eye (14%) and the nose (5%), and the authors summed up their findings by saying that superficial facial lacerations were the most common injury reported [1]. In the MMA review the head was the most commonly injured region, taking between 66.8% and 78.0% of injuries [2].
 
-Professionals are cut more often than amateurs. In the Wisconsin and Arizona MMA records, lacerations were 39% of injuries to professionals (76 of 197) and 23% of injuries to amateurs (46 of 204), while amateurs had more bruises and swellings [3]. The authors suggested longer professional bouts and the fact that professionals may use elbow strikes as possible explanations, and said plainly that the reasons were unclear [3]. In amateur boxing the commonest competition injury was a contusion (a bruise), at a median of 35%, ahead of cuts and grazes [4].
+Professionals are cut more often than amateurs. In the Wisconsin and Arizona MMA records, lacerations were 39% of injuries to professionals (76 of 197) and 23% of injuries to amateurs (46 of 204), while amateurs had more bruises and swellings [3]. The authors said plainly that the reasons for that difference were unclear. They noted that earlier studies had put the higher overall injury rate in professional fights down to longer bouts and the use of elbow strikes [3]. In amateur boxing the commonest competition injury was a contusion (a bruise), at a median of 35%, ahead of cuts and grazes [4].
 
 One caution applies to all of these figures. They tell us that a cut was recorded and say little about how long or deep it was. The MMA review noted that none of its six studies reported injury severity [2].
 

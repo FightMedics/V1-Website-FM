@@ -11,7 +11,7 @@ keyPoints:
   - "In other sports, visible signs such as staggering or a blank look are specific but not sensitive, and almost a quarter of diagnosed concussions showed no visible sign at all."
   - "In a study of the SCAT5 in 140 MMA fighters, only the symptom scores separated those who were knocked out or stopped from the rest, and close to half of the others still crossed a test threshold."
   - "Hard exercise and weight cutting worsen symptom and balance scores in athletes with no head injury, and about one in five professional fighters in one survey said they had hidden head injury symptoms from medical providers."
-  - "The few studies of sideline tests in fighters are small and mostly used a knockout or stoppage as a stand-in for diagnosed concussion, so test scores can support a doctor's judgement but cannot replace it."
+  - "The few studies of sideline tests in fighters are small, and some used a knockout, a stoppage or head trauma in the fight as a stand-in for diagnosed concussion, so test scores can support a doctor's judgement but cannot replace it."
 limitations: "Evidence specific to combat sports is limited to one consensus statement built largely on expert opinion and a handful of small studies, mostly in male MMA fighters and amateur boxers. The figures on visible signs, exertion and delayed symptoms come from other sports or from young athletes and may not transfer to the ring or cage."
 references:
   - id: 1
@@ -237,7 +237,7 @@ Baselines add a complication. When 40 active male combat sport athletes took the
 
 Every tool above is used on someone who has just fought and may have cut weight to do so.
 
-Exertion alone shifts the scores. In 698 professional rugby players tested at rest and after 30 minutes of hard cycling, exercise increased symptom reporting, lowered concentration scores and raised balance errors [14]. In the MMA study the SCAT5 had a specificity of 53%, so close to half of fighters with no KO or TKO still crossed one of its thresholds [10]. Whether that reflects the ordinary toll of a fight or concussions nobody recognised, the study cannot say.
+Exertion alone shifts the scores. In 698 professional rugby players tested at rest and after 30 minutes of hard cycling, exercise raised balance errors, and in the players who did the exercise test first it also increased symptom reporting and lowered concentration scores [14]. In the MMA study the SCAT5 had a specificity of 53%, so close to half of fighters with no KO or TKO still crossed one of its thresholds [10]. Whether that reflects the ordinary toll of a fight or concussions nobody recognised, the study cannot say.
 
 Dehydration pushes the same way. Thirty-two healthy collegiate wrestlers were tested at a preseason baseline and again once they had begun cutting weight. With no head injury, they scored worse on the SCAT2, reported more symptoms and, after practice, made more balance errors [15]. No equivalent study in boxers or MMA fighters was found for this article.
 

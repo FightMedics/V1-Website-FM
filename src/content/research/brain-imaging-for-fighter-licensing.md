@@ -201,7 +201,7 @@ This is a consensus statement, the considered view of experienced ringside docto
 
 ## MRI and CT answer different questions
 
-The direct comparison in fighters is old and small, but its direction is clear. In a 1990 report, 21 amateur and professional boxers referred for assessment had both scans. MRI missed nothing that CT showed. It also found a subdural haematoma, white matter changes and a focal contusion (a bruise on the brain) that CT had not shown, and three equivocal CT findings proved to be artefacts. The authors concluded that MRI was the test of choice [4].
+The direct comparison in fighters is old and small, but its direction is clear. In a 1990 report, 21 amateur and professional boxers referred for assessment had both scans. MRI missed nothing that CT showed. It also found a subdural haematoma, white matter changes and a focal contusion (a bruise on the brain) that CT had not shown, and three equivocal CT findings proved to be artefacts. The authors concluded that MRI appeared to be the test of choice [4].
 
 CT still finds things. Among 338 active professional boxers scanned with CT, 25 (7%) had an abnormal result: brain atrophy (shrinkage) in 22 and focal lesions consistent with old injury in three [5]. Its real place is the emergency. It is the scan the ARP recommends for a fighter with red flag signs on the night [1].
 
@@ -257,7 +257,7 @@ Direct evidence on scanning knocked-out fighters is thin. The one study identifi
 
 No study identified here shows that licensing scans reduce deaths or chronic brain injury. The three-year interval and the age threshold of 40 are consensus positions [1].
 
-The meaning of an isolated cavum remains contested: the British authors opened their paper by acknowledging the controversy [3], and the later review could not say what it predicts [9].
+The meaning of an isolated cavum remains contested: the authors opened their paper by acknowledging the controversy [3], and the later review could not say what it predicts [9].
 
 The people studied are a narrow group. In the 476-fighter cohort only 36 were women [8]. Results for boxers, MMA fighters and martial artists analysed separately were similar to the whole group in the 499-fighter study [7], but none of the studies here reports kickboxing or Muay Thai on its own, and the controlled amateur data amount to two small MRI studies in boxers [10,11].
 

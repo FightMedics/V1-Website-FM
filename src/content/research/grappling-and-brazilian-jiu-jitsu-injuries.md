@@ -9,7 +9,7 @@ evidenceChecked: 2026-12-05
 keyPoints:
   - "Doctors beside the mat at eight Hawaii tournaments recorded 9.2 injuries per 1,000 match participations, far below published rates for striking sports."
   - "Training is where most injuries happen: 89% in one survey of 881 practitioners, and four in five of those were in sparring."
-  - "The knee is the most commonly injured joint in training surveys, at about a quarter of injuries. In competition the elbow leads, mostly from arm bars."
+  - "The knee is the most commonly injured joint in training surveys, at about a quarter of injuries. In one large tournament series the elbow led, mostly from arm bars, while in another the knee and elbow were level."
   - "Submission holds cause about 28% to 30% of injuries. Takedowns and guard passing account for most of the rest."
   - "Where heel hooks were legal, exposed competitors had 12 times the knee injury rate, but the estimate is very imprecise."
   - "Serious harm from chokes is rare but documented: a review found 40 published cases of injury to the neck arteries in martial arts over 60 years."
@@ -169,7 +169,7 @@ references:
 
 Brazilian jiu-jitsu (BJJ) and submission grappling have no punches or kicks. Matches are won by controlling an opponent on the ground and applying a joint lock or a choke until they tap. That has given the sport a reputation as the safe corner of combat sports.
 
-The reputation is half right. Injuries recorded by doctors at tournaments are few compared with striking sports [1]. Surveys of people who train tell a different story, in which most practitioners pick up at least one injury a year and nearly all of it happens in ordinary sparring [2,3].
+The reputation is half right. Injuries recorded by doctors at tournaments are few compared with striking sports [1]. Surveys of people who train tell a different story, in which most practitioners pick up at least one injury a year and most of it happens in ordinary sparring [2,3].
 
 This article goes through the competition figures, the training figures, which joints are hurt and by what, the rarer problems linked to chokes, and who seems most at risk. Almost all of the evidence comes from questionnaires, and we point out where that weakens it.
 

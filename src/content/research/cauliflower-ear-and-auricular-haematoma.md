@@ -9,10 +9,10 @@ evidenceChecked: 2026-12-04
 keyPoints:
   - "A Cochrane review, last searched in 2011, found no study good enough to show which way of draining and compressing an ear haematoma works best."
   - "Published prevalence figures run from 39% of US collegiate wrestlers to 84% of elite Finnish male wrestlers and judoka, but we found no figure for MMA fighters or Brazilian jiu-jitsu players."
-  - "Small retrospective hospital series disagree on technique: two US series favoured stitching the ear flat over needle drainage or a bolster dressing, while a UK study across 11 hospitals found no difference."
+  - "Small retrospective case series disagree on technique: two US series favoured stitching the ear flat over needle drainage or a bolster dressing, while a UK study across 11 hospitals found no difference."
   - "In a 1989 survey of 537 US collegiate wrestlers, ear haematoma was reported at a rate of 26% with headgear and 52% without, which points to partial protection only."
   - "Tehran wrestlers with cauliflower ears had more hearing loss on testing than club-mates without, but the study could not show that the deformity was the cause."
-limitations: "There are no randomised trials of any treatment. Almost everything known comes from questionnaires, photograph studies and small retrospective hospital series, mostly in wrestlers and judoka, and several of the papers could be read only in abstract."
+limitations: "There are no randomised trials of any treatment. Almost everything known comes from questionnaires, photograph studies and small retrospective case series, mostly in wrestlers and judoka, and several of the papers could be read only in abstract."
 references:
   - id: 1
     authors: "Jones SE, Mahendran S"

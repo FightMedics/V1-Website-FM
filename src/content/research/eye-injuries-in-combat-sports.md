@@ -35,7 +35,7 @@ references:
     url: "https://pubmed.ncbi.nlm.nih.gov/34211265/"
     type: cohort-study
   - id: 3
-    authors: "Akanno UE BS, Malik M, Alik M, et al."
+    authors: "Akanno UE, Malik M, Alik M, et al."
     title: "Characterising ocular injuries in competitive combat sports in Texas: a retrospective case-control study"
     source: "BMJ Open"
     year: 2025
@@ -176,7 +176,7 @@ Almost all of the event data come from North American athletic commissions, and 
 
 ## What ringside records show
 
-The largest dataset comes from the Nevada Athletic Commission: 4,313 professional boxing contests and 2,704 MMA contests between 2000 and 2020 [1]. Counting any trauma to the eyeball, eyelid, eyebrow or orbital wall, there were 8.50 eye injuries per 100 boxers and 6.82 per 100 MMA fighters. Boxing contests ran longer, and per 100 contested rounds the order reversed: 3.36 in boxing and 6.37 in MMA [1].
+The largest dataset comes from the Nevada Athletic Commission: 4,313 boxing contests and 2,704 MMA contests between 2000 and 2020 [1]. Counting any trauma to the eyeball, eyelid, eyebrow or orbital wall, there were 8.50 eye injuries per 100 boxers and 6.82 per 100 MMA fighters. Boxing contests ran longer, and per 100 contested rounds the order reversed: 3.36 in boxing and 6.37 in MMA [1].
 
 Eye trauma accounted for 47.63% of recorded boxing injuries and 25.59% of MMA injuries, and most of it was skin: eyelid and eyebrow lacerations made up 81.31% of eye injuries in boxing and 67.21% in MMA [1]. A separate analysis of the same commission's MMA records (369 eye injuries in 2,208 fights) draws on the same source, so it is not independent confirmation [2].
 
@@ -245,11 +245,11 @@ No study we found has tested a post-bout eye protocol, and practice varies: no-c
 - Blood in the front chamber of the eye (hyphaema) can raise eye pressure and rebleed, and an ophthalmologist should guide the return to sport [9].
 - A lid laceration that involves the lid margin or tear drainage canals, or shows orbital fat, needs specialist repair [9].
 - A suspected open globe needs an eye shield and urgent surgical assessment [9].
-- A bulging eye, lids that are hard to open and an abnormal pupil response suggest bleeding behind the eye. Permanent damage begins within 60 minutes of visual dysfunction, and the emergency treatment is lateral canthotomy [9].
+- A bulging eye, lids that are hard to open and an abnormal pupil response suggest bleeding behind the eye. Permanent damage begins within 60 minutes of visual dysfunction, and the source says serious consideration must be given to lateral canthotomy and inferior cantholysis, an emergency procedure to release the pressure [9].
 
 ## What is still unknown or disputed
 
-How common sight-threatening injury is remains unsettled. Ringside records miss what cannot be seen on the night [1], and the examination studies of boxers range from 5.6% to 58% [5,7]. Nobody knows how often early damage progresses, because boxers have not been followed up in any structured way [12].
+How common sight-threatening injury is remains unsettled. Ringside records miss what cannot be seen on the night [1], and the examination studies of boxers range from 5.6% to 58% [5,7]. How often early damage progresses is difficult to estimate, because boxers have not been followed up in any structured way [12].
 
 Outside boxing the picture is close to blank. The MMA figures are commission records, and kickboxing and Muay Thai barely appear [3]. Eye pokes have not been counted in any peer-reviewed study we could find.
 
