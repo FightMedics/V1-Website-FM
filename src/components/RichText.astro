@@ -1,0 +1,32 @@
+---
+/** Renders a run-based piece of copy (see RichText in data/site.ts): links, bold, monospace and dimmed runs. */
+import type { RichText } from '../data/site';
+
+interface Props {
+  parts: RichText;
+}
+const { parts } = Astro.props;
+const isExternal = (href: string) => /^https?:/.test(href) && !href.startsWith('https://fightmedics.com');
+---
+
+{
+  parts.map((part) => {
+    const cls = [part.mono && 'mono', part.dim && 'dim', part.accent && 'accent-text'].filter(Boolean).join(' ') || undefined;
+    if (part.href) {
+      return (
+        <a
+          href={part.href}
+          class={cls}
+          target={part.newTab ? '_blank' : undefined}
+          rel={part.newTab ? 'noopener' : (part.rel ?? (isExternal(part.href) ? 'noopener' : undefined))}
+          data-cookie-settings={part.cookieSettings ? '' : undefined}
+        >
+          {part.text}
+        </a>
+      );
+    }
+    if (part.strong) return <strong class={cls}>{part.text}</strong>;
+    if (cls) return <span class={cls}>{part.text}</span>;
+    return part.text;
+  })
+}

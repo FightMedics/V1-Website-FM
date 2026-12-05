@@ -1,0 +1,494 @@
+---
+/**
+ * Home page. The copy is the original site's (src/data/home.ts); the layout follows the new
+ * design language. Section ids match the old page's anchors so existing links keep working.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroStage from '../components/HeroStage.astro';
+import Cover from '../components/Cover.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import FilmCard from '../components/FilmCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Slider from '../components/Slider.astro';
+import Marquee from '../components/Marquee.astro';
+import EventsCovered from '../components/EventsCovered.astro';
+import RichText from '../components/RichText.astro';
+import Icon from '../components/Icon.astro';
+import { capability, closingStatement, courseSection, faq, fighters, hero, homeMeta, requestCover, standard } from '../data/home';
+import { filmsIndex } from '../data/films-index';
+import { services } from '../data/nav';
+import { site } from '../data/site';
+import { categories } from '../content.config';
+
+const order = Object.keys(categories);
+const research = (await getCollection('research'))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || order.indexOf(a.data.category) - order.indexOf(b.data.category) || a.data.title.localeCompare(b.data.title));
+// One article from each topic first, so the slider shows the breadth of the library.
+const seen = new Set<string>();
+const spread = [...research.filter((e) => !seen.has(e.data.category) && seen.add(e.data.category)), ...research.filter((e) => e.data.featured)].filter((e, i, all) => all.indexOf(e) === i).slice(0, 9);
+const films = (await getCollection('films')).sort((a, b) => a.data.number - b.data.number);
+const sports = ['MMA', 'Boxing', 'Kickboxing', 'Muay Thai', 'Grappling', 'Bare knuckle'];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}#website`,
+    url: site.url,
+    name: site.name,
+    inLanguage: 'en-GB',
+    publisher: { '@id': `${site.url}#business` },
+  },
+];
+---
+
+<Base fullTitle={homeMeta.title} description={homeMeta.description} jsonLd={jsonLd}>
+  <span id="top"></span>
+
+  <!-- Opening statement -->
+  <section class="home-intro">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h1 class="display">Doctor and paramedic led medical cover for <em class="accent" data-mark="underline">combat sports</em></h1>
+        <p class="text-lg">No complex jargon. Fighter-centred care, ringside, from weigh-in to the final bell.</p>
+        <div class="cluster cluster--center">
+          <a class="btn" href="/contact/">{hero.opening.buttons.primary.label}</a>
+          <a class="btn btn--secondary" href={site.phone.href}>{hero.opening.buttons.secondary.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The 3D scene from the original site -->
+  <HeroStage />
+
+  <!-- Four facts -->
+  <section class="section section--sm">
+    <div class="container">
+      <dl class="facts" data-reveal-group>
+        {
+          hero.opening.facts.map((fact) => (
+            <div class="facts__item">
+              <dt class="eyebrow eyebrow--sm">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <Marquee items={sports} label="Sports we cover" />
+
+  <!-- What we put at ringside -->
+  <section class="section section--flush-bottom" id={capability.sectionId}>
+    <div class="container">
+      <div class="split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">{capability.eyebrow}</p>
+          <h2>What we put <em class="accent" data-mark="underline">at ringside</em></h2>
+        </div>
+        <div class="stack">
+          <p class="text-lg">{capability.lead}</p>
+          <p><a class="link" href="/services/">All services <Icon name="arrow-right" size={14} /></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="rows home-rows">
+      {
+        capability.items.map((item, i) => (
+          <a class="row" href={`/services/${services[i].slug}/`}>
+            <div class="row__text">
+              <h3 class="row__title">{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+            <div class="row__media">
+              <Cover seed={services[i].slug} look={services[i].accent} />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- The standard -->
+  <section class="section section--lg" id={standard.sectionId}>
+    <div class="container">
+      <div class="split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">{standard.eyebrow}</p>
+          <h2>The gold standard in <em class="accent">fighter safety</em></h2>
+        </div>
+        <div class="stack">
+          <p class="text-lg">{standard.lead}</p>
+          <p><a class="link" href="/about/">Our story <Icon name="arrow-right" size={14} /></a></p>
+        </div>
+      </div>
+      <div class="stats stats--3 home-stats" data-reveal-group>
+        {
+          standard.stats.map((stat) => (
+            <div class="stat">
+              <p class="stat__num">{stat.value}</p>
+              <p class="stat__text">{stat.label}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="home-curriculum" data-reveal>
+        <div class="home-curriculum__head">
+          <h3 class="eyebrow">{standard.curriculum.label}</h3>
+          <p class="text-sm text-muted">{standard.curriculum.mappedTo}</p>
+        </div>
+        <ol class="home-curriculum__list" role="list">
+          {
+            standard.curriculum.items.map((item) => (
+              <li>
+                <span class="serif" aria-hidden="true">{item.n}</span>
+                <span>{item.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p><a class="link" href="/modules/">See the nine modules <Icon name="arrow-right" size={14} /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  {
+    spread.length > 0 && (
+      <section class="section section--flush-top" id="research">
+        <div class="container">
+          <div class="home-head" data-reveal>
+            <div class="stack">
+              <h2>
+                Evidence, with the <em class="accent" data-mark="underline">sources shown</em>
+              </h2>
+              <p class="measure-narrow">Plain-English reviews of the combat sports medicine literature. Every claim carries a numbered reference, and every article says where the evidence is thin.</p>
+            </div>
+            <a class="btn btn--secondary" href="/research/">All {research.length} articles</a>
+          </div>
+        </div>
+        <Slider label="Research articles">
+          {spread.map((entry) => (
+            <li>
+              <ResearchCard entry={entry} />
+            </li>
+          ))}
+        </Slider>
+      </section>
+    )
+  }
+
+  <!-- For fighters -->
+  <section class="section section--lg theme-dark home-fighters" id={fighters.sectionId} data-nav-light>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Fighting on a card <em class="accent" data-mark="underline">we cover?</em></h2>
+        <p class="text-lg text-muted">{fighters.lead}</p>
+      </div>
+      <ol class="card-grid card-grid--4 home-steps" role="list" data-reveal-group>
+        {
+          fighters.steps.map((step) => (
+            <li class="gcard-wrap">
+              <p class="eyebrow">{step.when}</p>
+              <div class="gcard">
+                <span class="tile__num" aria-hidden="true">{step.n}</span>
+                <h3 class="gcard__title">{step.title}</h3>
+                <p class="gcard__text">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="home-record" data-reveal>
+        <p>{fighters.record.body}</p>
+        <div class="cluster">
+          <a class="btn btn--sun" href={fighters.record.button.href}>{fighters.record.button.label}</a>
+          <a class="btn btn--secondary" href="/fighters/">More for fighters</a>
+        </div>
+        <p class="text-sm text-muted home-record__coaches"><RichText parts={fighters.coachesLine} /></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course -->
+  <section class="section section--lg" id={courseSection.sectionId}>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Combat sports <em class="accent" data-mark="underline">medical course</em></h2>
+        <p class="text-lg">{courseSection.lead}</p>
+      </div>
+      <div class="card-grid home-tiers" data-reveal-group>
+        {
+          courseSection.tiers.map((tier) =>
+            tier.tier === courseSection.flagshipTier ? (
+              <div class="bcard">
+                <p class="eyebrow eyebrow--sm">{tier.tier}</p>
+                <h3 class="bcard__title">{tier.name}</h3>
+                <p class="bcard__text">{tier.who}</p>
+              </div>
+            ) : (
+              <div class="tile">
+                <p class="eyebrow eyebrow--sm">{tier.tier}</p>
+                <h3 class="tile__title serif">{tier.name}</h3>
+                <p>{tier.who}</p>
+              </div>
+            ),
+          )
+        }
+      </div>
+      <div class="home-course-foot" data-reveal>
+        <p class="note">{courseSection.notice}</p>
+        <div class="cluster">
+          <a class="btn" href="/course/#register">Register interest</a>
+          <a class="btn btn--secondary" href={courseSection.modulesLink.href}>{courseSection.modulesLink.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent cards we covered: filled from the records system, hidden when there is nothing to show -->
+  <EventsCovered />
+
+  <!-- Films -->
+  <section class="section section--flush-top" id="films">
+    <div class="container">
+      <div class="home-head" data-reveal>
+        <div class="stack">
+          <h2>From our side <em class="accent">of the cage</em></h2>
+          <p class="measure-narrow">Ten short films from fight night, each with an article that goes deeper.</p>
+        </div>
+        <a class="btn btn--secondary" href="/films/">All films</a>
+      </div>
+    </div>
+    <Slider label="Films">
+      {films.map((entry) => (
+        <li>
+          <FilmCard entry={entry} />
+        </li>
+      ))}
+    </Slider>
+  </section>
+
+  <!-- Closing statement -->
+  <section class="section section--lg home-corner" id={closingStatement.sectionId}>
+    <div class="container container--text" data-reveal>
+      <p class="h1 home-corner__quote">If they fall, <em class="accent" data-mark="underline">we are there</em> to catch them</p>
+      <p class="text-lg">{closingStatement.body}</p>
+    </div>
+  </section>
+
+  <!-- Promoter FAQ -->
+  <section class="section section--flush-top" id={faq.sectionId}>
+    <div class="container">
+      <div class="home-faq">
+        <div class="stack" data-reveal>
+          <h2>Booking us, <em class="accent">answered</em></h2>
+          <p class="text-lg">{faq.lead}</p>
+        </div>
+        <div>
+          <Faq items={faq.items} openFirst />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand id={requestCover.sectionId} text={requestCover.lead} />
+</Base>
+
+<style>
+  .home-intro {
+    padding-top: calc(var(--section-top) - 1rem);
+  }
+  .home-intro .section-head {
+    margin-bottom: 0;
+  }
+  .home-intro h1 {
+    max-width: 15em;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem var(--gutter);
+    margin: 0;
+  }
+  .facts__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line-strong);
+  }
+  .facts dt {
+    color: var(--fg-muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 62em) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .home-rows {
+    margin-top: var(--sp-8);
+  }
+  .home-stats {
+    margin-top: var(--section);
+  }
+  .home-curriculum {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    margin-top: var(--section);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--r-lg, 2.5rem);
+    background: var(--c-white);
+  }
+  .home-curriculum__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+  .home-curriculum__head p {
+    margin: 0;
+  }
+  .home-curriculum__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .home-curriculum__list li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--c-line);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .home-curriculum__list li > .serif {
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+  @media (min-width: 48em) {
+    .home-curriculum__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 75em) {
+    .home-curriculum__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .home-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .home-head h2 {
+    max-width: 12em;
+  }
+
+  .home-fighters {
+    overflow: clip;
+  }
+  .home-steps {
+    padding: 0;
+    margin: 0;
+  }
+  .home-record {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+    max-width: 44rem;
+    margin: var(--sp-8) auto 0;
+    text-align: center;
+  }
+  .home-record__coaches :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: var(--c-white);
+  }
+
+  .home-tiers .tile,
+  .home-tiers .bcard {
+    padding: 2.5rem 2rem 3rem;
+    gap: 1rem;
+  }
+  .home-tiers .tile__title,
+  .home-tiers .bcard__title {
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .home-course-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-5);
+    margin-top: var(--sp-8);
+    text-align: center;
+  }
+  .home-course-foot .note {
+    max-width: 40rem;
+  }
+
+  .home-corner {
+    text-align: center;
+  }
+  .home-corner .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+  .home-corner__quote {
+    max-width: 11em;
+  }
+  .home-corner p:last-child {
+    max-width: 44rem;
+  }
+
+  .home-faq {
+    display: grid;
+    gap: var(--sp-7) var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 62em) {
+    .home-faq {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .home-faq > :first-child {
+      grid-column: 1 / span 4;
+      position: sticky;
+      top: 7rem;
+    }
+    .home-faq > :last-child {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>

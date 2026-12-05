@@ -1,0 +1,497 @@
+---
+/**
+ * One research article: cover hero, a meta column, the referenced text, a note on the
+ * strength of the evidence, the numbered reference list and related reading.
+ * Citation markers in the body link to #ref-N, so every reference item carries that id.
+ */
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { categories } from '../../content.config';
+import { site } from '../../data/site';
+import { longDate, readingMinutes } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+
+const audienceLabels = { clinicians: 'Clinicians', promoters: 'Promoters', fighters: 'Fighters', coaches: 'Coaches' } as const;
+
+/** Study types in plain words, singular and plural. */
+const studyTypes: Record<(typeof data.references)[number]['type'], [string, string]> = {
+  'systematic-review': ['Systematic review', 'systematic reviews'],
+  'meta-analysis': ['Meta-analysis', 'meta-analyses'],
+  'randomised-trial': ['Randomised trial', 'randomised trials'],
+  'cohort-study': ['Cohort study', 'cohort studies'],
+  'case-control-study': ['Case-control study', 'case-control studies'],
+  'cross-sectional-study': ['Cross-sectional study', 'cross-sectional studies'],
+  'case-series': ['Case series', 'case series'],
+  'case-report': ['Case report', 'case reports'],
+  'consensus-statement': ['Consensus statement', 'consensus statements'],
+  'position-statement': ['Position statement', 'position statements'],
+  guideline: ['Guideline', 'guidelines'],
+  'narrative-review': ['Narrative review', 'narrative reviews'],
+  regulation: ['Regulation', 'regulations'],
+  report: ['Report', 'reports'],
+  other: ['Other source', 'other sources'],
+};
+
+const references = [...data.references].sort((a, b) => a.id - b.id);
+const typeOrder = Object.keys(studyTypes) as (keyof typeof studyTypes)[];
+const typeCounts = typeOrder
+  .map((type) => ({ type, count: references.filter((ref) => ref.type === type).length }))
+  .filter((item) => item.count > 0);
+
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const minutes = readingMinutes(entry.body);
+const toc = headings.filter((heading) => heading.depth === 2);
+const topicHref = `/research/?topic=${data.category}`;
+const strip = (value: string) => value.replace(/[.\s]+$/, '');
+
+/** PubMed and DOI links, plus the source page itself when it is neither of those. */
+function linksFor(ref: (typeof references)[number]) {
+  const links: { label: string; href: string }[] = [];
+  if (ref.pmid) links.push({ label: 'PubMed', href: `https://pubmed.ncbi.nlm.nih.gov/${ref.pmid}/` });
+  if (ref.doi) links.push({ label: 'DOI', href: `https://doi.org/${ref.doi}` });
+  const covered = /pubmed\.ncbi\.nlm\.nih\.gov|doi\.org/.test(ref.url) && links.length > 0;
+  if (!covered) links.push({ label: links.length ? 'Full text' : 'View source', href: ref.url });
+  return links;
+}
+
+// Related reading: same topic first, then the most shared tags, then anything else to fill the row.
+const others = (await getCollection('research')).filter((other) => other.id !== entry.id);
+const sharedTags = (other: CollectionEntry<'research'>) => other.data.tags.filter((tag) => data.tags.includes(tag)).length;
+const related = others
+  .map((other) => ({ other, same: other.data.category === data.category, shared: sharedTags(other) }))
+  .sort(
+    (a, b) =>
+      Number(b.same) - Number(a.same) ||
+      b.shared - a.shared ||
+      Number(b.other.data.featured) - Number(a.other.data.featured) ||
+      a.other.data.title.localeCompare(b.other.data.title, 'en-GB'),
+  )
+  .slice(0, 3);
+const relatedOnTopic = related.some((item) => item.same || item.shared > 0);
+
+const url = `${site.origin}/research/${entry.id}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: data.title,
+    description: data.description,
+    inLanguage: 'en-GB',
+    datePublished: iso(data.publishDate),
+    dateModified: iso(data.evidenceChecked),
+    articleSection: categories[data.category],
+    keywords: data.tags.join(', '),
+    image: `${site.origin}/og-image.png`,
+    author: { '@type': 'Organization', '@id': 'https://fightmedics.com/#business', name: site.name, url: `${site.origin}/` },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://fightmedics.com/#business',
+      name: site.name,
+      url: `${site.origin}/`,
+      logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png` },
+    },
+    about: [categories[data.category], ...data.tags].map((name) => ({ '@type': 'Thing', name })),
+    audience: data.audience.map((a) => ({ '@type': 'Audience', audienceType: audienceLabels[a] })),
+    citation: references.map((ref) => ({
+      '@type': ref.type === 'report' || ref.type === 'regulation' || ref.type === 'guideline' || ref.type === 'other' ? 'CreativeWork' : 'ScholarlyArticle',
+      name: ref.title,
+      author: ref.authors,
+      isPartOf: { '@type': 'Periodical', name: ref.source },
+      datePublished: String(ref.year),
+      url: ref.url,
+      ...(ref.doi ? { sameAs: `https://doi.org/${ref.doi}` } : {}),
+      ...(ref.pmid ? { identifier: { '@type': 'PropertyValue', propertyID: 'PMID', value: ref.pmid } } : {}),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Research', item: `${site.origin}/research/` },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+];
+---
+
+<Base title={data.title} description={data.description} type="article" published={iso(data.publishDate)} modified={iso(data.evidenceChecked)} jsonLd={jsonLd}>
+  <article>
+    <div class="section section--page-top section--flush-bottom">
+      <div class="container">
+        <header class="cover-hero article-hero">
+          <div class="cover-hero__bg"><Cover seed={entry.id} look={data.category} /></div>
+          <a class="back-link" href="/research/"><Icon name="arrow-left" size={14} /> Back to research</a>
+          <h1>{data.title}</h1>
+        </header>
+      </div>
+    </div>
+
+    <div class="section section--sm">
+      <div class="container">
+        <div class="article-layout">
+          <aside class="article-meta article-aside" aria-label="About this article">
+            <div class="article-meta__group">
+              <p class="article-meta__label">Topic</p>
+              <ul class="chips" role="list">
+                <li><a class="chip chip--link" href={topicHref}>{categories[data.category]}</a></li>
+              </ul>
+            </div>
+            <div class="article-meta__group">
+              <p class="article-meta__label">Written for</p>
+              <ul class="chips" role="list">
+                {
+                  data.audience.map((a) => (
+                    <li>
+                      <a class="chip chip--link" href={`/research/?audience=${a}`}>
+                        {audienceLabels[a]}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <dl class="article-facts">
+              <div>
+                <dt class="article-meta__label">Published</dt>
+                <dd><time datetime={iso(data.publishDate)}>{longDate(data.publishDate)}</time></dd>
+              </div>
+              <div>
+                <dt class="article-meta__label">Evidence checked</dt>
+                <dd><time datetime={iso(data.evidenceChecked)}>{longDate(data.evidenceChecked)}</time></dd>
+              </div>
+              {
+                data.reviewedBy && (
+                  <div>
+                    <dt class="article-meta__label">Reviewed by</dt>
+                    <dd>{data.reviewedBy}</dd>
+                  </div>
+                )
+              }
+              <div>
+                <dt class="article-meta__label">Reading time</dt>
+                <dd>{minutes} min</dd>
+              </div>
+              <div>
+                <dt class="article-meta__label">References</dt>
+                <dd>{references.length}</dd>
+              </div>
+            </dl>
+            <p class="article-aside__jump">
+              <a class="link" href="#references">Jump to references <Icon name="chevron-down" size={14} /></a>
+            </p>
+            {
+              toc.length > 2 && (
+                <nav class="article-toc" aria-labelledby="toc-title">
+                  <p class="article-meta__label" id="toc-title">
+                    On this page
+                  </p>
+                  <ol role="list">
+                    {toc.map((heading) => (
+                      <li>
+                        <a href={`#${heading.slug}`}>{heading.text.replace(/\s*\[[\d,\s-]+\]/g, '')}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )
+            }
+          </aside>
+
+          <div class="article-body">
+            <p class="article-lead text-lg">{data.description}</p>
+
+            <section class="keypoints" aria-labelledby="keypoints-title">
+              <h2 class="keypoints__title" id="keypoints-title">Key points</h2>
+              <ul>
+                {data.keyPoints.map((point) => <li>{point}</li>)}
+              </ul>
+            </section>
+
+            <div class="prose article-prose">
+              <Content />
+            </div>
+
+            <section class="note evidence-note" aria-labelledby="evidence-title">
+              <h2 class="evidence-note__title" id="evidence-title">How strong is this evidence?</h2>
+              {data.limitations && <p>{data.limitations}</p>}
+              <p class="evidence-note__mix">
+                This article draws on {references.length} sources:
+              </p>
+              <ul class="chips" role="list">
+                {
+                  typeCounts.map(({ type, count }) => (
+                    <li class="chip chip--line">
+                      {count} {count === 1 ? studyTypes[type][0].toLowerCase() : studyTypes[type][1]}
+                    </li>
+                  ))
+                }
+              </ul>
+            </section>
+
+            <section class="article-refs" aria-labelledby="references">
+              <h2 class="h4" id="references">References</h2>
+              <p class="text-sm text-muted">
+                Numbers in the text link to the entries below. Each is labelled with the kind of source it is. Links to PubMed and publishers open in a new tab.
+              </p>
+              <ol class="refs">
+                {
+                  references.map((ref, i) => (
+                    <li id={`ref-${ref.id}`} style={ref.id === i + 1 ? undefined : `counter-set: ref ${ref.id}`}>
+                      <div>
+                        <p class="refs__title">{strip(ref.title)}</p>
+                        <p>
+                          {strip(ref.authors)}. <cite>{strip(ref.source)}</cite>. {ref.year}
+                          {ref.details ? `; ${strip(ref.details)}.` : '.'}
+                        </p>
+                        <p class="refs__meta">
+                          <span class="chip">{studyTypes[ref.type][0]}</span>
+                          {linksFor(ref).map((link) => (
+                            <a href={link.href} target="_blank" rel="noopener">
+                              {link.label}
+                              <span class="sr-only">
+                                {' '}
+                                for reference {ref.id} (opens in a new tab)
+                              </span>
+                            </a>
+                          ))}
+                        </p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
+            </section>
+
+            <p class="note article-disclaimer">
+              This article is general information for education. It is not medical advice for an individual and it does not replace an assessment by a clinician. Anyone worried
+              about a head injury should call NHS 111, or 999 in an emergency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section" aria-labelledby="related-title">
+        <div class="container">
+          <div class="filterbar related-head">
+            <h2 class="filterbar__title" id="related-title">
+              {relatedOnTopic ? (
+                <Fragment>
+                  More on <em class="accent">this topic</em>
+                </Fragment>
+              ) : (
+                <Fragment>
+                  More from <em class="accent">the research</em>
+                </Fragment>
+              )}
+            </h2>
+            <a class="btn btn--secondary btn--sm" href="/research/">
+              All research
+            </a>
+          </div>
+          <div class="card-grid" data-reveal-group>
+            {related.map(({ other }) => (
+              <ResearchCard entry={other} level={3} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* The cover sits just under the floating header, as on the reference article page. */
+  .article-hero,
+  .article-layout {
+    max-width: 78rem;
+    margin-inline: auto;
+  }
+  .article-hero h1 {
+    text-wrap: balance;
+  }
+
+  .chip--link {
+    transition:
+      background-color var(--t-fast),
+      color var(--t-fast);
+  }
+  .chip--link:hover {
+    background: var(--c-ink);
+    color: var(--c-white);
+  }
+
+  /* ---- Meta column ---- */
+  .article-aside {
+    gap: 1.5rem;
+  }
+  .article-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+    margin: 0;
+  }
+  .article-facts > div {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .article-facts dd {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .article-aside__jump {
+    font-size: 0.9375rem;
+  }
+  .article-aside__jump .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .article-toc {
+    display: none;
+  }
+  @media (min-width: 62em) {
+    /* The column is sticky. If it is ever taller than the window it scrolls on its own
+       rather than hiding its last lines until the end of the article. */
+    .article-aside {
+      max-height: calc(100vh - 8rem);
+      max-height: calc(100dvh - 8rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      /* Room for focus rings, which the scroll container would otherwise clip. */
+      padding: 4px;
+      margin: -4px;
+    }
+    .article-aside .article-meta__group {
+      gap: 0.6rem;
+    }
+    /* Facts as hairline rows: label on the left, value on the right. */
+    .article-facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+    .article-facts > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.15rem 1rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-facts dd {
+      font-size: 0.9375rem;
+    }
+    .article-toc {
+      display: grid;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+    .article-toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+    .article-toc a {
+      color: var(--fg-muted);
+    }
+    .article-toc a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  /* ---- Body column: one measure for everything ---- */
+  .article-body > * {
+    max-width: 44rem;
+  }
+  .article-body > * + * {
+    margin-top: var(--sp-7);
+  }
+  .article-lead {
+    font-size: var(--fs-lg);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .article-prose :global(h2),
+  .article-prose :global(h3) {
+    text-wrap: balance;
+  }
+  .article-prose :global(.table-wrap) {
+    margin-block: 2rem;
+  }
+
+  .evidence-note {
+    display: grid;
+    gap: 0.75rem;
+    background: var(--c-canvas-2);
+  }
+  .evidence-note__title {
+    font-size: var(--fs-h6);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--fg);
+  }
+  .evidence-note__mix {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .article-refs {
+    display: grid;
+    gap: 1rem;
+    padding-top: var(--sp-4);
+  }
+  /* The page already pads anchors clear of the floating header, so a small margin is enough here. */
+  .article-refs .refs > li {
+    scroll-margin-top: 1.5rem;
+  }
+  .article-refs .refs {
+    margin-top: 0.5rem;
+  }
+  .article-refs cite {
+    font-style: italic;
+  }
+  .refs :global(.chip) {
+    background: var(--c-white);
+  }
+
+  .related-head {
+    align-items: center;
+    margin-bottom: var(--sp-6);
+  }
+</style>

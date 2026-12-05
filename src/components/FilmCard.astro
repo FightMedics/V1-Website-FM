@@ -1,0 +1,27 @@
+---
+/** Open card for one film and its article: large rounded cover with the text beneath. */
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import { filmLabel, readingTime } from '../data/films-index';
+
+interface Props {
+  entry: CollectionEntry<'films'>;
+  level?: 2 | 3 | 4;
+}
+const { entry, level = 3 } = Astro.props;
+const { data } = entry;
+const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<article class="pcard card-link">
+  <div class="pcard__visual">
+    <Cover seed={entry.id} look="film" index={filmLabel(data.number)} label={data.section} />
+  </div>
+  <div class="pcard__body">
+    <Heading class="pcard__title">
+      <a class="stretched" href={`/films/${entry.id}/`}>{data.title}</a>
+    </Heading>
+    <p class="pcard__stat">{readingTime(data.readingMinutes)}{data.filmStatus === 'coming-soon' ? ' · film coming soon' : ''}</p>
+    <span class="link link--accent" aria-hidden="true">Read the article</span>
+  </div>
+</article>

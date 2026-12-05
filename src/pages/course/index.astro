@@ -1,0 +1,430 @@
+---
+/**
+ * /course/: the combat sports medical course.
+ * Copy comes from the course section of the old home page (src/data/home.ts) and the old
+ * /modules/ page (src/data/modules.ts). The register-interest form lives here now: the
+ * InterestForm component carries the id="register" anchor that other pages link to.
+ */
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import InterestForm from '../../components/InterestForm.astro';
+import { courseSection } from '../../data/home';
+import { audience, course, delivery, pathway, syllabus } from '../../data/modules';
+import { site } from '../../data/site';
+
+const pageUrl = `${site.url}course/`;
+const description =
+  'A blended, assessed course for clinicians working combat sports. Three levels on one ladder. In development, not yet open for booking.';
+
+/** Counts taken from the data, shown beside the lead. */
+const figures = [
+  { value: String(pathway.tiers.length), label: 'levels on one ladder, each a step up the same route' },
+  { value: String(syllabus.modules.length), label: 'taught modules, mapped to SafeMMA and England Boxing' },
+  { value: String(delivery.steps.length), label: 'stages, from online pre-learning to certification' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    '@id': `${pageUrl}#course`,
+    name: 'Combat sports medical course',
+    description: course.lead,
+    url: pageUrl,
+    inLanguage: 'en-GB',
+    provider: { '@id': `${site.url}#business` },
+    creativeWorkStatus: 'In development, not yet open for booking',
+    audience: { '@type': 'Audience', audienceType: audience.items.join('; ') },
+    teaches: syllabus.modules.map((m) => m.title),
+    syllabusSections: syllabus.modules.map((m) => ({
+      '@type': 'Syllabus',
+      name: m.title,
+      description: m.covers,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Combat sports medical course', item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base title="Combat sports medical course" description={description} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="mesh-hero course-hero" data-nav-light>
+    <div class="mesh-hero__bg"><Cover seed="combat-sports-medical-course" look="course" /></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Medical course</span>
+      </nav>
+      <h1>Combat sports <em class="accent" data-mark="underline" data-tone="sun">medical course</em></h1>
+    </div>
+  </section>
+
+  <!-- Lead, counts and the two ways on -->
+  <section class="section section--flush-top theme-dark course-intro" data-nav-light>
+    <div class="container">
+      <div class="course-intro__grid">
+        <div class="stack" data-reveal>
+          <p class="eyebrow text-muted">{courseSection.eyebrow}</p>
+          <p class="text-lg">{courseSection.lead}</p>
+          <div class="cluster course-intro__actions">
+            <a class="btn" href="#register">Register interest</a>
+            <a class="btn btn--secondary" href={courseSection.modulesLink.href}>{courseSection.modulesLink.label}</a>
+          </div>
+        </div>
+        <dl class="stats stats--3 course-intro__stats" data-reveal-group>
+          {
+            figures.map((figure) => (
+              <div class="stat stat--sm">
+                <dt class="stat__num">{figure.value}</dt>
+                <dd class="stat__text text-muted">{figure.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- The pathway: three tiers, set as steps -->
+  <section class="section section--lg" id="pathway">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>The certification <em class="accent" data-mark="loop">pathway</em></h2>
+        <p class="text-lg">{pathway.sub}</p>
+      </div>
+      <ol class="card-grid course-ladder" role="list" data-reveal-group>
+        {
+          pathway.tiers.map((tier) => {
+            const flagship = tier.tier === courseSection.flagshipTier;
+            return (
+              <li class="course-ladder__step">
+                <div class={flagship ? 'bcard course-tier' : 'tile course-tier'}>
+                  <p class="eyebrow eyebrow--sm">{tier.tier}</p>
+                  <div class="course-tier__body">
+                    <h3 class="course-tier__name serif">{tier.name}</h3>
+                    <p class="course-tier__who">{tier.who}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- How it runs -->
+  <section class="section section--flush-top" id="how-it-runs">
+    <div class="container">
+      <div class="split course-runs__head" data-reveal>
+        <h2>How <em class="accent">it runs</em></h2>
+        <p class="text-lg">{course.lead}</p>
+      </div>
+      <ol class="nrows" role="list">
+        {
+          delivery.steps.map((step) => (
+            <li class="nrow" data-reveal>
+              <span class="nrow__num" aria-hidden="true">{step.n}</span>
+              <h3 class="nrow__title">{step.title}</h3>
+              <p class="nrow__text">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="section section--lg theme-brand course-who" id="who-it-is-for" data-nav-light>
+    <div class="container">
+      <div class="split">
+        <h2 data-reveal>Who it <em class="accent" data-mark="underline">is for</em></h2>
+        <ul class="course-who__list" role="list" data-reveal-group>
+          {audience.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- The nine modules, in brief -->
+  <section class="section section--lg" id="syllabus">
+    <div class="container">
+      <div class="course-syllabus__head" data-reveal>
+        <div class="stack">
+          <h2>The syllabus, in <em class="accent">nine modules</em></h2>
+          <p class="measure-narrow">From regulation and governance to major incident communications. {syllabus.mappedTo}.</p>
+        </div>
+        <a class="btn btn--secondary" href={courseSection.modulesLink.href}>{courseSection.modulesLink.label}</a>
+      </div>
+      <ol class="course-modules" role="list" data-reveal-group>
+        {
+          syllabus.modules.map((module) => (
+            <li class="course-modules__item">
+              <span class="course-modules__num" aria-hidden="true">{module.n}</span>
+              <span class="course-modules__title">{module.title}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Register interest. InterestForm renders its own panel, its "Register interest" heading
+       and the id="register" anchor that the rest of the site links to. -->
+  <section class="section section--flush-top course-register" aria-labelledby="register-title">
+    <div class="container">
+      <div class="course-register__grid">
+        <div class="course-register__intro" data-reveal>
+          <p class="eyebrow course-register__label">
+            <span class="course-register__dot" aria-hidden="true"></span>
+            Course status
+          </p>
+          <p class="course-status">{course.status}</p>
+        </div>
+        <div class="course-register__form" data-reveal>
+          <InterestForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* The cover art is mirrored so its brightest patch sits away from the logo. */
+  .course-hero .mesh-hero__bg :global(.cover) {
+    transform: scaleX(-1);
+  }
+
+  /* Intro band under the hero */
+  .course-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8) var(--gutter);
+    align-items: start;
+  }
+  .course-intro__actions {
+    margin-top: var(--sp-5);
+  }
+  .course-intro__stats {
+    margin: 0;
+    gap: var(--sp-6) var(--gutter);
+  }
+  .course-intro__stats dd {
+    margin: 0;
+    font-size: 1rem;
+    max-width: 14rem;
+  }
+  /* Below the desktop layout the three counts read as ruled rows: figure, then what it counts. */
+  @media (max-width: 61.99em) {
+    .course-intro__stats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .course-intro__stats .stat {
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--sp-4);
+      padding-block: var(--sp-3);
+      border-top: 1px solid var(--border);
+    }
+    .course-intro__stats dt {
+      flex: none;
+      width: 1.5rem;
+    }
+    .course-intro__stats dd {
+      max-width: none;
+    }
+  }
+  @media (min-width: 62em) {
+    .course-intro__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .course-intro__grid > :first-child {
+      grid-column: 1 / span 5;
+    }
+    .course-intro__stats {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Tiers as three steps of one ladder */
+  .course-ladder {
+    margin: 0;
+  }
+  /* Three cards never sit two and one: stacked until there is room for all three. */
+  @media (max-width: 61.99em) {
+    .course-ladder {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .course-ladder__step {
+    display: flex;
+  }
+  .course-tier {
+    flex: 1;
+    height: auto;
+    padding: 2.5rem 2rem 3rem;
+    gap: 1rem;
+  }
+  .course-tier__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .course-tier__name {
+    font-size: clamp(2.5rem, 2.2rem + 1.2vw, 3.25rem);
+    line-height: 1;
+  }
+  .course-tier__who {
+    max-width: 26rem;
+  }
+  @media (min-width: 62em) {
+    .course-ladder__step:nth-child(1) {
+      margin-top: 7rem;
+    }
+    .course-ladder__step:nth-child(2) {
+      margin-top: 3.5rem;
+    }
+    .course-tier {
+      justify-content: space-between;
+      gap: 4rem;
+      min-height: 19rem;
+    }
+  }
+
+  /* How it runs */
+  .course-runs__head {
+    margin-bottom: var(--sp-8);
+  }
+
+  /* Who it is for */
+  .course-who__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--gutter);
+    margin: 0;
+  }
+  .course-who__list li {
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    line-height: var(--lh-normal);
+  }
+  @media (min-width: 40em) {
+    .course-who__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-6);
+    }
+  }
+
+  /* Syllabus teaser */
+  .course-syllabus__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .course-syllabus__head h2 {
+    max-width: 12em;
+  }
+  .course-modules {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    margin: 0;
+  }
+  .course-modules__item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--border);
+  }
+  .course-modules__num {
+    flex: none;
+    width: 2.25rem;
+    font-family: var(--font-serif);
+    font-size: var(--fs-h5);
+    line-height: 1;
+    color: var(--mark);
+  }
+  .course-modules__title {
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: var(--lh-snug);
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 40em) {
+    .course-modules {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 62em) {
+    .course-modules {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Register interest */
+  .course-register__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7) var(--gutter);
+    align-items: start;
+  }
+  .course-register__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .course-register__label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--fg-muted);
+  }
+  .course-register__dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--c-brand-bright);
+  }
+  /* The development notice, set large so nobody mistakes the course for bookable. */
+  .course-status {
+    max-width: 15em;
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: var(--lh-snug);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  @media (min-width: 62em) {
+    .course-register__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .course-register__grid {
+      align-items: center;
+    }
+    .course-register__intro {
+      grid-column: 1 / span 5;
+    }
+    .course-register__form {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>

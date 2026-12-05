@@ -1,0 +1,505 @@
+---
+/**
+ * /coaches/ ("Your fighter, our doctors"). The copy is the previous site's, in its order
+ * (src/data/coaches.ts). The suspension minimums, the return stages and the head injury
+ * advice are filled in by src/scripts/coaches.ts from the records system; the previous page
+ * had no static copy of them, so none is written here.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import RichText from '../../components/RichText.astro';
+import Slider from '../../components/Slider.astro';
+import {
+  backToTraining,
+  beforeFightNight,
+  coachesHeader,
+  coachesMeta,
+  coachesQuestions,
+  headInjuryAdvice,
+  onTheNight,
+  suspensions,
+} from '../../data/coaches';
+import { site } from '../../data/site';
+
+// The three articles a coach is most likely to need come first, then the rest written for coaches.
+const first = ['medical-suspensions-after-knockout', 'graduated-return-to-sparring-after-concussion', 'recognising-concussion-at-ringside'];
+const rank = (id: string) => (first.includes(id) ? first.indexOf(id) : first.length);
+const research = (await getCollection('research'))
+  .filter((entry) => first.includes(entry.id) || entry.data.audience.includes('coaches'))
+  .sort(
+    (a, b) =>
+      rank(a.id) - rank(b.id) ||
+      Number(b.data.featured) - Number(a.data.featured) ||
+      b.data.publishDate.getTime() - a.data.publishDate.getTime() ||
+      a.data.title.localeCompare(b.data.title),
+  )
+  .slice(0, 6);
+
+// The three points of "On the night" follow the bout: before it, during it and after it.
+const nightLabels = ['Before the bout', 'During the bout', 'After the bout'];
+
+const sections = [
+  { label: beforeFightNight.heading, href: '#before-fight-night' },
+  { label: onTheNight.heading, href: '#on-the-night' },
+  { label: suspensions.heading, href: '#suspensions' },
+  { label: 'Back to training', href: '#back-to-training' },
+  { label: coachesQuestions.heading, href: '#questions' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'For coaches and gyms', item: coachesMeta.canonical },
+    ],
+  },
+];
+---
+
+<Base fullTitle={coachesMeta.title} description={coachesMeta.description} jsonLd={jsonLd}>
+  <!-- Header -->
+  <section class="mesh-hero" data-nav-light>
+    <div class="mesh-hero__bg"><Cover seed="coaches-and-gyms" look="governance" motif="ropes" /></div>
+    <div class="container">
+      <p class="crumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{coachesHeader.eyebrow}</span>
+      </p>
+      <h1 class="h1">Your fighter, <em class="accent" data-mark="underline">our doctors</em></h1>
+    </div>
+  </section>
+
+  <section class="section section--sm theme-dark coach-intro" data-nav-light>
+    <div class="container">
+      <div class="split split--even" data-reveal>
+        <p class="text-lg">{coachesHeader.lead}</p>
+        <nav class="coach-jump" aria-label="On this page">
+          <p class="eyebrow eyebrow--sm">On this page</p>
+          <ul class="cluster" role="list">
+            {
+              sections.map((item) => (
+                <li>
+                  <a class="btn btn--secondary btn--sm" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before fight night -->
+  <section class="section section--lg" id="before-fight-night">
+    <div class="container">
+      <div class="split" data-reveal>
+        <h2>Before <em class="accent" data-mark="underline">fight night</em></h2>
+        <ul class="coach-list" role="list">
+          {
+            beforeFightNight.items.map((item) => (
+              <li>
+                <RichText parts={item} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- On the night -->
+  <section class="section section--lg theme-dark coach-night" id="on-the-night" data-nav-light>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>On <em class="accent">the night</em></h2>
+      </div>
+      <ul class="card-grid coach-night__grid" role="list" data-reveal-group>
+        {
+          onTheNight.items.map((item, i) => (
+            <li class="gcard-wrap">
+              <p class="eyebrow">{nightLabels[i]}</p>
+              <div class="gcard">
+                <p class="coach-night__text">{item}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Suspensions -->
+  <section class="section section--lg" id="suspensions">
+    <div class="container">
+      <div class="split" data-reveal>
+        <h2><em class="accent" data-mark="loop">Suspensions</em></h2>
+        <p class="coach-rich"><RichText parts={suspensions.intro} /></p>
+      </div>
+
+      <div class="panel coach-minimums" data-standard="minimums" data-reveal>
+        <p class="coach-status coach-status--live" data-standard-status role="status">{suspensions.states.loading}</p>
+        <noscript><p class="coach-status">{suspensions.states.error}</p></noscript>
+        <div class="coach-table-wrap" data-standard-table hidden>
+          <!-- Explicit roles keep the table a table for screen readers when it is laid out as cards on small screens. -->
+          <table class="coach-table" role="table">
+            <caption class="sr-only">Minimum suspension periods our doctors apply</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                {suspensions.table.columns.map((column) => <th scope="col" role="columnheader">{column}</th>)}
+              </tr>
+            </thead>
+            <tbody role="rowgroup"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split coach-after" data-reveal>
+        <span aria-hidden="true"></span>
+        <p class="text-lg coach-rich"><RichText parts={suspensions.signOff} /></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to training, step by step -->
+  <section class="section section--lg section--flush-top" id="back-to-training">
+    <div class="container">
+      <div class="split">
+        <h2 data-reveal>Back to training, <em class="accent" data-mark="underline">step by step</em></h2>
+        <div class="coach-return" data-standard="stages">
+          <p data-reveal>{backToTraining.intro}</p>
+          <p class="coach-status coach-status--live" data-standard-status role="status">{backToTraining.states.loading}</p>
+          <ol class="coach-stages" role="list" data-standard-list hidden></ol>
+          <p class="text-lg coach-return__closing">{backToTraining.closing}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Head injury advice: shown only when the records system sends it -->
+  <section class="section section--flush-top" id="head-injury-advice" data-standard="advice" hidden>
+    <div class="container">
+      <div class="panel coach-advice">
+        <div class="split">
+          <h2 class="h3" data-standard-title>{headInjuryAdvice.fallbackHeading}</h2>
+          <div class="coach-advice__body" data-standard-body></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="section section--flush-top" id="questions">
+    <div class="container">
+      <div class="panel coach-questions" data-reveal>
+        <h2>{coachesQuestions.heading}</h2>
+        <p class="text-lg coach-rich"><RichText parts={coachesQuestions.body} /></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Read the evidence -->
+  {
+    research.length > 0 && (
+      <section class="section section--flush-top coach-evidence" id="evidence">
+        <div class="container">
+          <div class="coach-head" data-reveal>
+            <div class="stack">
+              <h2>
+                Read <em class="accent">the evidence</em>
+              </h2>
+              <p class="measure-narrow">The research behind suspensions, concussion and the return to sparring, in plain English, with every source shown.</p>
+            </div>
+            <a class="btn btn--secondary" href="/research/?audience=coaches">
+              All research for coaches
+            </a>
+          </div>
+        </div>
+        <Slider label="Research articles for coaches">
+          {research.map((entry) => (
+            <li>
+              <ResearchCard entry={entry} />
+            </li>
+          ))}
+        </Slider>
+        <div class="container container--narrow coach-note">
+          <p class="note">General information, not medical advice for an individual. If you are worried about a head injury, call NHS 111, or 999 in an emergency.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<script>
+  import '../../scripts/coaches';
+</script>
+
+<style>
+  /* Header */
+  .coach-intro {
+    padding-top: 0;
+  }
+  .coach-intro .text-lg {
+    max-width: 38rem;
+  }
+  .coach-jump {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .coach-jump .eyebrow {
+    color: var(--fg-muted);
+  }
+  .coach-jump ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Links inside migrated running text */
+  .coach-rich :global(a) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .coach-rich :global(a:hover) {
+    color: var(--accent);
+  }
+  .coach-rich :global(strong) {
+    font-weight: 600;
+  }
+
+  /* Before fight night: hairline list */
+  .coach-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .coach-list li {
+    padding-block: var(--sp-5);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+  .coach-list :global(strong) {
+    font-weight: 600;
+  }
+
+  /* On the night */
+  .coach-night {
+    overflow: clip;
+  }
+  .coach-night__grid {
+    margin: 0;
+    padding: 0;
+  }
+  .coach-night__text {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  /* Suspensions */
+  .coach-minimums {
+    margin-top: var(--sp-8);
+  }
+  /* Until there is a table the block is a quiet line, not an empty white panel. */
+  .coach-minimums:not([data-state='ready']) {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: transparent;
+  }
+  /* An empty list from the records system shows nothing in place of the table. */
+  .coach-minimums[data-state='empty'] {
+    display: none;
+  }
+  .coach-status {
+    color: var(--fg-muted);
+  }
+  /* Without scripts nothing is loading: the <noscript> line is shown instead. */
+  :global(html:not(.js)) .coach-status--live {
+    display: none;
+  }
+  .coach-table-wrap {
+    overflow-x: auto;
+  }
+  .coach-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-md);
+    line-height: 1.4;
+  }
+  .coach-table :global(th),
+  .coach-table :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 1.1rem 1.5rem 1.1rem 0;
+    border-bottom: 1px solid var(--c-line-soft);
+  }
+  .coach-table :global(tbody tr:last-child > *) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .coach-table thead th {
+    padding-top: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-50);
+    border-bottom-color: var(--c-line);
+  }
+  .coach-table :global(tbody th) {
+    font-weight: 600;
+    width: 30%;
+  }
+  .coach-table :global(.coach-table__time) {
+    width: 30%;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    color: var(--c-brand);
+  }
+  .coach-after {
+    margin-top: var(--sp-8);
+  }
+
+  /* Back to training */
+  .coach-return {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+  .coach-stages {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .coach-stages :global(.coach-stage) {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--border);
+  }
+  .coach-stages :global(.coach-stage__num) {
+    font-family: var(--font-serif);
+    font-size: var(--fs-h4);
+    line-height: 1;
+    color: var(--c-brand);
+  }
+  .coach-stages :global(.coach-stage__text) {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  /* Head injury advice */
+  .coach-advice {
+    background: var(--c-blush);
+  }
+  .coach-advice__body :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  /* Questions */
+  .coach-questions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+    text-align: center;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  .coach-questions p {
+    max-width: 40rem;
+  }
+
+  /* Read the evidence */
+  .coach-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  /* The shared list reset removes the slider's side padding; put it back so the row starts on the page margin. */
+  .coach-evidence :global(.slider__list) {
+    padding-inline: var(--margin);
+  }
+  .coach-note {
+    margin-top: var(--sp-8);
+  }
+  .coach-note .note {
+    text-align: center;
+  }
+
+  /* The table reads as a list of cards on small screens. */
+  @media (max-width: 47.99em) {
+    .coach-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+    .coach-table,
+    .coach-table :global(tbody),
+    .coach-table :global(tr),
+    .coach-table :global(tbody th),
+    .coach-table :global(td),
+    .coach-table :global(.coach-table__time) {
+      display: block;
+      width: auto;
+    }
+    .coach-table :global(tbody tr) {
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--c-line-soft);
+    }
+    .coach-table :global(tbody tr:first-child) {
+      padding-top: 0;
+    }
+    .coach-table :global(tbody tr:last-child) {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .coach-table :global(tbody th),
+    .coach-table :global(td) {
+      padding: 0;
+      border: 0;
+    }
+    .coach-table :global(tbody th) {
+      font-size: var(--fs-h6);
+      margin-bottom: 0.5rem;
+    }
+    .coach-table :global(td + td) {
+      margin-top: 0.75rem;
+    }
+    .coach-table :global(td:empty) {
+      display: none;
+    }
+    .coach-table :global(td)::before {
+      /* The column name, for sighted readers only: the hidden header row already names the cell. */
+      content: attr(data-label);
+      content: attr(data-label) / '';
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: var(--c-ink-50);
+    }
+  }
+</style>

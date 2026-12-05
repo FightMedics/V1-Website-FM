@@ -1,0 +1,133 @@
+/*
+  Design tokens.
+  Warm off-white canvas, warm near-black ink, FightMedics red as the brand accent
+  with amber as its partner. Type and spacing scale fluidly between a 20rem and a
+  90rem viewport. To re-skin the site, change the values in this file only.
+*/
+:root {
+  /* Neutrals */
+  --c-canvas: #f6f3f0;
+  --c-canvas-2: #faf7f4;
+  --c-canvas-3: #f5f0ec;
+  --c-line-soft: #ebe4de;
+  --c-white: #ffffff;
+  --c-ink: #1b0d02;
+  --c-ink-70: rgb(27 13 2 / 0.7);
+  --c-ink-50: #6f6760; /* small grey text: 5:1 on white */
+  --c-line: rgb(27 13 2 / 0.2);
+  --c-line-strong: rgb(0 0 0 / 0.25);
+
+  /* Brand */
+  --c-brand: #d41224; /* buttons, links: 5.3:1 under white text, 4.9:1 as text on the canvas */
+  --c-brand-bright: #ff1f35; /* the logo red: display numerals, marks */
+  --c-brand-deep: #b30a1c;
+  --c-amber: #ff7700;
+  --c-amber-soft: #ffa21a;
+  --c-sun: #ffd23f;
+  --c-blush: #ffe7e3;
+
+  /* Themed roles (overridden by .theme-dark / .theme-brand) */
+  --bg: var(--c-canvas);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ink-70);
+  --border: var(--c-line);
+  --accent: var(--c-brand);
+  --mark: var(--c-brand-bright);
+  --card: var(--c-white);
+  --btn-bg: var(--c-brand);
+  --btn-fg: var(--c-white);
+  --btn-outline: var(--c-line);
+
+  /* Type */
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --fs-display: clamp(2.625rem, 2.2143rem + 2.0536vw, 4.0625rem);
+  --fs-h1: clamp(2.75rem, 2.25rem + 2.5vw, 4.5rem);
+  --fs-h2: clamp(2.25rem, 1.8929rem + 1.7857vw, 3.5rem);
+  --fs-h3: clamp(2rem, 1.7857rem + 1.0714vw, 2.75rem);
+  --fs-h4: clamp(1.75rem, 1.6786rem + 0.3571vw, 2rem);
+  --fs-h5: clamp(1.375rem, 1.3393rem + 0.1786vw, 1.5rem);
+  --fs-h6: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+  --fs-lg: clamp(1.125rem, 1.0893rem + 0.1786vw, 1.25rem);
+  --fs-md: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+  --fs-sm: clamp(0.875rem, 0.8393rem + 0.1786vw, 1rem);
+  --fs-xs: 0.75rem;
+  --fs-stat: clamp(4rem, 3.4286rem + 2.8571vw, 6rem);
+  --lh-tight: 1;
+  --lh-snug: 1.1;
+  --lh-normal: 1.3;
+  --lh-body: 1.5;
+  --ls-tight: -0.06em;
+  --ls-wide: 0.06em;
+
+  /* Space */
+  --sp-1: clamp(0.375rem, 0.3393rem + 0.1786vw, 0.5rem);
+  --sp-2: clamp(0.625rem, 0.5893rem + 0.1786vw, 0.75rem);
+  --sp-3: clamp(0.875rem, 0.8393rem + 0.1786vw, 1rem);
+  --sp-4: clamp(1.25rem, 1.1786rem + 0.3571vw, 1.5rem);
+  --sp-5: clamp(1.75rem, 1.6786rem + 0.3571vw, 2rem);
+  --sp-6: clamp(2rem, 1.8571rem + 0.7143vw, 2.5rem);
+  --sp-7: clamp(2.25rem, 2.0357rem + 1.0714vw, 3rem);
+  --sp-8: clamp(2.5rem, 2.0714rem + 2.1429vw, 4rem);
+  --section-sm: clamp(2rem, 1.4286rem + 2.8571vw, 4rem);
+  --section: clamp(3rem, 2.1429rem + 4.2857vw, 6rem);
+  --section-lg: clamp(6rem, 5.4286rem + 2.8571vw, 8rem);
+  --section-top: clamp(8rem, 7.7143rem + 1.4286vw, 9rem);
+
+  /* Layout */
+  --max: 90rem;
+  --max-text: 46rem;
+  --max-narrow: 50rem;
+  --margin: clamp(1rem, 0.2857rem + 3.5714vw, 3.5rem);
+  --gutter: 1rem;
+  --nav-h: 4rem;
+  --nav-top: 0.75rem;
+
+  /* Shape */
+  --r-lg: 2.5rem;
+  --r-md: 1.25rem;
+  --r-sm: 0.5rem;
+  --r-pill: 100vw;
+
+  /* Motion */
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.2s;
+  --t-med: 0.4s;
+  --t-slow: 0.9s;
+
+  /* Hand-drawn marks used under accent words (original artwork for this site) */
+  --mark-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2.2 7.4C58 3.6 142 2.2 297.6 4.3c1.9.1 2 3 .1 3C161 5.9 71 7.3 3.1 10.6.7 10.7.2 7.6 2.2 7.4Z'/%3E%3C/svg%3E");
+  --mark-loop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M163 9C92 3 9 22 7 51c-2 27 68 42 146 41 80-1 141-19 140-46C292 21 226 7 131 11' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* Film grain laid over gradients */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.theme-dark {
+  --bg: var(--c-ink);
+  --fg: var(--c-white);
+  --fg-muted: rgb(255 255 255 / 0.72);
+  --border: rgb(255 255 255 / 0.2);
+  --card: rgb(255 255 255 / 0.05);
+  --mark: var(--c-amber);
+  --accent: var(--c-amber);
+  --btn-outline: rgb(255 255 255 / 0.5);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.theme-brand {
+  --bg: var(--c-brand);
+  --fg: var(--c-white);
+  --fg-muted: rgb(255 255 255 / 0.85);
+  --border: rgb(255 255 255 / 0.35);
+  --card: rgb(255 255 255 / 0.12);
+  --mark: var(--c-sun);
+  --accent: var(--c-sun);
+  --btn-bg: var(--c-sun);
+  --btn-fg: var(--c-ink);
+  --btn-outline: rgb(255 255 255 / 0.6);
+  background-color: var(--bg);
+  color: var(--fg);
+}

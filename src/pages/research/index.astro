@@ -1,0 +1,328 @@
+---
+/**
+ * Research index: every evidence article, with topic, audience and search filters.
+ * The filtering itself lives in src/scripts/research-filter.ts. Without JavaScript the
+ * filter controls are hidden and every card shows.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { categories } from '../../content.config';
+import { site } from '../../data/site';
+
+type Category = keyof typeof categories;
+const categoryOrder = Object.keys(categories) as Category[];
+
+const audiences = [
+  { slug: 'clinicians', label: 'Clinicians' },
+  { slug: 'promoters', label: 'Promoters' },
+  { slug: 'fighters', label: 'Fighters' },
+  { slug: 'coaches', label: 'Coaches' },
+] as const;
+
+// Featured first, then by topic in the order of the categories map, then by title.
+const entries = (await getCollection('research')).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    categoryOrder.indexOf(a.data.category) - categoryOrder.indexOf(b.data.category) ||
+    a.data.title.localeCompare(b.data.title, 'en-GB'),
+);
+
+const total = entries.length;
+const countLabel = (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`;
+const referenceTotal = entries.reduce((sum, entry) => sum + entry.data.references.length, 0);
+
+const topics = categoryOrder
+  .map((slug) => ({ slug, label: categories[slug], count: entries.filter((e) => e.data.category === slug).length }))
+  .filter((topic) => topic.count > 0);
+
+const audienceChips = audiences
+  .map((a) => ({ ...a, count: entries.filter((e) => e.data.audience.includes(a.slug)).length }))
+  .filter((a) => a.count > 0);
+
+/** Lower-case text the search field matches against: title, summary, tags and topic. */
+const searchText = (entry: (typeof entries)[number]) =>
+  [entry.data.title, entry.data.description, entry.data.tags.join(' '), categories[entry.data.category]]
+    .join(' ')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+
+const description =
+  'Plain-English reviews of the published combat sports medicine literature. Every claim carries a numbered reference to its source.';
+const pageUrl = `${site.origin}/research/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: 'Combat sports medicine research',
+    description,
+    inLanguage: 'en-GB',
+    publisher: { '@id': 'https://fightmedics.com/#business' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: total,
+      itemListElement: entries.map((entry, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${site.origin}/research/${entry.id}/`,
+        name: entry.data.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Research', item: pageUrl },
+    ],
+  },
+];
+
+const method = [
+  {
+    title: 'Numbered references',
+    text: 'Each claim in the text carries a small number. Select it to jump to the source in the reference list, with links to PubMed and the publisher where they exist.',
+  },
+  {
+    title: 'The kind of study, named',
+    text: 'A systematic review, a cohort study and a single case report do not carry the same weight. Every reference is labelled with what it is.',
+  },
+  {
+    title: 'Where the evidence is thin',
+    text: 'Each article has a section on what is still unknown or disputed and a short note on how strong the evidence is overall.',
+  },
+  {
+    title: 'A date on the evidence',
+    text: 'Every article shows when it was published and when its sources were last checked, so you can judge how current it is.',
+  },
+];
+---
+
+<Base title="Combat sports medicine research" description={description} jsonLd={jsonLd}>
+  <section class="band-hero" data-nav-light>
+    <div class="container">
+      <h1 class="display">Combat sports medicine, with the <em class="accent" data-mark="underline">sources shown</em></h1>
+      <p class="text-lg">
+        Plain-English reviews of the published combat sports medicine literature, where every claim carries a numbered reference to its source. Each article says what kind of
+        study a finding comes from and where the evidence is thin.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="library-title">
+    <div class="container" data-research-filter data-total={total} data-topics={JSON.stringify(categories)}>
+      <div class="filterbar library-head">
+        <div class="library-head__title">
+          <h2 class="filterbar__title" id="library-title">All research</h2>
+          <p class="library-count text-muted" role="status" aria-live="polite" aria-atomic="true" data-count>{countLabel(total)}</p>
+        </div>
+        <form class="library-search" role="search" data-search-form>
+          <label class="sr-only" for="research-search">Search the research articles</label>
+          <svg class="library-search__icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.25"></circle>
+            <path d="m12 12 3.75 3.75"></path>
+          </svg>
+          <input class="input" type="search" id="research-search" name="q" placeholder="Search by title, summary or tag" autocomplete="off" spellcheck="false" data-search />
+        </form>
+      </div>
+
+      <div class="library-filters">
+        <div class="library-filters__row" role="group" aria-labelledby="filter-topic-label">
+          <p class="eyebrow eyebrow--sm library-filters__label" id="filter-topic-label">Topic</p>
+          <div class="filterbar__chips">
+            <button type="button" class="filter-chip" aria-pressed="true" data-filter="topic" data-value="">All <span class="filter-chip__count">{total}</span></button>
+            {
+              topics.map((topic) => (
+                <button type="button" class="filter-chip" aria-pressed="false" data-filter="topic" data-value={topic.slug}>
+                  {topic.label} <span class="filter-chip__count">{topic.count}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div class="library-filters__row" role="group" aria-labelledby="filter-audience-label">
+          <p class="eyebrow eyebrow--sm library-filters__label" id="filter-audience-label">Written for</p>
+          <div class="filterbar__chips">
+            <button type="button" class="filter-chip" aria-pressed="true" data-filter="audience" data-value="">Everyone</button>
+            {
+              audienceChips.map((a) => (
+                <button type="button" class="filter-chip" aria-pressed="false" data-filter="audience" data-value={a.slug}>
+                  {a.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <p class="library-filters__clear" hidden data-clear-wrap>
+          <button type="button" class="link" data-clear>Clear filters</button>
+        </p>
+      </div>
+
+      <ul class="card-grid library-grid" role="list" data-grid>
+        {
+          entries.map((entry) => (
+            <li data-card data-topic={entry.data.category} data-audience={entry.data.audience.join(' ')} data-search={searchText(entry)}>
+              <ResearchCard entry={entry} level={3} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="panel library-empty" hidden data-empty>
+        <h3 class="h5">No articles match <em class="accent">those filters</em></h3>
+        <p class="text-muted" data-empty-text>Try a different topic, a wider audience or fewer search words.</p>
+        <p><button type="button" class="btn btn--secondary btn--sm" data-clear>Show all research</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-dark" data-nav-light aria-labelledby="method-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="method-title">How to read <em class="accent" data-mark="underline">an article</em></h2>
+        <p class="text-muted">
+          {countLabel(total)} so far, drawing on {referenceTotal} references between them. They are all built the same way, so you can check anything we say against where it came
+          from.
+        </p>
+      </div>
+      <div class="card-grid card-grid--4" data-reveal-group>
+        {
+          method.map((item, i) => (
+            <div class="gcard">
+              <span class="tile__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="gcard__title">{item.title}</h3>
+              <p class="gcard__text">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="method-note text-sm text-muted" data-reveal>
+        These articles are general information for education. They are not medical advice for an individual. Anyone worried about a head injury should call NHS 111, or 999 in an
+        emergency.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  import '../../scripts/research-filter';
+</script>
+
+<style>
+  /* Title and live count on the left, search on the right. */
+  .library-head {
+    align-items: center;
+    margin-bottom: var(--sp-5);
+  }
+  .library-head__title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .library-count {
+    font-size: 0.9375rem;
+  }
+  .library-search {
+    position: relative;
+    flex: 1 1 18rem;
+    max-width: 26rem;
+  }
+  .library-search .input {
+    padding-left: 3rem;
+  }
+  .library-search__icon {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--c-ink-50);
+    pointer-events: none;
+  }
+
+  .library-filters {
+    display: grid;
+    gap: 0.875rem;
+    margin-bottom: var(--sp-7);
+  }
+  .library-filters__row {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .library-filters__label {
+    color: var(--fg-muted);
+  }
+  .filter-chip__count {
+    margin-left: 0.3rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+  .library-filters__clear {
+    font-size: 0.9375rem;
+  }
+  @media (min-width: 62em) {
+    .library-filters__row {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+    }
+    .library-filters__clear {
+      padding-left: 8rem;
+    }
+  }
+  /* On small screens the chips scroll sideways rather than stacking five rows deep. */
+  @media (max-width: 39.99em) {
+    .library-filters .filterbar__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--margin) * -1);
+      padding: 0.25rem var(--margin);
+      scrollbar-width: none;
+    }
+    .library-filters .filterbar__chips::-webkit-scrollbar {
+      display: none;
+    }
+    .library-search {
+      max-width: none;
+    }
+  }
+
+  /* Filter controls only do something with the script running. */
+  :global(html:not(.js)) .library-filters,
+  :global(html:not(.js)) .library-search {
+    display: none;
+  }
+
+  .library-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .library-grid > li[hidden] {
+    display: none;
+  }
+  .library-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding-block: clamp(3rem, 8vw, 5rem);
+  }
+  .library-empty[hidden] {
+    display: none;
+  }
+
+  .method-note {
+    max-width: 46rem;
+    margin: var(--sp-8) auto 0;
+    text-align: center;
+  }
+</style>

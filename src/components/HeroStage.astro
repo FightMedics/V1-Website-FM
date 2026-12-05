@@ -1,0 +1,354 @@
+---
+/**
+ * The 3D cage scene from the original FightMedics landing page, kept exactly as it was and
+ * set inside a rounded "stage" card. The card pins to the viewport while the visitor scrolls
+ * through the story: two fighters, a heavy shot, a doctor through the gate within seconds.
+ * The scene itself lives in src/hero/ (ported from the original site); this component only
+ * provides the frame and the captions. Behaviour: src/scripts/hero.ts.
+ */
+import { hero, story } from '../data/home';
+import { site } from '../data/site';
+import { RAIL_SECTIONS, STAGE_LABEL } from '../hero/story.js';
+
+const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(label).replace(/^Sec\s*/, '') }));
+---
+
+<section class="stage" id="hero" aria-label={hero.ariaLabel} data-stage data-state="loading" data-nav-light>
+  <div class="stage__pin">
+    <div class="stage__card theme-dark">
+      <div class="stage__backdrop" aria-hidden="true"></div>
+      <canvas class="stage__canvas" id="stage" aria-label={STAGE_LABEL} role="img"></canvas>
+      <div class="stage__scrim" aria-hidden="true"></div>
+      <p class="stage__loading" data-stage-loading>Loading the arena</p>
+
+      <!-- Opening panel: what the card says before the story starts -->
+      <div class="stage__panel stage__panel--open" data-stage-open>
+        <p class="stage__kicker"><i aria-hidden="true"></i>{hero.opening.badge}</p>
+        <p class="stage__line">Safety meets <em class="accent">valour</em></p>
+      </div>
+
+      <!-- Story captions, timed against scroll progress -->
+      <div class="stage__captions" data-stage-captions>
+        {
+          story.captions.map((caption) => (
+            <div class="stage__caption" data-caption data-from={caption.from} data-to={caption.to}>
+              <p class="stage__kicker">{caption.eyebrow}</p>
+              <p class="stage__line">
+                {caption.lines[0]} <em class="accent">{caption.lines[1]}</em>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Closing panel: appears once the story has played out -->
+      <div class="stage__panel stage__panel--final" data-stage-final>
+        <p class="stage__kicker"><i aria-hidden="true"></i>{hero.closing.badge}</p>
+        <p class="stage__line stage__line--lg">When it matters <em class="accent">most</em></p>
+        <p class="stage__body">{hero.closing.body}</p>
+        <div class="cluster">
+          <a class="btn btn--sun" href="/contact/">{hero.closing.buttons.primary.label}</a>
+          <a class="btn btn--secondary" href={site.phone.href}>{hero.closing.buttons.secondary.label}</a>
+        </div>
+      </div>
+
+      <ul class="stage__hud" role="list" aria-hidden="true">
+        {
+          hero.hud.map((line, index) => (
+            <li class:list={{ 'is-live': index === 0 }}>
+              {line.map((part) => ('strong' in part && part.strong ? <b>{part.text}</b> : part.text))}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="stage__rail" aria-hidden="true">
+        <span class="stage__rail-label" data-stage-rail data-labels={JSON.stringify(railLabels)}>{railLabels[0].label}</span>
+        <span class="stage__rail-bar"><i data-stage-bar></i></span>
+      </div>
+      <p class="stage__hint" data-stage-hint aria-hidden="true">{hero.scrollHint}<i></i></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero';
+</script>
+
+<style>
+  .stage {
+    --stage-pad: 0.5rem;
+    position: relative;
+    height: 420vh;
+    margin-top: var(--sp-6);
+  }
+  .stage__pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: var(--stage-pad);
+  }
+  .stage__card {
+    position: relative;
+    height: 100%;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    isolation: isolate;
+    background: #04060a;
+    color: var(--c-white);
+    --mark: var(--c-amber);
+  }
+  /* The backdrop the original scene was lit against: cool top glow, red floor glow, near-black */
+  .stage__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(75% 50% at 62% 18%, rgb(79 227 255 / 0.07), transparent 64%),
+      radial-gradient(65% 55% at 60% 82%, rgb(255 31 53 / 0.1), transparent 70%),
+      linear-gradient(180deg, #04060a, #080d15 48%, #04060a);
+  }
+  .stage__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .stage__canvas:global(.grabbing) {
+    cursor: grabbing;
+  }
+  @media (hover: none) {
+    .stage__canvas {
+      cursor: default;
+    }
+  }
+  .stage__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(4 6 10 / 0.45), rgb(4 6 10 / 0) 24%, rgb(4 6 10 / 0) 52%, rgb(4 6 10 / 0.72) 82%, rgb(4 6 10 / 0.92));
+  }
+  .stage__loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.45);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .stage:not([data-state='loading']) .stage__loading {
+    opacity: 0;
+  }
+
+  .stage__panel,
+  .stage__caption {
+    position: absolute;
+    z-index: 4;
+    left: clamp(1.25rem, 4vw, 3.5rem);
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: clamp(4.5rem, 11vh, 7rem);
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .stage__captions {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .stage__caption,
+  .stage__panel--final {
+    opacity: 0;
+  }
+  .stage__panel--final {
+    pointer-events: none;
+    max-width: 44rem;
+  }
+  .stage__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-amber-soft);
+  }
+  .stage__kicker i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .stage__line {
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+    text-shadow: 0 2px 26px rgb(4 6 10 / 0.9);
+  }
+  .stage__line .accent {
+    white-space: normal;
+    display: inline;
+    line-height: 1;
+  }
+  .stage__line--lg {
+    font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4.5rem);
+    line-height: 0.98;
+  }
+  .stage__body {
+    max-width: 34rem;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  /* The "broadcast" read-out from the original hero, top right of the stage. */
+  .stage__hud {
+    position: absolute;
+    z-index: 4;
+    top: clamp(1.25rem, 4vh, 2.25rem);
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.55);
+    pointer-events: none;
+  }
+  .stage__hud b {
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.92);
+  }
+  .stage__hud .is-live {
+    color: var(--c-brand-bright);
+  }
+  @media (min-width: 62em) {
+    .stage__hud {
+      display: flex;
+    }
+  }
+  :global(html:not(.js)) .stage__hud,
+  .stage[data-state='unsupported'] .stage__hud {
+    display: none;
+  }
+
+  .stage__rail {
+    position: absolute;
+    z-index: 4;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: clamp(1.5rem, 4vh, 2.5rem);
+    left: clamp(1.25rem, 4vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.7);
+    pointer-events: none;
+  }
+  .stage__rail-label {
+    flex: none;
+    min-width: 9.5rem;
+  }
+  .stage__rail-bar {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.18);
+    overflow: hidden;
+  }
+  .stage__rail-bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--c-brand-bright);
+    transform-origin: left center;
+    transform: scaleX(var(--p, 0));
+  }
+  .stage__hint {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: clamp(1.25rem, 4vh, 2.25rem);
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.55);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48em) {
+    .stage {
+      --stage-pad: 0.75rem;
+      height: 520vh;
+    }
+    .stage__card {
+      border-radius: var(--r-lg);
+    }
+  }
+
+  /* Without scripting, or when the visitor prefers reduced motion, the card is a still frame. */
+  :global(html:not(.js)) .stage,
+  .stage[data-static] {
+    height: auto;
+  }
+  :global(html:not(.js)) .stage__pin,
+  .stage[data-static] .stage__pin {
+    position: relative;
+    height: min(46rem, 86svh);
+  }
+  :global(html:not(.js)) .stage__captions,
+  :global(html:not(.js)) .stage__panel--final,
+  :global(html:not(.js)) .stage__rail,
+  :global(html:not(.js)) .stage__loading,
+  .stage[data-static] .stage__captions,
+  .stage[data-static] .stage__panel--final,
+  .stage[data-static] .stage__rail {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage {
+      height: auto;
+    }
+    .stage__pin {
+      position: relative;
+      height: min(46rem, 86svh);
+    }
+    .stage__captions,
+    .stage__panel--final,
+    .stage__rail {
+      display: none;
+    }
+  }
+  /* If WebGL is unavailable the card stays as a dark panel with its opening line. */
+  .stage[data-state='unsupported'] .stage__canvas {
+    display: none;
+  }
+</style>

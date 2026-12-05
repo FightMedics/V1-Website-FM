@@ -1,0 +1,117 @@
+---
+/** Not-found page. Served by the host for any unknown URL, so every link here is absolute from the root. */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const links = [
+  { label: 'Research', href: '/research/', text: 'Plain-English reviews of the combat sports medicine literature.' },
+  { label: 'Films', href: '/films/', text: 'Short films from fight night, each with an article that goes deeper.' },
+  { label: 'Contact', href: '/contact/', text: 'Ask about medical cover for your event.' },
+];
+---
+
+<Base title="Page not found" description="The page you were looking for is not here. Find your way back to FightMedics." noindex>
+  <section class="plain-hero lost">
+    <div class="container">
+      <p class="lost__code serif" aria-hidden="true">404</p>
+      <h1 class="display">That page is <em class="accent" data-mark="underline">out of the ring</em></h1>
+      <p class="text-lg">The link may be old, or the address may have been mistyped. Everything else is where you left it.</p>
+      <div class="cluster cluster--center">
+        <a class="btn" href="/">Back to the home page</a>
+        <a class="btn btn--secondary" href="/research/">Read the research</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="container container--text">
+      <h2 class="sr-only">Places to go from here</h2>
+      <ul class="nrows lost__rows" role="list">
+        {
+          links.map((link) => (
+            <li class="nrow card-link lost__row">
+              <p class="nrow__title">
+                <a class="stretched" href={link.href}>
+                  {link.label}
+                </a>
+              </p>
+              <p class="nrow__text">{link.text}</p>
+              <span class="lost__arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={18} />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    padding-bottom: var(--section);
+  }
+  .lost__code {
+    font-size: var(--fs-stat);
+    line-height: 0.85;
+    color: var(--mark);
+  }
+  .lost h1 {
+    max-width: 12em;
+  }
+
+  .lost__rows {
+    margin: 0;
+    padding: 0;
+  }
+  .lost__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-5);
+    padding-block: var(--sp-6);
+    transition: padding-inline var(--t-med) var(--ease);
+  }
+  .lost__row .nrow__title,
+  .lost__row .nrow__text {
+    grid-column: 1;
+  }
+  .lost__row .nrow__text {
+    color: var(--fg-muted);
+  }
+  .lost__arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 3.125rem;
+    height: 3.125rem;
+    border: 1px solid var(--c-line-soft);
+    border-radius: 50%;
+    transition:
+      background-color var(--t-fast),
+      color var(--t-fast),
+      border-color var(--t-fast);
+  }
+  .lost__row:hover .lost__arrow,
+  .lost__row:focus-within .lost__arrow {
+    background: var(--c-brand);
+    border-color: var(--c-brand);
+    color: var(--c-white);
+  }
+  @media (min-width: 62em) {
+    .lost__row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+    }
+    .lost__row .nrow__title {
+      grid-column: 1;
+    }
+    .lost__row .nrow__text {
+      grid-column: 2;
+    }
+    .lost__arrow {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/**
+ * Closing call-to-action band: brand gradient, centred heading, one or two buttons.
+ * The heading comes through the default slot so pages can mark an accent phrase.
+ */
+import { site } from '../data/site';
+
+interface Props {
+  id?: string;
+  text?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string } | false;
+}
+const {
+  id,
+  text = "Tell us the date, the venue and the card size. You'll get a named medical lead and a written plan back, not a quote generator.",
+  primary = { label: 'Request cover', href: '/contact/' },
+  secondary = { label: `Call ${site.phone.display}`, href: site.phone.href },
+} = Astro.props;
+---
+
+<section class="cta-band theme-brand" id={id} data-nav-light>
+  <div class="container" data-reveal>
+    <h2 class="h1">
+      <slot>Need event <em class="accent" data-mark="underline">medical cover?</em></slot>
+    </h2>
+    {text && <p class="text-lg">{text}</p>}
+    <div class="cluster cluster--center">
+      <a class="btn btn--sun" href={primary.href}>{primary.label}</a>
+      {secondary && <a class="btn btn--secondary" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+---
+/**
+ * Generated cover art: a grainy gradient with a line motif. Used wherever the design calls
+ * for an image and no photograph exists yet (research cards, article heroes, service rows).
+ * Purely decorative, so it is hidden from assistive technology.
+ */
+import { looks, sequence, type Motif } from '../lib/covers';
+
+interface Props {
+  /** Anything stable: a slug works well. Decides the composition. */
+  seed: string;
+  /** Key of a look in lib/covers.ts (a research category, a service accent, 'film', 'course'). */
+  look?: string;
+  motif?: Motif;
+  /** Large serif caption, bottom left. */
+  label?: string;
+  /** Small upper-case caption, top left. */
+  index?: string;
+  class?: string;
+}
+
+const { seed, look = 'default', motif, label, index, class: className } = Astro.props;
+const chosen = looks[look] ?? looks.default;
+const rnd = sequence(seed);
+const between = (min: number, max: number) => Math.round(min + rnd() * (max - min));
+const [a, b, c] = chosen.colours;
+const style = [
+  `--a:${a}`,
+  `--b:${b}`,
+  `--c:${c}`,
+  `--x1:${between(8, 42)}%`,
+  `--y1:${between(5, 45)}%`,
+  `--x2:${between(58, 96)}%`,
+  `--y2:${between(52, 100)}%`,
+  `--rot:${between(100, 200)}deg`,
+  `--mx:${between(52, 82)}%`,
+  `--my:${between(30, 62)}%`,
+  `--mr:${between(-14, 14)}deg`,
+].join(';');
+const shape = motif ?? chosen.motif;
+
+const octagon = (r: number) =>
+  Array.from({ length: 8 }, (_, i) => {
+    const t = (Math.PI / 8) * (2 * i + 1);
+    return `${(100 + r * Math.cos(t)).toFixed(1)},${(100 + r * Math.sin(t)).toFixed(1)}`;
+  }).join(' ');
+---
+
+<div class:list={['cover', chosen.dark && 'cover--dark', className]} style={style} aria-hidden="true">
+  <svg class="cover__motif" viewBox="0 0 200 200" focusable="false">
+    {shape === 'octagon' && [92, 74, 56, 38, 20].map((r) => <polygon points={octagon(r)} />)}
+    {shape === 'rings' && [94, 78, 62, 46, 30, 14].map((r) => <circle cx="100" cy="100" r={r} />)}
+    {
+      shape === 'pulse' && (
+        <>
+          <path d="M0 100h52l10-26 14 58 16-92 14 84 10-24h84" />
+          <path d="M0 132h200M0 68h200" opacity=".45" />
+        </>
+      )
+    }
+    {
+      shape === 'cross' && (
+        <>
+          <path d="M76 20h48v56h56v48h-56v56H76v-56H20V76h56z" />
+          <path d="M88 44h24v44h44v24h-44v44H88v-44H44V88h44z" opacity=".6" />
+        </>
+      )
+    }
+    {shape === 'steps' && [0, 1, 2, 3, 4].map((i) => <path d={`M${10 + i * 6} ${178 - i * 30}h${36}v-30h36v-30h36v-30h${36 - i * 6}`} opacity={1 - i * 0.16} />)}
+    {
+      shape === 'dots' &&
+        Array.from({ length: 7 }, (_, row) => Array.from({ length: 7 }, (_, col) => <circle cx={22 + col * 26} cy={22 + row * 26} r={2 + ((row * 3 + col * 5) % 7)} />))
+    }
+    {
+      shape === 'ropes' && (
+        <>
+          {[52, 84, 116, 148].map((y) => (
+            <path d={`M6 ${y}q94 ${14} 188 0`} />
+          ))}
+          <path d="M22 30v150M178 30v150" />
+        </>
+      )
+    }
+  </svg>
+  {index && <span class="cover__index">{index}</span>}
+  {label && <span class="cover__label">{label}</span>}
+</div>

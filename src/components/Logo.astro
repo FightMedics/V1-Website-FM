@@ -1,0 +1,51 @@
+---
+/** Emblem plus wordmark. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={['logo', className]} aria-label="FightMedics home">
+  <img src="/logo.png" width="40" height="40" alt="" decoding="async" />
+  <span class="logo__word" aria-hidden="true">Fight<b>Medics</b></span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+  }
+  .logo img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .logo__word {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .logo__word b {
+    font-weight: 600;
+    color: var(--c-brand);
+  }
+  :global(.theme-dark) .logo__word b {
+    color: var(--c-brand-bright);
+  }
+  /* The header can sit over red bands as well as dark ones, where a red word would vanish. */
+  :global(.site-nav.is-over-dark) .logo {
+    color: var(--c-white);
+  }
+  :global(.site-nav.is-over-dark) .logo__word b {
+    color: inherit;
+  }
+  :global(.site-nav.is-open) .logo {
+    color: var(--c-ink);
+  }
+  :global(.site-nav.is-open) .logo__word b {
+    color: var(--c-brand);
+  }
+</style>

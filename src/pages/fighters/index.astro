@@ -1,0 +1,247 @@
+---
+/**
+ * /fighters/: what happens medically for a fighter on a card FightMedics covers.
+ * The copy is the "For fighters" section of the previous home page (src/data/home.ts),
+ * with the research and films written for fighters gathered beneath it.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FilmCard from '../../components/FilmCard.astro';
+import Icon from '../../components/Icon.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import RichText from '../../components/RichText.astro';
+import { fighters } from '../../data/home';
+import { site } from '../../data/site';
+
+const allResearch = await getCollection('research');
+const forFighters = allResearch
+  .filter((entry) => entry.data.audience.includes('fighters'))
+  .sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      b.data.publishDate.getTime() - a.data.publishDate.getTime() ||
+      a.data.title.localeCompare(b.data.title),
+  );
+const research = forFighters.slice(0, 6);
+
+// The three films that follow a fighter through the night, in this order.
+const filmIds = ['a-fighters-night-start-to-finish', 'after-the-final-bell', 'when-to-stop-a-fight'];
+const allFilms = await getCollection('films');
+const films = filmIds.map((id) => allFilms.find((entry) => entry.id === id)).filter((entry) => entry !== undefined);
+
+const title = 'For fighters';
+const description =
+  'Fighting on a card FightMedics covers? What happens medically, from your medical form and pre-fight check to suspensions and getting back to sparring.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: title, item: `${site.origin}/fighters/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <!-- Header -->
+  <section class="mesh-hero" data-nav-light>
+    <div class="mesh-hero__bg"><Cover seed="for-fighters" look="film" motif="octagon" /></div>
+    <div class="container">
+      <p class="crumbs">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{fighters.eyebrow}</span>
+      </p>
+      <h1 class="h1">Fighting on a card <em class="accent" data-mark="underline">we cover?</em></h1>
+    </div>
+  </section>
+
+  <section class="section section--sm theme-dark fighter-intro" data-nav-light>
+    <div class="container">
+      <div class="split split--even" data-reveal>
+        <p class="text-lg">{fighters.lead}</p>
+        <div class="cluster fighter-intro__actions">
+          <a class="btn btn--sun" href={fighters.record.button.href} rel="noopener">
+            {fighters.record.button.label}
+            <Icon name="external" size={14} />
+          </a>
+          <a class="btn btn--secondary" href="#steps">The four steps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The four steps -->
+  <section class="section section--lg" id="steps">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>From booked to <em class="accent" data-mark="loop">back sparring</em></h2>
+        <p>What happens medically, in the order it happens.</p>
+      </div>
+      <ol class="nrows fighter-steps" role="list">
+        {
+          fighters.steps.map((step) => (
+            <li class="nrow" data-reveal>
+              <span class="nrow__num" aria-hidden="true">
+                {step.n}
+              </span>
+              <div class="fighter-steps__head">
+                <p class="eyebrow eyebrow--sm">{step.when}</p>
+                <h3 class="nrow__title">{step.title}</h3>
+              </div>
+              <p class="nrow__text">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- View my record -->
+  <section class="section section--lg theme-dark fighter-record" id="record" data-nav-light>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="split" data-reveal>
+        <h2>Your record, <em class="accent" data-mark="underline">any time</em></h2>
+        <div class="fighter-record__body">
+          <p class="text-lg">{fighters.record.body}</p>
+          <div class="cluster">
+            <a class="btn btn--sun" href={fighters.record.button.href} rel="noopener">
+              {fighters.record.button.label}
+              <Icon name="external" size={14} />
+            </a>
+          </div>
+          <p class="text-muted fighter-record__coaches"><RichText parts={fighters.coachesLine} /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Read the evidence -->
+  {
+    research.length > 0 && (
+      <section class="section section--lg" id="evidence">
+        <div class="container">
+          <div class="fighter-head" data-reveal>
+            <div class="stack">
+              <h2>
+                Read <em class="accent" data-mark="underline">the evidence</em>
+              </h2>
+              <p class="measure-narrow">Plain-English reviews of the research on fighter health, written for the people taking the risks. Every claim carries a numbered source.</p>
+            </div>
+            <a class="btn btn--secondary" href="/research/?audience=fighters">
+              All research for fighters
+            </a>
+          </div>
+          <div class="card-grid" data-reveal-group>
+            {research.map((entry) => (
+              <ResearchCard entry={entry} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Films -->
+  {
+    films.length > 0 && (
+      <section class="section section--lg section--flush-top" id="films">
+        <div class="container">
+          <div class="fighter-head" data-reveal>
+            <div class="stack">
+              <h2>
+                Your night, <em class="accent">on film</em>
+              </h2>
+              <p class="measure-narrow">Three short films from our side of the cage, each with an article that goes deeper.</p>
+            </div>
+            <a class="btn btn--secondary" href="/films/">
+              All films
+            </a>
+          </div>
+          <div class="card-grid" data-reveal-group>
+            {films.map((entry) => (
+              <FilmCard entry={entry} />
+            ))}
+          </div>
+          <p class="note fighter-note">General information, not medical advice for an individual. If you are worried about a head injury, call NHS 111, or 999 in an emergency.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand>Running <em class="accent" data-mark="underline">a show?</em></CtaBand>
+</Base>
+
+<style>
+  .fighter-intro {
+    padding-top: 0;
+  }
+  .fighter-intro .text-lg {
+    max-width: 38rem;
+  }
+  @media (min-width: 62em) {
+    .fighter-intro__actions {
+      justify-content: flex-end;
+    }
+  }
+
+  /* The four steps */
+  .fighter-steps {
+    margin: 0;
+    padding: 0;
+  }
+  .fighter-steps__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .fighter-steps__head .eyebrow {
+    color: var(--accent);
+  }
+  .fighter-steps .nrow__text {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+  @media (min-width: 62em) {
+    .fighter-steps__head {
+      grid-column: 2 / span 5;
+    }
+  }
+
+  /* View my record */
+  .fighter-record {
+    overflow: clip;
+  }
+  .fighter-record__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+  }
+  .fighter-record__coaches :global(a) {
+    color: var(--c-white);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Evidence and films */
+  .fighter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .fighter-note {
+    max-width: 46rem;
+    margin: var(--sp-8) auto 0;
+    text-align: center;
+  }
+</style>

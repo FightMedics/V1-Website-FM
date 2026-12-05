@@ -1,0 +1,290 @@
+---
+/**
+ * Contact page: the request-cover form, the contact details beside it and the promoter FAQ.
+ * All copy comes from the data files (`requestCover`, `faq`, `fighters` and `courseSection` in
+ * src/data/home.ts, `coachesHeader` in src/data/coaches.ts).
+ * There is no closing call-to-action band: the page itself is the call to action.
+ */
+import Base from '../../layouts/Base.astro';
+import CoverForm from '../../components/CoverForm.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { coachesHeader } from '../../data/coaches';
+import { courseSection, faq, fighters, interestForm, requestCover } from '../../data/home';
+import { site, type RichText } from '../../data/site';
+
+const pageUrl = `${site.url}contact/`;
+const title = 'Request event medical cover';
+const description = `Request doctor and paramedic led medical cover for a combat sports event. Send the date, venue and card size, or call ${site.phone.display}.`;
+const plain = (parts: RichText) => parts.map((part) => part.text).join('');
+const coachesLink = fighters.coachesLine.find((part): part is { text: string; href: string } => 'href' in part);
+
+/** Three other reasons people get in touch, each with its own route. */
+const routes = [
+  {
+    label: fighters.eyebrow,
+    title: fighters.titleLines.join(' '),
+    text: fighters.record.body,
+    more: fighters.record.button.label,
+    href: fighters.record.button.href,
+    external: true,
+  },
+  {
+    label: coachesHeader.eyebrow,
+    title: coachesLink?.text ?? coachesHeader.titleLines.join(' '),
+    text: coachesHeader.lead,
+    more: 'Read the guide',
+    href: coachesLink?.href ?? '/coaches/',
+    external: false,
+  },
+  {
+    label: courseSection.eyebrow,
+    title: courseSection.titleLines.join(' '),
+    text: courseSection.notice,
+    more: interestForm.heading,
+    href: '/course/#register',
+    external: false,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `${title}${site.titleSuffix}`,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${site.url}#website` },
+    about: { '@id': `${site.url}#business` },
+    mainEntity: { '@id': `${site.url}#business` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    url: `${pageUrl}#faq`,
+    inLanguage: 'en-GB',
+    mainEntity: faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: plain(item.answer) },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <!-- Heading -->
+  <section class="section section--page-top contact-head">
+    <div class="container">
+      <div class="contact-head__inner" data-reveal>
+        <p class="eyebrow contact-head__eyebrow">{requestCover.eyebrow}</p>
+        <h1 class="display">
+          {requestCover.titleLines[0]} <em class="accent" data-mark="underline">{requestCover.titleLines[1]}</em>
+        </h1>
+        <p class="text-lg">{requestCover.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The form, with the contact details beside it -->
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="panel contact-form" data-reveal>
+          <CoverForm />
+        </div>
+
+        <aside class="contact-aside" aria-labelledby="contact-details-title" data-reveal>
+          <div class="contact-card">
+            <h2 class="h3" id="contact-details-title">Or talk to us <em class="accent" data-tone="sun">directly</em></h2>
+            <dl class="contact-list">
+              {
+                requestCover.contactDetails.map((detail) => (
+                  <div class="contact-list__item">
+                    <dt class="eyebrow eyebrow--sm">{detail.label}</dt>
+                    <dd>
+                      {'lines' in detail ? (
+                        detail.lines.map((line) => <span class="contact-list__line">{line}</span>)
+                      ) : 'href' in detail ? (
+                        <a href={detail.href} target={'newTab' in detail ? '_blank' : undefined} rel={'newTab' in detail ? 'noopener' : undefined}>
+                          {detail.value}
+                          {'newTab' in detail && <span class="sr-only"> on Instagram (opens in a new tab)</span>}
+                        </a>
+                      ) : (
+                        detail.value
+                      )}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="contact-card__note">{site.replyPromise} For an event in the next few days, call us.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promoter FAQ -->
+  <section class="section" id={faq.sectionId}>
+    <div class="container container--narrow">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow contact-head__eyebrow">{faq.eyebrow}</p>
+        <h2>{faq.titleLines[0]} <em class="accent">{faq.titleLines[1]}</em></h2>
+        <p class="text-lg">{faq.lead}</p>
+      </div>
+      <Faq items={faq.items} openFirst />
+    </div>
+  </section>
+
+  <!-- Other routes -->
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head section-head--left" data-reveal>
+        <h2 class="h3">Not booking <em class="accent">an event?</em></h2>
+      </div>
+      <ul class="card-grid contact-routes" role="list" data-reveal-group>
+        {
+          routes.map((route) => (
+            <li class="tile card-link">
+              <p class="eyebrow eyebrow--sm contact-routes__label">{route.label}</p>
+              <h3 class="h5">
+                <a class="stretched" href={route.href} rel={route.external ? 'noopener' : undefined}>
+                  {route.title}
+                </a>
+              </h3>
+              <p>{route.text}</p>
+              <span class="link contact-routes__more" aria-hidden="true">
+                {route.more}
+                <Icon name={route.external ? 'external' : 'arrow-right'} size={14} />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Heading block: left-aligned, as on the reference contact page. */
+  .contact-head {
+    padding-bottom: var(--sp-8);
+  }
+  .contact-head__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+  .contact-head__inner h1 {
+    max-width: 9em;
+  }
+  .contact-head__inner p.text-lg {
+    max-width: 36rem;
+  }
+  .contact-head__eyebrow {
+    color: var(--accent);
+  }
+
+  /* Form panel and details card. */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gutter);
+    align-items: start;
+  }
+  .contact-form {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border-radius: var(--r-lg) 0 var(--r-lg) var(--r-lg);
+    background: var(--c-brand);
+    color: var(--c-white);
+  }
+  .contact-card h2 {
+    max-width: 8em;
+  }
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .contact-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .contact-list__item:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .contact-list dd {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .contact-list__line {
+    display: block;
+  }
+  .contact-list a {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.5);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--t-fast);
+  }
+  .contact-list a:hover {
+    text-decoration-color: currentColor;
+  }
+  .contact-card__note {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 62em) {
+    .contact-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .contact-form {
+      grid-column: 1 / span 8;
+    }
+    .contact-aside {
+      grid-column: 9 / span 4;
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  /* Other routes. */
+  .contact-routes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contact-routes__label {
+    color: var(--accent);
+  }
+  .contact-routes .tile {
+    gap: var(--sp-3);
+    padding: 2rem 1.75rem;
+  }
+  .contact-routes__more {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .contact-routes .tile p:not(.eyebrow) {
+    color: var(--fg-muted);
+    margin-bottom: var(--sp-3);
+  }
+</style>

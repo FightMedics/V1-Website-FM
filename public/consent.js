@@ -1,0 +1,82 @@
+/* Cookie consent + Google Tag Manager. One plain script, loaded on every page.
+   GTM is NOT requested until the visitor presses Accept; Reject and "no choice
+   yet" load nothing. The choice is kept in localStorage ("fm:consent") and can
+   be changed from any "Cookie settings" link (data-cookie-settings).
+   The banner is styled by the site stylesheet (.fm-consent). */
+(function () {
+  var GTM_ID = "GTM-NG8SVTD2";
+  var KEY = "fm:consent";
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* non-fatal */ } }
+
+  var loaded = false;
+  function loadGtm() {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+    document.head.appendChild(s);
+  }
+
+  var box = null;
+  var opener = null;
+
+  function close() {
+    if (!box) return;
+    box.remove();
+    box = null;
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+
+  function choose(value) {
+    var before = read();
+    write(value);
+    close();
+    if (value === "granted") loadGtm();
+    /* A tag that is already running cannot be unloaded, so a withdrawal reloads. */
+    else if (before === "granted") location.reload();
+  }
+
+  function open(fromElement) {
+    if (box) return;
+    opener = fromElement || null;
+    box = document.createElement("div");
+    box.className = "fm-consent";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie consent");
+    box.innerHTML =
+      "<h2>Can we measure visits?</h2>" +
+      "<p>We would like to use Google Tag Manager to count visits and see which pages help. " +
+      "It sets cookies and sends data to Google. Nothing loads unless you accept. " +
+      'See our <a href="/privacy/#cookies">privacy and cookies page</a>.</p>' +
+      '<div class="fm-consent-row">' +
+      '<button type="button" data-fm="denied">Reject</button>' +
+      '<button type="button" data-fm="granted">Accept</button></div>';
+    box.addEventListener("click", function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute("data-fm");
+      if (v) choose(v);
+    });
+    document.body.appendChild(box);
+    if (fromElement) {
+      var first = box.querySelector("button");
+      if (first) first.focus();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-cookie-settings]");
+    if (t) { e.preventDefault(); open(t); }
+  });
+
+  var saved = read();
+  if (saved === "granted") loadGtm();
+  else if (saved !== "denied") {
+    if (document.readyState === "complete") open();
+    else window.addEventListener("load", function () { open(); });
+  }
+})();

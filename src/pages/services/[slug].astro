@@ -1,0 +1,255 @@
+---
+/**
+ * /services/<slug>/: one page for each of the four services.
+ * Content is in src/data/services.ts and comes from the original site's copy.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import Slider from '../../components/Slider.astro';
+import { services } from '../../data/nav';
+import { faqFor, serviceDetails } from '../../data/services';
+import { site } from '../../data/site';
+import { twoDigits } from '../../lib/format';
+
+export function getStaticPaths() {
+  return serviceDetails.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const look = services.find((entry) => entry.slug === service.slug)?.accent;
+const allResearch = await getCollection('research');
+const research = service.research.map((id) => allResearch.find((entry) => entry.id === id)).filter((entry) => entry !== undefined);
+const questions = faqFor(service);
+const others = serviceDetails.filter((entry) => entry.slug !== service.slug);
+const url = `${site.origin}/services/${service.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.summary,
+    serviceType: 'Event medical cover for combat sports',
+    url,
+    provider: { '@id': `${site.url}#business` },
+    areaServed: { '@type': 'Country', name: 'United Kingdom' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.origin}/services/` },
+      { '@type': 'ListItem', position: 3, name: service.title, item: url },
+    ],
+  },
+];
+---
+
+<Base title={service.title} description={service.description} jsonLd={jsonLd}>
+  <section class="mesh-hero" data-nav-light>
+    <div class="mesh-hero__bg"><Cover seed={service.slug} look={look} /></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/services/">Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{service.title}</span>
+      </nav>
+      <h1 class="h1">
+        {service.heading.before}{' '}<em class="accent" data-mark="underline">{service.heading.accent}</em>{service.heading.after ? ` ${service.heading.after}` : ''}
+      </h1>
+      <p class="text-lg service-summary">{service.summary}</p>
+    </div>
+  </section>
+
+  <!-- What this covers -->
+  <section class="section" aria-labelledby="covers-heading">
+    <div class="container">
+      <div class="split" data-reveal>
+        <h2 id="covers-heading">What this <em class="accent">covers</em></h2>
+        <div class="stack">
+          <p class="text-lg">What you can expect from this part of the cover.</p>
+          {
+            service.links && (
+              <ul class="service-links" role="list">
+                {service.links.map((link) => (
+                  <li>
+                    <a class="link" href={link.href}>
+                      {link.label} <Icon name="arrow-right" size={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </div>
+      <ol class="nrows service-covers" role="list">
+        {
+          service.covers.map((cover, index) => (
+            <li class="nrow" data-reveal>
+              <span class="nrow__num" aria-hidden="true">{twoDigits(index + 1)}</span>
+              <h3 class="nrow__title">{cover.title}</h3>
+              <p class="nrow__text">{cover.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- How it fits the night -->
+  <section class="section section--lg theme-dark service-night" data-nav-light aria-labelledby="night-heading">
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="night-heading">How it fits <em class="accent" data-mark="underline">the night</em></h2>
+      </div>
+      <ol class:list={['card-grid', service.night.length === 4 ? 'card-grid--4' : null, 'service-night__grid']} role="list" data-reveal-group>
+        {
+          service.night.map((step, index) => (
+            <li class="gcard-wrap">
+              <p class="eyebrow">{step.when}</p>
+              <div class="gcard">
+                <span class="tile__num" aria-hidden="true">{twoDigits(index + 1)}</span>
+                <h3 class="gcard__title">{step.title}</h3>
+                <p class="gcard__text">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- The evidence -->
+  {
+    research.length > 0 && (
+      <section class="section section--flush-bottom" aria-labelledby="evidence-heading">
+        <div class="container">
+          <div class="service-head" data-reveal>
+            <div class="stack">
+              <h2 id="evidence-heading">
+                Read the <em class="accent">evidence</em>
+              </h2>
+              <p class="measure-narrow">What the published research says, with every source shown.</p>
+            </div>
+            <a class="btn btn--secondary" href="/research/">All research</a>
+          </div>
+        </div>
+        <Slider label={`Research related to ${service.title}`}>
+          {research.map((entry) => (
+            <li>
+              <ResearchCard entry={entry} />
+            </li>
+          ))}
+        </Slider>
+      </section>
+    )
+  }
+
+  <!-- Questions -->
+  {
+    questions.length > 0 && (
+      <section class="section" aria-labelledby="questions-heading">
+        <div class="container">
+          <div class="service-faq">
+            <div class="stack" data-reveal>
+              <h2 id="questions-heading">
+                Questions <em class="accent">promoters ask</em>
+              </h2>
+              <p>
+                <a class="link" href="/contact/#faq">
+                  All booking questions <Icon name="arrow-right" size={14} />
+                </a>
+              </p>
+            </div>
+            <div>
+              <Faq items={questions} openFirst />
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- The other services -->
+  <section class="section section--flush-top" aria-labelledby="others-heading">
+    <div class="container">
+      <div class="section-head section-head--left" data-reveal>
+        <h2 id="others-heading" class="h3">The rest of the cover</h2>
+      </div>
+      <ul class="card-grid" role="list" data-reveal-group>
+        {
+          others.map((other) => (
+            <li class="tile card-link">
+              <h3 class="tile__title h5">
+                <a class="stretched" href={`/services/${other.slug}/`}>
+                  {other.title}
+                </a>
+              </h3>
+              <p>{services.find((entry) => entry.slug === other.slug)?.short}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .service-summary {
+    max-width: 44rem;
+    margin-top: var(--sp-5);
+  }
+  .service-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+  }
+  .service-covers {
+    margin-top: var(--sp-8);
+    padding: 0;
+  }
+  .service-night {
+    overflow: clip;
+  }
+  .service-night__grid {
+    padding: 0;
+    margin: 0;
+  }
+  .service-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .service-faq {
+    display: grid;
+    gap: var(--sp-7) var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 62em) {
+    .service-faq {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .service-faq > :first-child {
+      grid-column: 1 / span 4;
+    }
+    .service-faq > :last-child {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>

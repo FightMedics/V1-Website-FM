@@ -1,0 +1,97 @@
+---
+/**
+ * "Recent cards we covered" on the home page.
+ *
+ * The section ships empty and hidden. scripts/events-covered.ts asks the records system
+ * (GET /api/public/events-covered) for the list and shows the section only when at least one
+ * event comes back. While loading, when the list is empty and when the request fails,
+ * nothing is shown at all: that is how the previous site behaved.
+ */
+import Icon from './Icon.astro';
+import { eventsCovered } from '../data/home';
+import { crm } from '../data/site';
+
+const { sectionId, galleryLink, limit, sportLabels, metaSeparator } = eventsCovered;
+---
+
+<section
+  class="section events"
+  id={sectionId}
+  aria-labelledby="covered-h"
+  hidden
+  data-events-covered
+  data-endpoint={crm.endpoints.eventsCovered}
+  data-limit={limit}
+  data-separator={metaSeparator}
+  data-sports={JSON.stringify(sportLabels)}
+>
+  <div class="container">
+    <div class="section-head">
+      <h2 id="covered-h">Recent cards <em class="accent" data-mark="underline">we covered</em></h2>
+    </div>
+
+    <ul class="nrows events__list" role="list" data-events-list></ul>
+
+    <p class="events__more" data-events-gallery hidden>
+      <a class="link" href={galleryLink.href}>{galleryLink.label} <Icon name="arrow-right" size={14} /></a>
+    </p>
+  </div>
+
+  {/* One row. The script clones it for each event, so the markup and its styles stay in this file. */}
+  <template data-events-row>
+    <li class="nrow events__row">
+      <time class="nrow__num events__date" data-events-date></time>
+      <h3 class="nrow__title events__name" data-events-name></h3>
+      <p class="nrow__text events__meta" data-events-meta></p>
+    </li>
+  </template>
+</section>
+
+<script>
+  import '../scripts/events-covered';
+</script>
+
+<style>
+  .events__list {
+    margin: 0;
+    padding: 0;
+  }
+  .events__row {
+    gap: var(--sp-2) var(--gutter);
+    padding-block: var(--sp-6);
+  }
+  .events__date {
+    font-size: var(--fs-h5);
+    color: var(--mark);
+    white-space: nowrap;
+  }
+  .events__name {
+    font-size: var(--fs-h5);
+    letter-spacing: -0.03em;
+  }
+  .events__meta {
+    color: var(--fg-muted);
+  }
+  .events__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--sp-7);
+  }
+  .events__more[hidden] {
+    display: none;
+  }
+  @media (min-width: 62em) {
+    .events__row {
+      align-items: baseline;
+    }
+    .events__date {
+      grid-column: 1 / span 2;
+    }
+    .events__name {
+      grid-column: 3 / span 5;
+    }
+    .events__meta {
+      grid-column: 8 / span 5;
+    }
+  }
+</style>

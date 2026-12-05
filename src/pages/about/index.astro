@@ -1,0 +1,445 @@
+---
+/**
+ * /about/ ("Story"). Every statement about the company on this page comes from the previous
+ * site's copy (src/data/home.ts and src/data/site.ts): the standard section, the capability
+ * section, the closing statement, the hero facts and the contact details. Nothing else is known
+ * about the company's history or people, so nothing else is said.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { capability, closingStatement, eventsCovered, hero, standard } from '../../data/home';
+import { site } from '../../data/site';
+import { categories } from '../../content.config';
+
+// The six sports named across the old site, in the order it listed them.
+const sports = Object.entries(eventsCovered.sportLabels)
+  .filter(([key]) => key !== 'other')
+  .map(([key, label]) => ({ key, label }));
+const sportLooks = ['cover', 'film', 'course', 'readiness', 'support', 'pathway'];
+const sportMotifs = ['octagon', 'ropes', 'rings', 'pulse', 'dots', 'steps'] as const;
+
+const [cover, , pathway, support] = capability.items;
+// "Care that follows the fighter past fight night." closes the pathway copy; here it is the heading, so the body stops before it.
+const pathwayLine = 'Care that follows the fighter past fight night.';
+const principles = [
+  {
+    when: 'The team',
+    title: 'Briefed on the sport, not just the protocol',
+    body: 'We staff every card with clinicians who understand a stoppage decision.',
+  },
+  { when: 'The plan', title: 'We plan the event with you', body: support.body },
+  { when: 'Fight night', title: 'We stay until the last fighter is cleared', body: cover.body },
+  { when: 'Afterwards', title: pathwayLine.replace(/\.$/, ''), body: pathway.body.replace(pathwayLine, '').trim() },
+];
+
+// Three articles: featured ones first, then one per topic so the three differ.
+const order = Object.keys(categories);
+const research = (await getCollection('research')).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured) || order.indexOf(a.data.category) - order.indexOf(b.data.category) || a.data.title.localeCompare(b.data.title),
+);
+const seen = new Set<string>();
+const picks = [...research.filter((e) => !seen.has(e.data.category) && seen.add(e.data.category)), ...research].filter((e, i, all) => all.indexOf(e) === i).slice(0, 3);
+
+const description = 'Why FightMedics exists: doctor and paramedic led medical cover for combat sports, built to close the gap in fighter safety standards.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${site.url}about/#webpage`,
+    url: `${site.url}about/`,
+    name: `Our story${site.titleSuffix}`,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${site.url}#website` },
+    about: { '@id': `${site.url}#business` },
+    mainEntity: { '@id': `${site.url}#business` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Our story', item: `${site.url}about/` },
+    ],
+  },
+];
+---
+
+<Base title="Our story" description={description} jsonLd={jsonLd}>
+  <!-- The statement -->
+  <section class="plain-hero about-hero">
+    <div class="container" data-reveal>
+      <h1 class="display">If they fall, we are there <em class="accent" data-mark="underline">to catch them</em></h1>
+      <p class="text-lg">{closingStatement.body}</p>
+      <div class="cluster cluster--center">
+        <a class="btn" href="/services/">What we put at ringside</a>
+        <a class="btn btn--secondary" href="/contact/">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The sports we cover, as a strip of covers -->
+  <section class="about-strip" aria-labelledby="about-sports">
+    <h2 class="sr-only" id="about-sports">Sports we cover</h2>
+    <ul class="about-strip__list" role="list" data-reveal-group>
+      {
+        sports.map((sport, i) => (
+          <li class="about-strip__item">
+            <Cover seed={`about-${sport.key}`} look={sportLooks[i % sportLooks.length]} motif={sportMotifs[i % sportMotifs.length]} />
+            <span class="about-strip__label">{sport.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Four facts -->
+  <section class="section section--sm">
+    <div class="container">
+      <dl class="facts" data-reveal-group>
+        {
+          hero.opening.facts.map((fact) => (
+            <div class="facts__item">
+              <dt class="eyebrow eyebrow--sm">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Why we exist -->
+  <section class="section section--lg" id="why">
+    <div class="container">
+      <div class="about-why">
+        <div class="about-why__text stack" data-reveal>
+          <h2>Why FightMedics <em class="accent" data-mark="underline">exists</em></h2>
+          <p class="text-lg">{standard.lead}</p>
+          <p>Our medical standards follow SafeMMA and England Boxing practice, and the course we are building is mapped to the same two bodies.</p>
+          <p><a class="link" href="/modules/">See the nine modules <Icon name="arrow-right" size={14} /></a></p>
+        </div>
+        <div class="about-why__art" data-reveal>
+          <Cover seed="about-standard" look="cover" motif="octagon" />
+        </div>
+      </div>
+      <div class="stats stats--3 about-stats" data-reveal-group>
+        {
+          standard.stats.map((stat) => (
+            <div class="stat">
+              <p class="stat__num">{stat.value}</p>
+              <p class="stat__text">{stat.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section section--lg theme-dark about-how" id="how" data-nav-light>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>How <em class="accent" data-mark="loop">we work</em></h2>
+        <p class="text-lg text-muted">Four habits that shape a card we cover, from the first planning call to the weeks after the final bell.</p>
+      </div>
+      <ol class="card-grid card-grid--4 about-how__grid" role="list" data-reveal-group>
+        {
+          principles.map((item, i) => (
+            <li class="gcard-wrap">
+              <p class="eyebrow">{item.when}</p>
+              <div class="gcard">
+                <span class="tile__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="gcard__title">{item.title}</h3>
+                <p class="gcard__text">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="cluster cluster--center about-how__foot" data-reveal>
+        <a class="btn btn--sun" href="/services/">See our services</a>
+        <a class="btn btn--secondary" href="/fighters/">What fighters can expect</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evidence first -->
+  {
+    picks.length > 0 && (
+      <section class="section section--lg" id="evidence">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <h2>
+              Evidence <em class="accent" data-mark="underline">first</em>
+            </h2>
+            <p class="text-lg">A standard is only worth the evidence under it. Our research library reviews the combat sports medicine literature in plain English, with every claim numbered and linked to its source.</p>
+          </div>
+          <div class="card-grid" data-reveal-group>
+            {picks.map((entry) => <ResearchCard entry={entry} />)}
+          </div>
+          <div class="cluster cluster--center about-evidence__foot" data-reveal>
+            <a class="btn btn--secondary" href="/research/">All {research.length} articles</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Where we are -->
+  <section class="section section--flush-top" id="where">
+    <div class="container">
+      <div class="panel about-where" data-reveal>
+        <div class="stack">
+          <h2>Where to <em class="accent">find us</em></h2>
+          <p class="text-lg">We are based in Nottingham and cover combat sports events across the UK. The lines are open every day of the week.</p>
+          <div class="cluster">
+            <a class="btn" href="/contact/">Request cover</a>
+            <a class="btn btn--secondary" href={site.instagram.url} target="_blank" rel="noopener">
+              <Icon name="instagram" />
+              {site.instagram.handle}
+              <span class="sr-only">on Instagram (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+        <dl class="about-where__list">
+          <div>
+            <dt class="eyebrow eyebrow--sm">Base</dt>
+            <dd>
+              {site.address.lines.map((line) => <span>{line}</span>)}
+            </dd>
+          </div>
+          <div>
+            <dt class="eyebrow eyebrow--sm">Lines open</dt>
+            <dd>{site.hours.linesOpen}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow eyebrow--sm">Phone</dt>
+            <dd><a href={site.phone.href}>{site.phone.display}</a></dd>
+          </div>
+          <div>
+            <dt class="eyebrow eyebrow--sm">Email</dt>
+            <dd><a href={site.emailHref}>{site.email}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand>Want us <em class="accent" data-mark="underline">in your corner?</em></CtaBand>
+</Base>
+
+<style>
+  .about-hero {
+    padding-bottom: var(--sp-8);
+  }
+  .about-hero h1 {
+    max-width: 12em;
+  }
+
+  /* ---------- Sports strip: a row of covers that runs off both edges ---------- */
+  .about-strip {
+    overflow: clip;
+  }
+  .about-strip__list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--sp-2);
+    width: 118%;
+    margin: 0 -9%;
+    padding: 0;
+  }
+  .about-strip__item {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--r-md);
+    overflow: clip;
+    color: var(--c-white);
+  }
+  .about-strip__item:nth-child(even) {
+    translate: 0 1.5rem;
+  }
+  .about-strip {
+    padding-bottom: 1.5rem;
+  }
+  .about-strip__label {
+    position: absolute;
+    z-index: 2;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.1rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 61.99em) {
+    .about-strip__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 112%;
+      margin: 0 -6%;
+    }
+    .about-strip__item:nth-child(even) {
+      translate: none;
+    }
+    .about-strip__item:nth-child(3n + 2) {
+      translate: 0 1.5rem;
+    }
+    .about-strip__label {
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0.8rem;
+    }
+    /* Keep the labels of the outer tiles clear of the screen edge. */
+    .about-strip__item:nth-child(3n + 1) .about-strip__label {
+      left: 1.75rem;
+    }
+  }
+
+  /* ---------- Facts ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem var(--gutter);
+    margin: 0;
+  }
+  .facts__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line-strong);
+  }
+  .facts dt {
+    color: var(--fg-muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 62em) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Why we exist ---------- */
+  .about-why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7) var(--gutter);
+    align-items: center;
+  }
+  .about-why__text {
+    --stack: var(--sp-5);
+  }
+  .about-why__text p {
+    max-width: 34rem;
+  }
+  .about-why__art {
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    overflow: clip;
+  }
+  .about-stats {
+    margin-top: var(--section);
+  }
+  @media (min-width: 62em) {
+    .about-why {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .about-why__text {
+      grid-column: 1 / span 5;
+    }
+    .about-why__art {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* ---------- How we work ---------- */
+  .about-how {
+    overflow: clip;
+  }
+  .about-how__grid {
+    margin: 0;
+    padding: 0;
+  }
+  .about-how__foot {
+    margin-top: var(--sp-8);
+  }
+
+  /* ---------- Evidence ---------- */
+  .about-evidence__foot {
+    margin-top: var(--sp-7);
+  }
+
+  /* ---------- Where we are ---------- */
+  .about-where {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7) var(--gutter);
+    align-items: start;
+  }
+  .about-where .stack {
+    --stack: var(--sp-5);
+  }
+  .about-where .stack p {
+    max-width: 30rem;
+  }
+  .about-where__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6) var(--gutter);
+    margin: 0;
+  }
+  .about-where__list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line-soft);
+    min-width: 0;
+  }
+  .about-where__list dt {
+    color: var(--c-ink-50);
+  }
+  .about-where__list dd {
+    margin: 0;
+    font-size: var(--fs-h6);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .about-where__list dd span {
+    display: block;
+  }
+  .about-where__list a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 29.99em) {
+    .about-where__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 62em) {
+    .about-where {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .about-where > .stack {
+      grid-column: 1 / span 5;
+    }
+    .about-where__list {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

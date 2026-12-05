@@ -1,0 +1,456 @@
+---
+/**
+ * Site header: logo, a floating glass pill of links with drop-down panels, and the
+ * main call to action. Below 68em it collapses to a full-screen menu.
+ * Behaviour lives in src/scripts/nav.ts.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { mainNav } from '../data/nav';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.split('?')[0]));
+const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+
+<header class="site-nav" data-nav>
+  <div class="site-nav__bar">
+    <Logo class="site-nav__logo" />
+
+    <nav class="site-nav__pill" aria-label="Main">
+      <ul role="list">
+        {
+          mainNav.map((item) => (
+            <li>
+              {item.children ? (
+                <button type="button" class="site-nav__link" aria-expanded="false" aria-controls={id(item.label)} data-nav-toggle data-current={isCurrent(item.href) ? 'true' : undefined}>
+                  <span>{item.label}</span>
+                  <Icon name="chevron-down" size={14} />
+                </button>
+              ) : (
+                <a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  <span>{item.label}</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-nav__actions">
+      <a class="btn" href="/contact/">Request cover</a>
+    </div>
+
+    <button type="button" class="site-nav__burger" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="site-nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="site-nav__panels">
+    {
+      mainNav
+        .filter((item) => item.children)
+        .map((item) => (
+          <div class="nav-panel" id={id(item.label)} data-nav-panel hidden>
+            <div class="nav-panel__inner">
+              <ul class="nav-panel__links" role="list">
+                {item.children!.map((link) => (
+                  <li>
+                    <a class="nav-panel__link" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                      <span class="nav-panel__label">
+                        {link.label}
+                        {link.external && <Icon name="external" size={13} />}
+                      </span>
+                      {link.note && <span class="nav-panel__note">{link.note}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {item.feature && (
+                <a class="nav-panel__feature" href={item.feature.href}>
+                  <span class="nav-panel__feature-title">{item.feature.title}</span>
+                  <span class="nav-panel__feature-text">{item.feature.text}</span>
+                  <span class="btn btn--sm">{item.feature.cta}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ))
+    }
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <div class="mobile-menu__scroll">
+      <ul class="mobile-menu__list" role="list">
+        {
+          mainNav.map((item) => (
+            <li>
+              {item.children ? (
+                <details class="mobile-menu__group">
+                  <summary>
+                    <span>{item.label}</span>
+                    <Icon name="chevron-down" size={18} />
+                  </summary>
+                  <ul role="list">
+                    <li>
+                      <a href={item.href}>{item.label === 'Fighters & coaches' ? 'For fighters' : `All ${item.label.toLowerCase()}`}</a>
+                    </li>
+                    {item.children
+                      .filter((link) => link.href !== item.href)
+                      .map((link) => (
+                        <li>
+                          <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
+              ) : (
+                <a class="mobile-menu__link" href={item.href}>
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--block" href="/contact/">Request cover</a>
+        <a class="btn btn--secondary btn--block" href="tel:+447421354999">Call 07421 354999</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="nav-backdrop" data-nav-backdrop hidden></div>
+
+<style>
+  .site-nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 800;
+    padding-top: var(--nav-top);
+    color: var(--c-ink);
+    transition: transform 0.5s var(--ease);
+    pointer-events: none;
+  }
+  .site-nav > * {
+    pointer-events: auto;
+  }
+  .site-nav[data-hidden='true'] {
+    transform: translateY(calc(-100% - 1rem));
+  }
+  .site-nav__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--nav-h);
+    max-width: calc(var(--max) + var(--margin) * 2);
+    margin-inline: auto;
+    padding-inline: calc(var(--margin) + 0.75rem);
+  }
+  .site-nav__logo,
+  .site-nav__actions {
+    flex: 1 1 0;
+    display: flex;
+    transition:
+      opacity 0.3s,
+      transform 0.4s var(--ease);
+  }
+  .site-nav__actions {
+    justify-content: flex-end;
+  }
+  .site-nav__actions .btn {
+    padding-block: 0.875rem;
+  }
+
+  /* The glass pill */
+  .site-nav__pill {
+    flex: none;
+    padding-inline: 1rem;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow:
+      inset -5px -4px 5px 0 rgb(255 255 255 / 0.14),
+      inset 4px 19px 13px -10px rgb(124 72 38 / 0.1);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .site-nav__pill ul {
+    display: flex;
+    margin: 0;
+  }
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .site-nav__link:hover,
+  .site-nav__link[aria-expanded='true'],
+  .site-nav__link[aria-current='page'],
+  .site-nav__link[data-current='true'] {
+    color: var(--c-brand);
+  }
+  .site-nav__link :global(svg) {
+    transition: transform 0.4s var(--ease);
+  }
+  .site-nav__link[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  /* Light logo and button when the header sits over a dark or coloured band */
+  .site-nav.is-over-dark .site-nav__logo {
+    color: var(--c-white);
+  }
+  .site-nav.is-over-dark .site-nav__actions .btn {
+    --btn-bg: var(--c-white);
+    --btn-fg: var(--c-ink);
+  }
+  .site-nav.is-over-dark .site-nav__burger {
+    background: rgb(255 255 255 / 0.9);
+  }
+  .site-nav.is-open .site-nav__logo {
+    color: var(--c-ink);
+  }
+
+  /* Drop-down panels */
+  .site-nav__panels {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    max-width: calc(var(--max) + var(--margin) * 2);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+    pointer-events: none;
+  }
+  .nav-panel {
+    pointer-events: auto;
+    margin-top: 0.25rem;
+    padding: calc(var(--nav-h) + var(--nav-top) + 1rem) 1.5rem 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--c-canvas-2);
+    box-shadow: 0 2rem 4rem -2rem rgb(27 13 2 / 0.28);
+    animation: panel-in 0.4s var(--ease);
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel {
+      animation: none;
+    }
+  }
+  .nav-panel__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .nav-panel__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    align-content: start;
+  }
+  .nav-panel__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-md);
+    background: var(--c-white);
+    transition:
+      background-color var(--t-fast),
+      color var(--t-fast);
+  }
+  .nav-panel__link:hover {
+    background: var(--c-blush);
+  }
+  .nav-panel__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .nav-panel__note {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--c-ink-50);
+  }
+  .nav-panel__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--r-md);
+    background: var(--c-ink);
+    color: var(--c-white);
+  }
+  .nav-panel__feature-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.75rem;
+    line-height: 1.05;
+  }
+  .nav-panel__feature-text {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.75);
+    margin-bottom: auto;
+  }
+
+  /* Burger */
+  .site-nav__burger {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    place-items: center;
+  }
+  .site-nav__burger-lines {
+    display: grid;
+    gap: 0.4rem;
+    width: 1.25rem;
+  }
+  .site-nav__burger-lines i {
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-ink);
+    transition: transform 0.4s var(--ease);
+  }
+  .site-nav__burger[aria-expanded='true'] i:first-child {
+    transform: translateY(0.26rem) rotate(45deg);
+  }
+  .site-nav__burger[aria-expanded='true'] i:last-child {
+    transform: translateY(-0.26rem) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--c-canvas);
+    animation: menu-in 0.4s var(--ease);
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu {
+      animation: none;
+    }
+  }
+  .mobile-menu__scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--nav-h) + var(--nav-top) + 1.5rem) var(--margin) 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .mobile-menu__list {
+    margin: 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .mobile-menu__list > li {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .mobile-menu__link,
+  .mobile-menu__group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-menu__group > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu__group[open] > summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .mobile-menu__group ul {
+    margin: 0;
+    padding-bottom: 1.25rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .mobile-menu__group ul a {
+    font-size: 1.125rem;
+  }
+  .mobile-menu__foot {
+    margin-top: auto;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 790;
+    background: rgb(27 13 2 / 0.35);
+    animation: fade-in 0.4s;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 67.99em) {
+    .site-nav__pill,
+    .site-nav__actions,
+    .site-nav__panels {
+      display: none;
+    }
+    .site-nav__burger {
+      display: grid;
+    }
+    .site-nav__bar {
+      padding-inline: var(--margin);
+    }
+  }
+  @media (min-width: 68em) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/nav';
+</script>

@@ -1,0 +1,28 @@
+---
+/** Accordion of questions and answers. Answers may be plain strings or run-based rich text. */
+import RichText from './RichText.astro';
+import type { RichText as Rich } from '../data/site';
+
+interface Props {
+  items: readonly { question: string; answer: string | Rich }[];
+  /** Open the first item on load. */
+  openFirst?: boolean;
+}
+const { items, openFirst = false } = Astro.props;
+---
+
+<div class="accordion" data-accordion>
+  {
+    items.map((item, i) => (
+      <details class="accordion__item" open={openFirst && i === 0}>
+        <summary class="accordion__toggle">
+          <span>{item.question}</span>
+          <span class="accordion__icon" aria-hidden="true" />
+        </summary>
+        <div class="accordion__panel">
+          <p>{typeof item.answer === 'string' ? item.answer : <RichText parts={item.answer} />}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>

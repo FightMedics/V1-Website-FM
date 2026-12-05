@@ -1,0 +1,37 @@
+---
+/** White card for one research article: generated cover, topic chip, title, summary and date. */
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import { categories } from '../content.config';
+import { readingMinutes, shortDate } from '../lib/format';
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+  /** Heading level of the title. */
+  level?: 2 | 3 | 4;
+}
+const { entry, level = 3 } = Astro.props;
+const { data } = entry;
+const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
+const minutes = readingMinutes(entry.body);
+---
+
+<article class="rcard card-link" data-topic={data.category}>
+  <div class="rcard__visual">
+    <Cover seed={entry.id} look={data.category} />
+  </div>
+  <div class="rcard__body">
+    <ul class="chips" role="list">
+      <li class="chip">{categories[data.category]}</li>
+      <li class="chip">{minutes} min read</li>
+    </ul>
+    <Heading class="rcard__title">
+      <a class="stretched" href={`/research/${entry.id}/`}>{data.title}</a>
+    </Heading>
+    <p class="rcard__text">{data.description}</p>
+    <div class="rcard__foot">
+      <span>{data.references.length} references</span>
+      <time datetime={data.publishDate.toISOString().slice(0, 10)}>{shortDate(data.publishDate)}</time>
+    </div>
+  </div>
+</article>

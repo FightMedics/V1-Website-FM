@@ -1,0 +1,26 @@
+{
+  "name": "fightmedics-website",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "description": "FightMedics.com: doctor and paramedic led medical cover for combat sports events.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:articles": "node scripts/check-articles.mjs",
+    "check:references": "node scripts/check-articles.mjs --online",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "^7.4.14",
+    "three": "0.149.0"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

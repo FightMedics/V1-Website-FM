@@ -1,0 +1,548 @@
+---
+/**
+ * One film and its companion article (/films/<slug>/).
+ * The article, summary, questions and reading list come from src/content/films/<slug>.md;
+ * the fixed labels around them come from src/data/films-index.ts.
+ */
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { filmPage, filmLabel, readingTime } from '../../data/films-index';
+import { site } from '../../data/site';
+import { longDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const films = await getCollection('films');
+  return films.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, films },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'films'>;
+  films: CollectionEntry<'films'>[];
+}
+
+const { entry, films } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const label = filmLabel(data.number);
+const isoDate = data.publishDate.toISOString().slice(0, 10);
+const pageUrl = `${site.origin}/films/${entry.id}/`;
+const related = data.related.map((slug) => films.find((film) => film.id === slug)).filter((film): film is CollectionEntry<'films'> => Boolean(film));
+const filmReady = data.filmStatus === 'available' && Boolean(data.filmEmbedUrl);
+
+/**
+ * Five films were shot at a named event, and the previous site showed it beside the section
+ * ("Fight night · Manchester Mayhem"). The collection has no field for it, so it is read from
+ * the film's own title ("Manchester Mayhem: match 05").
+ */
+const event = data.filmTitle.match(/^(.+?): match \d+/)?.[1];
+const sectionLine = event ? `${data.section} · ${event}` : data.section;
+
+/**
+ * Words the previous site set in italics inside an "In short" line (the front matter holds plain text).
+ * Keyed by film, then by line number counting from zero.
+ */
+const inShortEmphasis: Record<string, Record<number, string>> = {
+  'what-the-cageside-team-watches': { 0: 'after' },
+};
+const inShort = data.inShort.map((text, i) => {
+  const word = inShortEmphasis[entry.id]?.[i];
+  const at = word ? text.indexOf(` ${word} `) : -1;
+  if (!word || at < 0) return { before: text, word: '', after: '' };
+  return { before: text.slice(0, at + 1), word, after: text.slice(at + 1 + word.length) };
+});
+
+// Headings from the data file, split so the last word or phrase can take the serif accent.
+const splitLast = (text: string): [string, string] => {
+  const at = text.lastIndexOf(' ');
+  return at < 0 ? ['', text] : [text.slice(0, at), text.slice(at + 1)];
+};
+const splitFirst = (text: string): [string, string] => {
+  const at = text.indexOf(' ');
+  return at < 0 ? [text, ''] : [text.slice(0, at), text.slice(at + 1)];
+};
+const [relatedStart, relatedAccent] = splitLast(filmPage.relatedHeading);
+const [ctaStart, ctaAccent] = splitFirst(filmPage.cta.lead);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    keywords: data.tags.join(', '),
+    inLanguage: 'en-GB',
+    datePublished: isoDate,
+    dateModified: isoDate,
+    image: [`${site.origin}/og-image.png`],
+    author: { '@type': 'Organization', name: filmPage.structuredDataAuthor, url: site.url },
+    publisher: {
+      '@type': 'MedicalOrganization',
+      name: site.name,
+      url: site.url,
+      logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png` },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    about: data.section,
+    citation: data.furtherReading.map((item) => ({
+      '@type': 'CreativeWork',
+      name: item.title,
+      ...(item.url ? { url: item.url } : {}),
+      publisher: item.source,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Films', item: `${site.origin}/films/` },
+      { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
+    ],
+  },
+  ...(data.faq.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: data.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
+      ]
+    : []),
+];
+---
+
+<Base fullTitle={data.seoTitle} description={data.description} type="article" published={isoDate} modified={isoDate} jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <meta property="article:section" content={data.section} />
+    {data.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  </Fragment>
+
+  <article class="film-page">
+    <header class="section section--page-top section--flush-bottom">
+      <div class="container">
+        <div class="cover-hero film-hero">
+          <div class="cover-hero__bg">
+            <Cover seed={entry.id} look="film" />
+          </div>
+          <a class="back-link" href="/films/">
+            <Icon name="arrow-left" size={14} /> Back to films
+          </a>
+          <p class="film-hero__label">
+            <span>{label}</span>
+            <span>{sectionLine}</span>
+          </p>
+          <h1>{data.title}</h1>
+        </div>
+      </div>
+    </header>
+
+    <div class="section section--sm film-main">
+      <div class="container">
+        <div class="article-layout film-layout">
+          <p class="film-lead">{data.standfirst}</p>
+
+          <aside class="article-meta film-meta" aria-label="About this article">
+            <div class="article-meta__group">
+              <span class="article-meta__label">Written</span>
+              <span>{filmPage.byline}</span>
+            </div>
+            <div class="article-meta__group">
+              <span class="article-meta__label">Published</span>
+              <time datetime={isoDate}>{longDate(data.publishDate)}</time>
+            </div>
+            <div class="article-meta__group">
+              <span class="article-meta__label">Reading time</span>
+              <span>{readingTime(data.readingMinutes)}</span>
+            </div>
+            <div class="article-meta__group">
+              <span class="article-meta__label">Topic</span>
+              <span class="chip chip--line">{data.section}</span>
+            </div>
+          </aside>
+
+          <div class="article-body film-body">
+            {
+              filmReady ? (
+                <div class="film-player">
+                  <iframe src={data.filmEmbedUrl} title={data.filmTitle} loading="lazy" allow="accelerometer; encrypted-media; fullscreen; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" />
+                </div>
+              ) : (
+                <figure class="film-figure">
+                  <div class="film-player" role="img" aria-label={`${data.filmTitle}${filmPage.comingSoonLabelSuffix}`}>
+                    <Cover seed={`${entry.id}-film`} look="film" index={label} label={data.filmTitle} />
+                  </div>
+                  <figcaption class="film-figure__caption">
+                    <Icon name="instagram" size={16} />
+                    <span>
+                      {filmPage.comingSoon.before}
+                      <a href={filmPage.comingSoon.linkHref} rel="noopener">
+                        {filmPage.comingSoon.linkText}
+                      </a>
+                      {filmPage.comingSoon.after}
+                    </span>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            {
+              inShort.length > 0 && (
+                <section class="keypoints film-short" aria-labelledby="in-short-h">
+                  <h2 class="keypoints__title" id="in-short-h">
+                    {filmPage.inShortHeading}
+                  </h2>
+                  <ul>
+                    {inShort.map((line) => (
+                      <li>
+                        {line.before}
+                        {line.word && <em>{line.word}</em>}
+                        {line.after}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            }
+
+            <div class="prose">
+              <Content />
+            </div>
+
+            {
+              data.faq.length > 0 && (
+                <section class="film-block" aria-labelledby="faq-h">
+                  <h2 class="h4" id="faq-h">
+                    {filmPage.faqHeading}
+                  </h2>
+                  <Faq items={data.faq.map((item) => ({ question: item.q, answer: item.a }))} />
+                </section>
+              )
+            }
+
+            {
+              data.furtherReading.length > 0 && (
+                <section class="film-block" aria-labelledby="reading-h">
+                  <h2 class="h4" id="reading-h">
+                    {filmPage.furtherReadingHeading}
+                  </h2>
+                  <ul class="reading" role="list">
+                    {data.furtherReading.map((item) => (
+                      <li class="reading__item">
+                        <p class="reading__title">
+                          {item.url ? (
+                            <a href={item.url} target="_blank" rel="noopener">
+                              {item.title}
+                              <span class="sr-only"> (opens in a new tab)</span>
+                              <Icon name="external" size={13} />
+                            </a>
+                          ) : (
+                            item.title
+                          )}
+                        </p>
+                        <p class="reading__source">{item.source}</p>
+                        {item.note && <p class="reading__note">{item.note}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            }
+
+            {data.disclaimer && <p class="note film-disclaimer">{data.disclaimer}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section film-related" aria-labelledby="related-h">
+        <div class="container">
+          <div class="film-related__layout">
+            <div class="film-related__head" data-reveal>
+              <h2 id="related-h">
+                {relatedStart}{' '}<em class="accent">{relatedAccent}</em>
+              </h2>
+              <a class="btn btn--secondary" href="/films/">
+                All ten films
+              </a>
+            </div>
+            <ul class="film-related__cards" role="list" data-reveal-group>
+              {related.map((film) => (
+                <li>
+                  <article class="pcard card-link film-card">
+                    <div class="pcard__visual">
+                      <Cover seed={film.id} look="film" index={filmLabel(film.data.number)} label={film.data.section} />
+                    </div>
+                    <div class="pcard__body">
+                      <p class="sr-only">{filmLabel(film.data.number, film.data.section)}</p>
+                      <h3 class="pcard__title">
+                        <a class="stretched" href={`/films/${film.id}/`}>
+                          {film.data.title}
+                        </a>
+                      </h3>
+                      <p class="film-card__standfirst">{film.data.standfirst}</p>
+                      <p class="film-card__meta">
+                        {readingTime(film.data.readingMinutes)}
+                        {film.data.filmStatus === 'coming-soon' ? ' · film coming soon' : ''}
+                      </p>
+                      <span class="link link--accent" aria-hidden="true">
+                        Read the article
+                      </span>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand text={filmPage.cta.text} primary={{ label: filmPage.cta.buttonLabel, href: '/contact/' }}>
+    {ctaStart}{' '}<em class="accent" data-mark="underline">{ctaAccent}</em>
+  </CtaBand>
+</Base>
+
+<style>
+  .film-hero__label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    margin-bottom: var(--sp-3);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+  }
+  .film-hero__label span + span::before {
+    content: '/';
+    margin-right: 0.9rem;
+    opacity: 0.6;
+  }
+
+  /* Standfirst first, then the details, then the film and article. On wide screens the
+     details move into a column of their own beside the text. */
+  .film-layout {
+    gap: var(--sp-6) var(--gutter);
+  }
+  .film-lead {
+    max-width: 44rem;
+    font-size: var(--fs-h5);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .film-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    padding-block: var(--sp-4);
+    border-block: 1px solid var(--border);
+  }
+  @media (min-width: 62em) {
+    .film-layout > .film-lead {
+      grid-column: 5 / span 8;
+      grid-row: 1;
+    }
+    .film-layout > .film-meta {
+      grid-row: 1 / span 2;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 2rem;
+      padding-block: 0.35rem 0;
+      border: 0;
+    }
+    .film-layout > .film-body {
+      grid-row: 2;
+    }
+  }
+
+  .film-body > * + * {
+    margin-top: var(--sp-7);
+  }
+
+  /* The film itself: a 16:9 frame holding the player, or a placeholder until release. */
+  .film-figure {
+    margin-inline: 0;
+  }
+  .film-player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-lg);
+    overflow: clip;
+    background: var(--c-ink);
+  }
+  .film-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .film-figure__caption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--sp-3);
+    padding-inline: var(--sp-4);
+    font-size: 0.9375rem;
+    color: var(--fg-muted);
+  }
+  .film-figure__caption a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .film-short {
+    max-width: 44rem;
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  /* Call-out that closes some articles: a note to coaches and corners. */
+  .prose :global(.film-note) {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--r-md);
+    background: var(--c-blush);
+    color: var(--c-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .prose :global(.film-note > * + *) {
+    margin-top: 1rem;
+  }
+
+  .film-block {
+    max-width: 44rem;
+  }
+  .film-body > .film-block {
+    margin-top: var(--sp-8);
+  }
+  .film-block > h2 {
+    margin-bottom: var(--sp-4);
+  }
+
+  .reading {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  .reading__item {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .reading__title {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .reading__title a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .reading__title a:hover {
+    color: var(--accent);
+  }
+  .reading__title :global(svg) {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.05em;
+    opacity: 0.6;
+  }
+  .reading__source {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-50);
+  }
+  .reading__note {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+
+  .film-disclaimer {
+    max-width: 44rem;
+  }
+
+  /* More films: the heading keeps to the details column, the cards to the text column. */
+  .film-related__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7) var(--gutter);
+  }
+  .film-related__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+  .film-related__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-7) var(--gutter);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .film-card .pcard__body {
+    flex: 1;
+  }
+  .film-card__standfirst {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .film-card__meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-50);
+  }
+  .film-card .link {
+    margin-top: auto;
+  }
+  @media (min-width: 40em) {
+    .film-related__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 62em) {
+    .film-related__layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .film-related__head {
+      grid-column: 1 / span 4;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--sp-5);
+    }
+    .film-related__cards {
+      grid-column: 5 / span 8;
+    }
+  }
+</style>

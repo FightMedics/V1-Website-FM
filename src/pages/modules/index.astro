@@ -1,0 +1,235 @@
+---
+/**
+ * /modules/: what the course covers. Every piece of copy from the old page is here, in the
+ * old order (src/data/modules.ts). The register-interest button now goes to the form on
+ * /course/ rather than the old home page anchor.
+ */
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { audience, course, delivery, modulesCta, modulesMeta, pathway, syllabus } from '../../data/modules';
+import { courseSection } from '../../data/home';
+import { site } from '../../data/site';
+
+const pageUrl = `${site.url}modules/`;
+const courseUrl = `${site.url}course/`;
+const registerHref = '/course/#register';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#syllabus`,
+    name: 'Combat sports medical course syllabus',
+    numberOfItems: syllabus.modules.length,
+    isPartOf: { '@id': `${courseUrl}#course` },
+    itemListElement: syllabus.modules.map((module, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: module.title,
+      description: module.covers,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Combat sports medical course', item: courseUrl },
+      { '@type': 'ListItem', position: 3, name: 'Modules', item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base fullTitle={modulesMeta.title} description={modulesMeta.description} jsonLd={jsonLd}>
+  <!-- Header -->
+  <section class="band-hero" data-nav-light>
+    <div class="container">
+      <p class="eyebrow"><a href="/course/">{course.eyebrow}</a></p>
+      <h1>What the <em class="accent" data-mark="underline">course covers</em></h1>
+      <p class="text-lg">{course.lead}</p>
+    </div>
+  </section>
+
+  <!-- How it runs -->
+  <section class="section section--lg" id="how-it-runs">
+    <div class="container">
+      <div class="section-head section-head--left" data-reveal>
+        <h2>How <em class="accent">it runs</em></h2>
+      </div>
+      <ol class="card-grid card-grid--4 modules-steps" role="list" data-reveal-group>
+        {
+          delivery.steps.map((step) => (
+            <li class="tile modules-step">
+              <span class="tile__num" aria-hidden="true">{step.n}</span>
+              <h3 class="h5">{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- The syllabus -->
+  <section class="section section--flush-top" id="syllabus">
+    <div class="container">
+      <div class="modules-head" data-reveal>
+        <h2>The <em class="accent" data-mark="loop">syllabus</em></h2>
+        <p class="modules-head__meta">
+          <strong class="h5">{syllabus.countLabel}</strong>
+          <span class="text-muted">{syllabus.mappedTo}</span>
+        </p>
+      </div>
+      <ol class="nrows modules-syllabus" role="list">
+        {
+          syllabus.modules.map((module) => (
+            <li class="nrow" data-reveal>
+              <span class="nrow__num" aria-hidden="true">{module.n}</span>
+              <h3 class="nrow__title">{module.title}</h3>
+              <p class="nrow__text">{module.covers}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="section section--lg theme-dark modules-who" id="who-it-is-for" data-nav-light>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="container">
+      <div class="split">
+        <h2 data-reveal>Who it <em class="accent" data-mark="underline">is for</em></h2>
+        <ul class="modules-who__list" role="list" data-reveal-group>
+          {audience.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- The pathway -->
+  <section class="section section--lg" id="pathway">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>The <em class="accent">pathway</em></h2>
+        <p class="text-lg">{pathway.sub}</p>
+      </div>
+      <ol class="card-grid modules-tiers" role="list" data-reveal-group>
+        {
+          pathway.tiers.map((tier) => (
+            <li>
+              <div class={tier.tier === courseSection.flagshipTier ? 'bcard modules-tier' : 'tile modules-tier'}>
+                <p class="eyebrow eyebrow--sm">{tier.tier}</p>
+                <h3 class="modules-tier__name serif">{tier.name}</h3>
+                <p>{tier.who}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="modules-more" data-reveal>
+        <a class="link" href="/course/">About the course <Icon name="arrow-right" size={14} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Development notice and the register-interest button -->
+  <CtaBand text={course.status} primary={{ label: modulesCta.label, href: registerHref }} secondary={false}>
+    Want to hear about <em class="accent" data-mark="underline">course dates?</em>
+  </CtaBand>
+</Base>
+
+<style>
+  .band-hero .eyebrow a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* How it runs */
+  .modules-steps {
+    margin: 0;
+  }
+  .modules-step {
+    padding: 2rem 1.75rem 2.5rem;
+    gap: var(--sp-3);
+  }
+  .modules-step .tile__num {
+    margin-bottom: var(--sp-6);
+  }
+
+  /* The syllabus */
+  .modules-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-7);
+  }
+  .modules-head__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  @media (min-width: 40em) {
+    .modules-head__meta {
+      text-align: right;
+      padding-bottom: 0.35rem;
+    }
+  }
+  .modules-syllabus .nrow {
+    padding-block: var(--sp-7);
+  }
+  .modules-syllabus .nrow__num {
+    color: var(--mark);
+  }
+
+  /* Who it is for */
+  .modules-who {
+    overflow: clip;
+  }
+  .modules-who__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    margin: 0;
+  }
+  .modules-who__list li {
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    line-height: var(--lh-normal);
+  }
+  @media (min-width: 40em) {
+    .modules-who__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* The pathway */
+  .modules-tiers {
+    margin: 0;
+  }
+  /* Three cards never sit two and one: stacked until there is room for all three. */
+  @media (max-width: 61.99em) {
+    .modules-tiers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .modules-tier {
+    padding: 2.5rem 2rem 3rem;
+    gap: 1rem;
+  }
+  .modules-tier__name {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .modules-more {
+    margin-top: var(--sp-7);
+    text-align: center;
+  }
+</style>

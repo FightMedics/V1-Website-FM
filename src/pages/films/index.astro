@@ -1,0 +1,250 @@
+---
+/**
+ * Films index (/films/): the ten films in running order, each with its companion article.
+ * Copy comes from src/data/films-index.ts and the `films` collection, carried over from the previous site.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { filmsIndex, filmLabel, readingTime } from '../../data/films-index';
+import { site } from '../../data/site';
+
+const films = (await getCollection('films')).sort((a, b) => a.data.number - b.data.number);
+const [opener] = films;
+
+// Three recent research articles for the evidence band. Never a fixed list: the collection is still growing.
+const research = (await getCollection('research'))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+
+const pageUrl = `${site.origin}/films/`;
+const filmUrl = (id: string) => `${site.origin}/films/${id}/`;
+const [headingStart, headingAccent] = filmsIndex.headingLines;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: filmsIndex.collectionName,
+    description: filmsIndex.description,
+    url: pageUrl,
+    inLanguage: 'en-GB',
+    publisher: {
+      '@type': 'MedicalOrganization',
+      name: site.name,
+      url: site.url,
+      logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png` },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: films.map((entry, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: filmUrl(entry.id),
+      name: entry.data.title,
+    })),
+  },
+];
+---
+
+<Base fullTitle={filmsIndex.seoTitle} description={filmsIndex.description} jsonLd={jsonLd}>
+  <section class="plain-hero films-hero">
+    <div class="container" data-reveal>
+      <p class="films-hero__labels">
+        <span class="chip chip--brand">{filmsIndex.eyebrow}</span>
+        <span class="eyebrow">{filmsIndex.kicker}</span>
+      </p>
+      <h1 class="display">
+        {headingStart}{' '}<em class="accent" data-mark="underline">{headingAccent}</em>
+      </h1>
+      <p class="text-lg">{filmsIndex.intro}</p>
+      <div class="cluster cluster--center">
+        <a class="btn" href={`/films/${opener.id}/`}>Start with film 01</a>
+        <a class="btn btn--secondary" href="#all-films">See all ten</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" id="all-films" aria-labelledby="all-films-h">
+    <div class="container">
+      <div class="films-head" data-reveal>
+        <h2 id="all-films-h">All ten films, <em class="accent">in running order</em></h2>
+        <p class="measure-narrow text-muted">Every film has its own page: the film, a short summary, the full article, the questions we get asked and further reading.</p>
+      </div>
+
+      <ol class="films-grid" role="list" data-reveal-group>
+        {
+          films.map((entry, i) => (
+            <li class:list={['films-grid__item', i === 0 && 'films-grid__item--lead']}>
+              <article class="pcard card-link film">
+                <div class="pcard__visual">
+                  <Cover seed={entry.id} look="film" index={filmLabel(entry.data.number)} label={entry.data.section} />
+                </div>
+                <div class="pcard__body">
+                  <p class="sr-only">{filmLabel(entry.data.number, entry.data.section)}</p>
+                  <h3 class="pcard__title">
+                    <a class="stretched" href={`/films/${entry.id}/`}>
+                      {entry.data.title}
+                    </a>
+                  </h3>
+                  <p class="film__standfirst">{entry.data.standfirst}</p>
+                  <p class="film__meta">
+                    {readingTime(entry.data.readingMinutes)}
+                    {entry.data.filmStatus === 'coming-soon' ? ' · film coming soon' : ''}
+                  </p>
+                  <span class="link link--accent" aria-hidden="true">
+                    Read the article
+                  </span>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="note films-note" data-reveal>{filmsIndex.disclaimer}</p>
+    </div>
+  </section>
+
+  {
+    research.length > 0 && (
+      <section class="section section--lg theme-dark films-evidence" data-nav-light aria-labelledby="films-evidence-h">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <h2 id="films-evidence-h">
+              The evidence, with the <em class="accent" data-mark="loop">sources shown</em>
+            </h2>
+            <p class="text-muted">The films show how we work on fight night. Our research articles review the combat sports medicine literature in plain English, with every source numbered.</p>
+          </div>
+          <div class="card-grid" data-reveal-group>
+            {research.map((entry) => <ResearchCard entry={entry} />)}
+          </div>
+          <p class="films-evidence__more" data-reveal>
+            <a class="btn btn--secondary" href="/research/">
+              All research articles
+            </a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</Base>
+
+<style>
+  .films-hero {
+    padding-bottom: var(--section);
+  }
+  .films-hero__labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .films-hero h1 {
+    max-width: 11em;
+  }
+
+  /* Heading on the left, a short explainer on the right. */
+  .films-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4) var(--sp-8);
+    margin-bottom: var(--sp-7);
+  }
+  .films-head h2 {
+    font-size: var(--fs-h3);
+  }
+
+  .films-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8) var(--gutter);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .film__standfirst {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .film__meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-50);
+  }
+  .film .link {
+    margin-top: auto;
+  }
+  .film .pcard__body {
+    flex: 1;
+    padding-bottom: 0.25rem;
+  }
+
+  @media (min-width: 40em) {
+    .films-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 62em) {
+    .films-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* Film 01 opens the list as a wide card, which leaves a clean three by three beneath it. */
+    .films-grid__item--lead {
+      grid-column: 1 / -1;
+    }
+    .films-grid__item--lead .pcard {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--gutter);
+    }
+    .films-grid__item--lead .pcard__visual {
+      grid-column: 1 / span 7;
+      aspect-ratio: 16 / 9;
+    }
+    .films-grid__item--lead .pcard__body {
+      grid-column: 8 / span 5;
+      padding-inline: var(--sp-7) var(--sp-5);
+      gap: 1.25rem;
+    }
+    .films-grid__item--lead .pcard__title {
+      font-size: var(--fs-h3);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    .films-grid__item--lead .film__standfirst {
+      font-size: var(--fs-lg);
+    }
+    .films-grid__item--lead .link {
+      margin-top: 0;
+    }
+  }
+
+  .films-note {
+    max-width: 44rem;
+    margin: var(--sp-8) auto 0;
+    text-align: center;
+  }
+
+  .films-evidence {
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+  .films-evidence__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--sp-7);
+  }
+</style>

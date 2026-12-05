@@ -1,0 +1,197 @@
+---
+/** Dark site footer: a brand card for the course, link columns, contact details and the legal bar. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { footerNav } from '../data/nav';
+import { footer as footerCopy } from '../data/site';
+import { site, crm, learning } from '../data/site';
+import { course } from '../data/modules';
+---
+
+<footer class="site-footer theme-dark" data-nav-light>
+  <div class="container">
+    <div class="site-footer__top">
+      <aside class="site-footer__card" aria-labelledby="footer-course-title">
+        <p class="eyebrow eyebrow--sm">Combat sports medical course</p>
+        <h2 class="h4" id="footer-course-title">Three levels, <em class="accent">one ladder</em></h2>
+        <p>{course.status}</p>
+        <a class="btn btn--sun" href="/course/#register">Register interest</a>
+      </aside>
+
+      <nav class="site-footer__cols" aria-label="Footer">
+        <div>
+          <h2 class="site-footer__title">Medical cover</h2>
+          <ul role="list">
+            {footerNav.services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/contact/">Request cover</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Explore</h2>
+          <ul role="list">
+            {footerNav.explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Direct</h2>
+          <ul role="list">
+            <li><a href={site.emailHref}>{site.email}</a></li>
+            <li><a href={site.phone.href}>{site.phone.display}</a></li>
+            <li class="site-footer__plain">{site.hours.linesOpen}</li>
+            <li>
+              <a href={site.instagram.url} target="_blank" rel="noopener">
+                {site.instagram.label}
+                <Icon name="external" size={12} />
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Base</h2>
+          <address class="site-footer__plain">
+            {site.address.lines.map((line) => <span>{line}</span>)}
+          </address>
+          <ul role="list" class="site-footer__sub">
+            <li>
+              <a href={crm.fighterRecordUrl}>Fighters: view my record</a>
+            </li>
+            <li>
+              <a href={learning.url}>{learning.label}</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bar">
+      <Logo class="site-footer__logo" />
+      <ul role="list" class="site-footer__legal">
+        <li>&copy; <span data-year>2026</span> FightMedics</li>
+        {footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a></li>
+      </ul>
+      <p class="site-footer__about">{footerCopy.columns.cover.body}</p>
+      <p class="site-footer__strap serif">{site.straplines.footer}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--section) var(--sp-6);
+    font-size: 1rem;
+  }
+  .site-footer__top {
+    display: grid;
+    gap: var(--sp-8) var(--gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-footer__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: 2.5rem;
+    border-radius: var(--r-md);
+    color: var(--c-white);
+    background:
+      radial-gradient(120% 140% at 0% 0%, var(--c-brand-bright) 0%, transparent 60%),
+      linear-gradient(135deg, var(--c-brand) 20%, var(--c-amber) 120%);
+    --mark: var(--c-sun);
+  }
+  .site-footer__card p:not(.eyebrow) {
+    color: rgb(255 255 255 / 0.9);
+    max-width: 26rem;
+  }
+  .site-footer__card .btn {
+    margin-top: var(--sp-2);
+  }
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7) var(--gutter);
+    align-content: start;
+  }
+  .site-footer__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-amber);
+    margin-bottom: 1.25rem;
+  }
+  .site-footer__cols ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .site-footer__cols a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: rgb(255 255 255 / 0.88);
+    transition: color var(--t-fast);
+  }
+  .site-footer__cols a:hover {
+    color: var(--c-white);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .site-footer__plain {
+    font-style: normal;
+    color: rgb(255 255 255 / 0.72);
+  }
+  address.site-footer__plain span {
+    display: block;
+  }
+  .site-footer__sub {
+    margin-top: 1.25rem;
+  }
+  .site-footer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: var(--section);
+    padding-top: var(--sp-5);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.72);
+  }
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    flex: 1 1 auto;
+  }
+  .site-footer__legal a:hover {
+    color: var(--c-white);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .site-footer__about {
+    flex: 1 1 100%;
+    order: 3;
+    max-width: 30rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .site-footer__strap {
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--c-white);
+    /* Room for the back-to-top button, which rests in this corner. */
+    padding-right: 3.75rem;
+  }
+  @media (min-width: 48em) {
+    .site-footer__cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 68em) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--gutter) clamp(2rem, 5vw, 6rem);
+    }
+  }
+</style>

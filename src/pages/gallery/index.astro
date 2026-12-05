@@ -1,0 +1,587 @@
+---
+/**
+ * /gallery/ ("From the apron"). The copy is the previous site's (src/data/gallery.ts).
+ * The photos are fetched in the browser from the records system by scripts/gallery.ts:
+ * this file holds every piece of markup and wording the script uses, as <template>s,
+ * so the script only moves data into place.
+ */
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import RichText from '../../components/RichText.astro';
+import { galleryEmbed, galleryHeader, galleryMeta, galleryProfile, galleryStates, galleryTabs, galleryViewer } from '../../data/gallery';
+import { crm, site } from '../../data/site';
+
+// The Instagram embed is switched off while `src` is empty; with a `src` it takes the place of the photo grid.
+const embedSrc: string = galleryEmbed.src;
+const showEmbed = embedSrc !== '';
+const instagramLabel = galleryTabs.instagram.label.replace(/\s*↗$/, '');
+const [photographyNote] = galleryStates.empty;
+const consentLine = photographyNote[1].text.trim();
+const ghosts = Array.from({ length: 8 });
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    '@id': `${galleryMeta.canonical}#webpage`,
+    url: galleryMeta.canonical,
+    name: galleryMeta.title,
+    description: galleryMeta.description,
+    inLanguage: 'en-GB',
+    publisher: { '@id': `${site.url}#business` },
+  },
+];
+---
+
+<Base fullTitle={galleryMeta.title} description={galleryMeta.description} jsonLd={jsonLd}>
+  <section class="plain-hero gallery-hero">
+    <div class="container">
+      <h1 class="display">{galleryHeader.titleLines[0]} <em class="accent" data-mark="underline">{galleryHeader.titleLines[1]}</em></h1>
+      <p class="text-lg">{galleryProfile.bio}</p>
+    </div>
+  </section>
+
+  <section class="section section--flush-top gallery" data-gallery data-endpoint={crm.endpoints.eventsCovered}>
+    <div class="container">
+      {/* Profile block: who the photos belong to, with three figures. */}
+      <section class="panel profile" aria-label={galleryProfile.ariaLabel} data-reveal>
+        <div class="profile__who">
+          <img class="profile__avatar" src={galleryProfile.avatar} alt={galleryProfile.avatarAlt} width="240" height="240" decoding="async" />
+          <div class="profile__id">
+            <p class="profile__name">{galleryProfile.name}</p>
+            <p class="profile__role">{galleryProfile.role}</p>
+            <a class="link profile__link" href={galleryProfile.link.href} target="_blank" rel="noopener">
+              {galleryProfile.link.label}
+              <Icon name="external" size={14} />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+        <dl class="profile__stats">
+          <div class="profile__stat">
+            <dt class="eyebrow eyebrow--sm">{galleryProfile.stats.photosLabel}</dt>
+            <dd data-gallery-count data-placeholder={galleryProfile.stats.photosPlaceholder}>{galleryProfile.stats.photosPlaceholder}</dd>
+          </div>
+          {
+            galleryProfile.stats.fixed.map((stat) => (
+              <div class="profile__stat">
+                <dt class="eyebrow eyebrow--sm">{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      {/* The current view, and the way out to Instagram. */}
+      <div class="filterbar gallery-bar">
+        <h2 class="sr-only">{galleryProfile.stats.photosLabel}</h2>
+        <ul class="filterbar__chips" role="list">
+          <li><span class="filter-chip" aria-current="true">{showEmbed ? galleryTabs.feed : galleryTabs.grid}</span></li>
+          <li>
+            <a class="filter-chip gallery-bar__out" href={galleryTabs.instagram.href} target="_blank" rel="noopener">
+              {instagramLabel}
+              <Icon name="external" size={14} />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {
+        showEmbed ? (
+          <iframe class="gallery-embed" src={embedSrc} title={galleryEmbed.label} height={galleryEmbed.height} loading="lazy" />
+        ) : (
+          <div class="gallery-stage">
+            {/* Loading, empty and error wording. The script swaps its content, and screen readers hear the change. */}
+            <div class="gallery-status" role="status" data-gallery-status>
+              <p class="gallery-status__loading">{galleryStates.loading}</p>
+            </div>
+
+            {/* Tiles shown while the photos load, so the page does not jump when they arrive. */}
+            <div class="gallery-grid gallery-grid--ghost" aria-hidden="true" data-gallery-ghosts>
+              {ghosts.map(() => <div class="gallery-tile gallery-tile--ghost" />)}
+            </div>
+
+            <ul class="gallery-grid" role="list" data-gallery-grid hidden></ul>
+
+            <p class="gallery-note text-sm" data-gallery-note hidden>{consentLine}</p>
+
+            <noscript>
+              <p class="gallery-fallback"><RichText parts={galleryStates.error} /></p>
+            </noscript>
+          </div>
+        )
+      }
+    </div>
+
+    <template data-gallery-empty>
+      <div class="gallery-message">
+        {galleryStates.empty.map((paragraph) => <p><RichText parts={paragraph} /></p>)}
+      </div>
+    </template>
+
+    <template data-gallery-error>
+      <div class="gallery-message">
+        <p><RichText parts={galleryStates.error} /></p>
+      </div>
+    </template>
+
+    <template data-gallery-tile>
+      <li class="gallery-grid__item">
+        <button type="button" class="gallery-tile" data-gallery-open>
+          <img class="gallery-tile__img" alt="" width="640" height="800" decoding="async" />
+          <span class="gallery-tile__tag" aria-hidden="true" data-gallery-tag></span>
+        </button>
+      </li>
+    </template>
+
+    {/* Photo viewer. A modal <dialog>: the browser keeps focus inside it and closes it on Escape. */}
+    <dialog class="viewer theme-dark" aria-label={galleryViewer.ariaLabel} data-gallery-viewer>
+      <div class="viewer__inner" data-viewer-backdrop>
+        <p class="viewer__count" data-viewer-count></p>
+        <button type="button" class="arrow-btn viewer__close" aria-label={galleryViewer.close} data-viewer-close>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"></path></svg>
+        </button>
+
+        <figure class="viewer__figure" data-viewer-backdrop>
+          <div class="viewer__frame" data-viewer-backdrop>
+            <img class="viewer__img" alt="" decoding="async" data-viewer-img />
+          </div>
+          <figcaption class="viewer__caption" aria-live="polite">
+            <p class="eyebrow eyebrow--sm viewer__tag" data-viewer-tag></p>
+            <p data-viewer-caption></p>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="arrow-btn viewer__prev" aria-label={galleryViewer.previous} data-viewer-prev>
+          <Icon name="arrow-left" />
+        </button>
+        <button type="button" class="arrow-btn viewer__next" aria-label={galleryViewer.next} data-viewer-next>
+          <Icon name="arrow-right" />
+        </button>
+      </div>
+    </dialog>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  import '../../scripts/gallery';
+</script>
+
+<style>
+  .gallery-hero {
+    padding-bottom: var(--sp-8);
+  }
+  .gallery-hero h1 {
+    font-size: var(--fs-h1);
+  }
+
+  /* ---------- Profile ---------- */
+  .profile {
+    display: grid;
+    gap: var(--sp-6);
+    align-items: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .profile__who {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+  .profile__avatar {
+    flex: none;
+    width: clamp(4.5rem, 8vw, 6rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c-ink);
+    object-fit: cover;
+  }
+  .profile__id {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .profile__name {
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .profile__role {
+    color: var(--fg-muted);
+    line-height: 1.3;
+  }
+  .profile__link {
+    margin-top: 0.5rem;
+  }
+  .profile__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4) var(--gutter);
+    margin: 0;
+  }
+  .profile__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .profile__stat:first-child {
+    grid-column: 1 / -1;
+  }
+  .profile__stat dt {
+    color: var(--c-ink-50);
+  }
+  .profile__stat dd {
+    margin: 0;
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .profile__stat:first-child dd {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--c-brand-bright);
+  }
+  @media (min-width: 40em) {
+    .profile__stats {
+      grid-template-columns: minmax(0, 0.6fr) repeat(2, minmax(0, 1fr));
+    }
+    .profile__stat:first-child {
+      grid-column: auto;
+    }
+  }
+  @media (min-width: 62em) {
+    .profile {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--gutter);
+    }
+  }
+
+  /* ---------- Tabs ---------- */
+  .gallery-bar {
+    justify-content: center;
+    margin-block: var(--sp-7) var(--sp-5);
+  }
+  .gallery-bar ul {
+    margin: 0;
+    padding: 0;
+  }
+  .gallery-bar .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  /* ---------- Grid ---------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-grid[hidden] {
+    display: none;
+  }
+  @media (min-width: 40em) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+  }
+  @media (min-width: 62em) {
+    .gallery-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .gallery-tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: clamp(1rem, 2.4vw, 2rem);
+    overflow: clip;
+    background: var(--c-line-soft);
+    color: var(--c-white);
+    isolation: isolate;
+  }
+  .gallery-tile:focus-visible {
+    outline-color: var(--c-ink);
+    border-radius: clamp(1rem, 2.4vw, 2rem);
+  }
+  .gallery-tile__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .gallery-tile.is-broken .gallery-tile__img {
+    visibility: hidden;
+  }
+  /* The event name, over a soft shade at the foot of the tile. */
+  .gallery-tile__tag {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 3rem 1.25rem 1.1rem;
+    background: linear-gradient(180deg, rgb(27 13 2 / 0), rgb(27 13 2 / 0.78));
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: left;
+    opacity: 0;
+    transition: opacity var(--t-med) var(--ease);
+  }
+  .gallery-tile:hover .gallery-tile__tag,
+  .gallery-tile:focus-visible .gallery-tile__tag,
+  .gallery-tile.is-broken .gallery-tile__tag {
+    opacity: 1;
+  }
+  .gallery-tile:hover .gallery-tile__img {
+    transform: scale(1.04);
+  }
+  @media (hover: none) {
+    .gallery-tile__tag {
+      display: none;
+    }
+    .gallery-tile.is-broken .gallery-tile__tag {
+      display: block;
+    }
+  }
+
+  /* Placeholder tiles while loading */
+  .gallery-grid--ghost[hidden] {
+    display: none;
+  }
+  .gallery-tile--ghost {
+    background: linear-gradient(180deg, var(--c-white), var(--c-line-soft));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-tile--ghost {
+      animation: gallery-breathe 1.6s var(--ease-in-out) infinite alternate;
+    }
+    .gallery-grid--ghost > :nth-child(2n) {
+      animation-delay: 0.3s;
+    }
+    .gallery-grid--ghost > :nth-child(3n) {
+      animation-delay: 0.6s;
+    }
+  }
+  @keyframes gallery-breathe {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.45;
+    }
+  }
+  @media (max-width: 61.99em) {
+    .gallery-grid--ghost > :nth-child(n + 7) {
+      display: none;
+    }
+  }
+
+  /* ---------- Loading, empty and error wording ---------- */
+  .gallery-status:empty {
+    display: none;
+  }
+  .gallery-status__loading {
+    margin-bottom: var(--sp-5);
+    text-align: center;
+    color: var(--fg-muted);
+  }
+  .gallery-message,
+  .gallery-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--r-lg);
+    background: var(--c-white);
+    font-size: var(--fs-lg);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .gallery-message :global(p),
+  .gallery-fallback {
+    max-width: 38rem;
+  }
+  .gallery-fallback {
+    max-width: none;
+  }
+  .gallery-message :global(strong) {
+    font-weight: 600;
+  }
+  .gallery-message :global(a),
+  .gallery-fallback :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .gallery-note {
+    margin-top: var(--sp-6);
+    text-align: center;
+    color: var(--fg-muted);
+  }
+  .gallery-embed {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: var(--r-lg);
+    background: var(--c-white);
+  }
+
+  /* ---------- Photo viewer ---------- */
+  .viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(27 13 2 / 0.96);
+    color: var(--c-white);
+    overflow: hidden;
+  }
+  .viewer::backdrop {
+    background: rgb(27 13 2 / 0.6);
+  }
+  .viewer:not([open]) {
+    display: none;
+  }
+  .viewer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'count close'
+      'figure figure'
+      'prev next';
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    height: 100%;
+    padding: var(--sp-3) var(--margin) var(--sp-4);
+  }
+  .viewer__count {
+    grid-area: count;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .viewer__close {
+    grid-area: close;
+    justify-self: end;
+  }
+  .viewer__prev {
+    grid-area: prev;
+    justify-self: end;
+  }
+  .viewer__next {
+    grid-area: next;
+    justify-self: start;
+  }
+  .viewer .arrow-btn {
+    color: var(--c-white);
+    background: rgb(255 255 255 / 0.08);
+  }
+  .viewer .arrow-btn:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .viewer :focus-visible {
+    outline-color: var(--c-white);
+  }
+  .viewer .arrow-btn:focus-visible {
+    border-radius: 50%;
+  }
+  .viewer__figure {
+    grid-area: figure;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--sp-4);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+  .viewer__frame {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+  }
+  .viewer__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--r-md);
+  }
+  .viewer__img:not([src]) {
+    visibility: hidden;
+  }
+  .viewer__caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .viewer__tag {
+    color: var(--c-amber-soft);
+  }
+  .viewer__tag:empty {
+    display: none;
+  }
+  @media (min-width: 48em) {
+    .viewer__inner {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas:
+        'count . close'
+        'prev figure next';
+      gap: var(--sp-3) var(--sp-5);
+      padding-bottom: var(--sp-6);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .viewer[open] {
+      animation: viewer-in var(--t-med) var(--ease);
+    }
+    .viewer__img {
+      animation: viewer-in var(--t-med) var(--ease);
+    }
+  }
+  @keyframes viewer-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

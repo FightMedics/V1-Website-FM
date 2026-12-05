@@ -1,0 +1,241 @@
+---
+/**
+ * The course "register interest" form. Copy, fields and messages come from `interestForm` in
+ * src/data/home.ts. The outer element carries id="register" so /course/#register lands on it.
+ *
+ * src/scripts/forms.ts adds validation and sends the request to the records system; the role and
+ * the note are folded into the message there. Without JavaScript the form is replaced by a note
+ * with the email address and phone number (the site's Content-Security-Policy does not allow a
+ * plain HTML post to another origin).
+ */
+import RichText from './RichText.astro';
+import { interestForm } from '../data/home';
+import { site, type RichText as Rich } from '../data/site';
+import type { FormField } from '../data/home';
+
+const form = interestForm;
+const fields: readonly FormField[] = form.fields;
+const successParts: Rich = form.success;
+const errorParts: Rich = form.error;
+const mailSubject = `${site.emailHref}?subject=${encodeURIComponent(form.emailFallback.subject)}`;
+const isExternal = (href: string) => /^https?:/.test(href);
+
+/** Everything the script needs that is not already in the markup. */
+const config = {
+  kind: 'interest',
+  sendingLabel: form.submit.sendingLabel,
+  enquiry: form.enquiry,
+  email: form.emailFallback,
+};
+---
+
+<div class="panel enquiry" id="register" data-enquiry={JSON.stringify(config)}>
+  <h2 class="h3 enquiry__title" id="register-title">{form.heading}</h2>
+
+  <noscript>
+    <div class="enquiry__noscript">
+      <p class="h5">This form needs JavaScript to send.</p>
+      <p>
+        It is switched off in your browser, so please email <a href={mailSubject}>{site.email}</a> or call
+        <a href={site.phone.href}>{site.phone.display}</a> ({site.hours.inText}) instead.
+      </p>
+    </div>
+  </noscript>
+
+  <!-- method="dialog" makes an unscripted submit do nothing, so what was typed never ends up in the address bar. -->
+  <form class="form enquiry__form" method="dialog" aria-labelledby="register-title" data-enquiry-form>
+    {
+      fields.map((field) => (
+        <div class="field">
+          <label for={field.id}>
+            {field.label}
+            {field.required && (
+              <span class="req" aria-hidden="true">
+                {form.requiredMark}
+              </span>
+            )}
+          </label>
+          {field.type === 'select' ? (
+            <select class="select" id={field.id} name={field.name} required={field.required} autocomplete={field.autocomplete}>
+              {(field.options ?? []).map((option) => (
+                <option value={option.value} disabled={option.disabled} selected={option.disabled}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          ) : field.type === 'textarea' ? (
+            <textarea class="textarea" id={field.id} name={field.name} rows="4" required={field.required} placeholder={field.placeholder} autocomplete={field.autocomplete} />
+          ) : (
+            <input
+              class="input"
+              id={field.id}
+              name={field.name}
+              type={field.type}
+              required={field.required}
+              placeholder={field.placeholder}
+              autocomplete={field.autocomplete}
+              inputmode={field.inputmode}
+            />
+          )}
+          {field.error && (
+            <span class="field__error" id={`${field.id}-err`} hidden>
+              {field.error}
+            </span>
+          )}
+        </div>
+      ))
+    }
+
+    <!-- Left empty by people. -->
+    <div class="enquiry__trap" aria-hidden="true">
+      <label for="c-website">Website</label>
+      <input id="c-website" name={form.honeypot.name} type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="enquiry__foot">
+      <div class="enquiry__actions">
+        <button class="btn" type="submit" data-enquiry-submit>{form.submit.label}</button>
+        <div class="enquiry__lines">
+          <p class="form__note"><RichText parts={form.consent} /></p>
+          <p class="form__note">
+            {
+              form.enrolled.map((part) =>
+                'href' in part ? (
+                  <a href={part.href} rel={isExternal(part.href) ? 'noopener' : undefined}>
+                    {part.text}
+                  </a>
+                ) : (
+                  part.text
+                ),
+              )
+            }
+          </p>
+        </div>
+      </div>
+      <div class="enquiry__alert" role="alert" data-enquiry-alert></div>
+    </div>
+  </form>
+
+  <p class="enquiry__done" role="status" aria-live="polite" tabindex="-1" data-enquiry-done hidden>
+    {
+      successParts.map((part) =>
+        part.slot === 'ref' ? <span class="mono" data-enquiry-ref /> : part.strong ? <strong>{part.text}</strong> : part.text,
+      )
+    }
+  </p>
+
+  <template data-enquiry-alert-template>
+    <p>
+      {
+        errorParts.map((part) =>
+          part.action === 'emailFallback' ? (
+            <a href={mailSubject} data-enquiry-email>
+              {part.text}
+            </a>
+          ) : (
+            part.text
+          ),
+        )
+      }
+    </p>
+  </template>
+</div>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .enquiry {
+    position: relative;
+    /* Clear the floating header when the page is opened at #register. */
+    scroll-margin-top: 6.5rem;
+  }
+  .enquiry__title {
+    margin-bottom: var(--sp-6);
+  }
+  /* The honeypot: out of sight and out of the tab order, but still a field a bot will fill in. */
+  .enquiry__trap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .enquiry__foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-top: var(--sp-2);
+  }
+  .enquiry__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .enquiry__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .enquiry [data-enquiry-submit]:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  /* Problem sending: what was typed stays in the form above. */
+  .enquiry__alert:empty {
+    display: none;
+  }
+  .enquiry__alert {
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--r-md);
+    background: var(--c-blush);
+    color: var(--c-ink);
+  }
+
+  /* Sent: replaces the form. */
+  .enquiry__done {
+    max-width: 38rem;
+    font-size: var(--fs-lg);
+    outline-offset: 0.75rem;
+  }
+  .enquiry__done[hidden],
+  .enquiry__form[hidden] {
+    display: none;
+  }
+  .mono {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.95em;
+    font-weight: 600;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .enquiry a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .enquiry a:hover {
+    color: var(--c-brand-deep);
+  }
+
+  /* Without scripting the request cannot be sent, so show the note and nothing that looks sendable. */
+  .enquiry__noscript {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    max-width: 38rem;
+  }
+  @media (scripting: none) {
+    .enquiry__form {
+      display: none;
+    }
+  }
+</style>
