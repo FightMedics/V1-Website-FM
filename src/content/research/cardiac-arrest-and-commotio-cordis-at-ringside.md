@@ -169,7 +169,7 @@ references:
     title: "Karate kick-induced myocardial contusion"
     source: "BMJ Case Rep"
     year: 2024
-    details: "17(1)"
+    details: "17(1):e257082"
     pmid: "38272515"
     doi: "10.1136/bcr-2023-257082"
     url: "https://pubmed.ncbi.nlm.nih.gov/38272515/"
@@ -215,16 +215,6 @@ references:
     url: "https://pubmed.ncbi.nlm.nih.gov/29463609/"
     type: cohort-study
   - id: 21
-    authors: "Grubic N, Hill B, Phelan D, et al."
-    title: "Bystander interventions and survival after exercise-related sudden cardiac arrest: a systematic review"
-    source: "Br J Sports Med"
-    year: 2022
-    details: "56(7):410-416"
-    pmid: "34853034"
-    doi: "10.1136/bjsports-2021-104623"
-    url: "https://pubmed.ncbi.nlm.nih.gov/34853034/"
-    type: systematic-review
-  - id: 22
     authors: "Steinskog DM, Solberg EE"
     title: "Sudden cardiac arrest in sports: a video analysis"
     source: "Br J Sports Med"
@@ -234,6 +224,16 @@ references:
     doi: "10.1136/bjsports-2018-099578"
     url: "https://pubmed.ncbi.nlm.nih.gov/30425046/"
     type: case-series
+  - id: 22
+    authors: "Grubic N, Hill B, Phelan D, et al."
+    title: "Bystander interventions and survival after exercise-related sudden cardiac arrest: a systematic review"
+    source: "Br J Sports Med"
+    year: 2022
+    details: "56(7):410-416"
+    pmid: "34853034"
+    doi: "10.1136/bjsports-2021-104623"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34853034/"
+    type: systematic-review
   - id: 23
     authors: "Suzuki-Yamanaka M, Ayusawa M, Hosokawa Y, et al."
     title: "Epidemiology of sudden cardiac death and sudden cardiac arrest with resultant disability during high school organized sport in Japan"
@@ -334,7 +334,7 @@ Most cardiac arrests in athletes come from a condition the athlete already had. 
 
 In a two-year American surveillance study of 179 competitive athletes who had a sudden cardiac arrest or died suddenly, the average age was 16.6 years and 83% were male. Where a cause was established, the most frequent were hypertrophic cardiomyopathy (16.2%) and coronary artery anomalies (13.7%) [5]. A larger registry of 1,866 young American athletes who died suddenly or survived an arrest attributed 56% to cardiovascular disease, 22% to blunt trauma with structural damage and 3% to commotio cordis [6].
 
-Older competitors matter here too. In five Canadian provinces, the average age of people who arrested during or just after sport was 58, and nearly 94% were men [7]. The Association of Ringside Physicians defines an older fighter as one over 35 and says the higher risk of myocardial ischaemia and infarction warrants careful assessment of cardiac risk factors and scrutiny of cardiovascular fitness [8].
+Older competitors matter here too. In five Canadian provinces, the average age of adults aged 18 to 85 who arrested during or just after sport was 58, and nearly 94% were men [7]. The Association of Ringside Physicians defines an older fighter as one over 35 and says the higher risk of myocardial ischaemia and infarction warrants careful assessment of cardiac risk factors and scrutiny of cardiovascular fitness [8].
 
 ### The blow to the chest
 
@@ -354,7 +354,7 @@ The same 2026 review found 132 cases outside sport, and violence, including assa
 
 One small study looked directly at boxers. Fifteen amateurs in the semi-finals of the Italian championship had ECGs before and after their bouts and blood tests 12 hours later. Three of the 15 showed marked changes in ventricular repolarisation after fighting, lasting 12 hours in one, but none had clinical or blood test evidence of heart muscle damage. The authors thought the ECG changes probably reflected the body's stress response to competition and not injury [14].
 
-Two case reports show how hard the diagnosis can be. A 17-year-old who took a karate kick to the trunk had an immediate cardiac arrest and died five days later. The pathologists considered commotio cordis but attributed the arrest to a reflex triggered by injury to the nerve plexus in the upper abdomen [15]. A 2024 report describes a karate kick that bruised the heart muscle itself. That is a different injury, to be suspected when a blow to the chest is followed by raised troponin, ECG changes or unstable circulation [16].
+Two case reports show how hard the diagnosis can be. A 17-year-old who took a karate kick to the trunk had an immediate cardiac arrest and died five days later. The pathologists considered commotio cordis but attributed the arrest to a reflex triggered by injury to the nerve plexus in the upper abdomen [15]. A 2024 report describes a man in his 40s who was assaulted and took a karate kick to the chest that bruised the heart muscle itself. That is a different injury, to be suspected when a blow to the chest is followed by raised troponin, ECG changes or unstable circulation [16].
 
 Our reading is that commotio cordis is rare in combat sports on the published evidence, but that the evidence consists of scattered case reports with no denominator. The typical victim is a teenager, so clubs with junior classes have more reason to prepare, not less.
 
@@ -379,7 +379,7 @@ Delay usually comes from not recognising what has happened. Video studies of rea
 
 In the largest of those cited here, covering 48 filmed events, every athlete whose chest was visible kept making breathing movements or gasping after collapse. Every athlete whose face was visible had open eyes with a fixed gaze, or eyes rolled back. Fellow athletes did not start chest compressions in any of the 42 cases involving a young competitive athlete, and early use of a defibrillator had the strongest association with survival [24]. An earlier video study saw gasping or seizure-like movements in 66% of cases [21], and an analysis of six footballers in the Netherlands Heart Journal found all six with eyes wide open and a fixed gaze [25].
 
-So a person in cardiac arrest may gasp, twitch and stare. In a combat sport all of that can be mistaken for something else. A fighter who drops after a body shot looks winded. A fighter who drops after a head shot looks knocked out, and jerking limbs look like the brief convulsion that sometimes follows a knockout. This is our own caution and not a finding from the studies above, none of which was about combat sports, although one small video series did include two martial arts cases among its 13 [26].
+So a person in cardiac arrest may gasp, twitch and stare. In a combat sport all of that can be mistaken for something else. A fighter who drops after a body shot looks winded. A fighter who drops after a head shot looks knocked out, and jerking limbs look like the brief convulsion that sometimes follows a knockout. This is our own caution and not a finding from the studies above, none of which was about combat sports, although the largest video study included three martial arts cases among its 48 [24] and one small video series included two among its 13 [26].
 
 The practical rule comes from the sports cardiology literature: suspect cardiac arrest in any athlete who collapses suddenly and is unresponsive [27]. In our reading, for the ringside team that means checking breathing and circulation in every fighter who does not respond, whatever the blow looked like, and treating gasping as not breathing. About a fifth of commotio cordis victims stay on their feet for a few seconds after the blow, so a short delay before collapse does not rule it out [9]. Our article on [recognising concussion at ringside](/research/recognising-concussion-at-ringside/) covers the head injury side of the same assessment.
 
