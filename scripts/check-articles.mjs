@@ -85,6 +85,7 @@ for (const file of targets) {
 
   // citations: [1], [2,3], [4-6]
   const text = [body, ...(fm.keyPoints || [])].join('\n');
+  // A Set keeps insertion order, so it also records the order of first citation.
   const cited = new Set();
   for (const mm of body.matchAll(/\[(\d+(?:\s*[,-]\s*\d+)*)\](?!\()/g)) {
     for (const part of mm[1].split(',')) {
@@ -95,9 +96,8 @@ for (const file of targets) {
   }
   for (const n of cited) need(n >= 1 && n <= refs.length, `body cites [${n}] but there is no such reference`);
   refs.forEach((r) => need(cited.has(r.id), `reference ${r.id} is never cited in the body`));
-  const firstSeen = [...body.matchAll(/\[(\d+)/g)].map((x) => Number(x[1]));
-  const order = [...new Set(firstSeen)].filter((n) => n <= refs.length);
-  if (order.some((n, i) => i > 0 && n < order[i - 1] && !order.slice(0, i).includes(n))) warnings.push('references are not numbered in order of first citation');
+  const order = [...cited].filter((n) => n <= refs.length);
+  if (order.some((n, i) => n !== i + 1)) warnings.push('references are not numbered in order of first citation');
 
   const words = body.replace(/[#>*_`|\[\]()-]/g, ' ').split(/\s+/).filter(Boolean).length;
   need(words >= 1200, `body is ${words} words; minimum is 1200`);
