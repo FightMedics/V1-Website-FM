@@ -7,7 +7,7 @@ audience: ["fighters", "coaches", "clinicians"]
 publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
 keyPoints:
-  - "Strict rest until symptoms clear is not supported: in trials, early light aerobic exercise shortened recovery by about four and a half days on average."
+  - "Strict rest until symptoms clear is not supported: across seven studies, early physical activity and prescribed aerobic exercise shortened recovery by about four and a half days on average."
   - "Across 278 studies, athletes took an average of 14 days to become symptom-free and 19.8 days to return to sport."
   - "When college footballers returned after a median of 3 days, 92% of same-season repeat concussions came within 10 days. With a median return of 12 days, almost none did."
   - "The Association of Ringside Physicians recommends no sparring for 30, 60 or 90 days after a stoppage or knockout, and a three-phase return in which contact comes last."
@@ -154,7 +154,7 @@ This article sets out what the wider concussion research says about rest, exerci
 
 For years the standard advice was complete rest until every symptom had gone. The trials do not support it.
 
-In a randomised trial, 88 patients aged 11 to 22 seen in an emergency department within 24 hours of a concussion were assigned to five days of strict rest or to usual care, which meant one or two days of rest followed by a stepwise return to activity. Thinking and balance tests did not differ, and the strict rest group reported more symptoms over the following ten days and took longer to shake them off [2].
+In a randomised trial, patients aged 11 to 22 seen in a paediatric emergency department within 24 hours of a concussion were assigned to five days of strict rest or to usual care, which meant one or two days of rest followed by a stepwise return to activity, and 88 of the 99 enrolled completed the study. Thinking and balance tests did not differ, and the strict rest group reported more symptoms over the following ten days and took longer to shake them off [2].
 
 Two later trials tested the opposite approach in adolescents with sport-related concussion. In the first, 103 teenagers were given either about 20 minutes a day of aerobic exercise, kept below the level that made symptoms worse, or a stretching programme. Those doing aerobic exercise recovered in a median of 13 days against 17 [3]. In the second, with 118 teenagers at three centres, the aerobic group had about half the risk of symptoms lasting beyond 28 days, and there were no adverse events [4].
 
@@ -166,13 +166,13 @@ Two points keep this in proportion. The trials were in adolescents from mainstre
 
 A second Amsterdam review pooled 278 studies of recovery. The average time until athletes were free of symptoms was 14.0 days, and the average time until they returned to sport was 19.8 days [7]. The severity of symptoms in the first days was the strongest predictor of a slow recovery. Carrying on playing after the injury and delays in seeing a healthcare professional were both linked with taking longer [7].
 
-These are averages from team sports, mostly in North America, and only 7.9% of the studies were rated high quality [7]. They give a floor for expectations: a fighter who claims to be fully recovered in three days is well outside the usual range.
+These are averages from team sports, mostly in North America, and only 7.9% of the studies were rated high quality [7]. They are a guide to expectations and not a floor: a fighter who claims to be fully recovered in three days is well below the average, although recovery times varied widely between studies.
 
 ## Why the first days back carry the most risk
 
 The best evidence that timing matters comes from American college football, which was studied in two eras. Between 1999 and 2001, players returned a median of 3 days after a concussion, and 92% of repeat concussions in the same season happened within 10 days of the first. Between 2014 and 2017, under stricter protocols, the median return was 12.23 days, and only one repeat concussion (3.7% of those in the same season) happened within 10 days [8]. The average gap between a first and a repeat concussion went from 5.59 days to 56.41 days [8].
 
-A concussed athlete may also be more likely to pick up other injuries after returning. A meta-analysis of eight studies found about twice the odds of a musculoskeletal injury after concussion compared with athletes who had not been concussed [9]. A larger 2025 meta-analysis of 19 cohort studies and 86,879 athletes found similar odds for injury of any kind (1.93) and three times the odds of another concussion, although its results varied widely between studies [10]. Not every study agrees. Among National Football League players from 2015 to 2021, concussed players were no more likely to suffer a later musculoskeletal injury than team-mates from the same game [11].
+A concussed athlete may also be more likely to pick up other injuries after returning. A meta-analysis of eight studies found about twice the odds of a musculoskeletal injury after concussion compared with athletes who had not been concussed [9]. A larger 2025 meta-analysis of 19 cohort studies and 86,879 athletes found similar odds for injury of any kind (1.93) and three times the odds of another concussion, although its results varied widely between studies [10]. Not every study agrees. Among National Football League players concussed in games from 2015 to 2021, the risk of a later musculoskeletal injury was not statistically different from that of non-concussed players in the same game [11].
 
 For a fighter the implication is direct. Sparring is repeated head contact by design, so the window in which another concussion is most likely is exactly the window in which an unsupervised fighter is most tempted to test themselves.
 
