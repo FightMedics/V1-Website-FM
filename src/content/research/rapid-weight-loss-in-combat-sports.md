@@ -6,6 +6,7 @@ tags: [weight cutting, rapid weight loss, dehydration, mixed martial arts, judo,
 audience: [fighters, coaches, promoters, clinicians]
 publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
+featured: true
 keyPoints:
   - "Cutting weight before competition is close to universal: 86% of judo competitors, 97% of mixed martial arts fighters and every elite kickboxer in the main surveys [2,3,5]."
   - "Across combat sports the usual cut is under 5% of body weight, but mixed martial arts fighters lose more, with weigh-in records showing an average of nearly 7% in the last 72 hours [1,10]."

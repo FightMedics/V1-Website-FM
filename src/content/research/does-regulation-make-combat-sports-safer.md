@@ -6,6 +6,7 @@ tags: ["regulation", "athletic commissions", "unlicensed events", "ringside doct
 audience: ["promoters", "clinicians", "coaches", "fighters"]
 publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
+featured: true
 keyPoints:
   - "Medical bodies argued for decades over banning boxing. Participation carried on, so the practical question is which rules protect fighters."
   - "Fatality studies have not shown a clear effect of single rule changes: not the cut from 15 rounds to 12, nor day-before weigh-ins and the ban on 6 oz gloves in Japan."

@@ -6,6 +6,7 @@ tags: ["concussion", "ringside assessment", "scat6", "king-devick", "knockout", 
 audience: ["clinicians", "coaches", "promoters"]
 publishDate: 2026-12-04
 evidenceChecked: 2026-12-04
+featured: true
 keyPoints:
   - "A knockout or stoppage is a fight result, and concussion can happen without either, so the Association of Ringside Physicians advises examining every fighter after a bout, winners included."
   - "In other sports, visible signs such as staggering or a blank look are specific but not sensitive, and almost a quarter of diagnosed concussions showed no visible sign at all."
