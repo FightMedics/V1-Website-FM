@@ -12,7 +12,7 @@ keyPoints:
   - "Many fighters start cutting in their early teens [2,7]."
   - "Advice comes mainly from coaches and other fighters. Doctors and dietitians have little influence [1,4]."
   - "Deaths and acute kidney injury have been documented after extreme cuts that relied on dehydration [13,16,17]."
-limitations: "Almost all of the figures on prevalence and methods come from questionnaires, so they depend on what fighters chose to report and on who answered. The exceptions are one set of weigh-in records from a single promotion and one study of seven fighters. Women are barely represented. Evidence of serious harm comes from case reports, which show what can happen but not how often. Every study was read as a PubMed abstract, and full texts were not checked. In the abstract of the supervised Muay Thai study the numbers of men and women given do not add up to the 21 fighters stated."
+limitations: "Almost all of the figures on prevalence and methods come from questionnaires, so they depend on what fighters chose to report and on who answered. The exceptions are one set of fight-week weights from a single promotion, where fighters reported their own scale readings before the official weigh-in, and one study of seven fighters. Women are under-represented, and several of the studies included men only. Evidence of serious harm comes from case reports, which show what can happen but not how often. Every study was read as a PubMed abstract, and full texts were not checked. In the abstract of the supervised Muay Thai study the numbers of men and women given do not add up to the 21 fighters stated."
 references:
   - id: 1
     authors: "Zhong Y, Song Y, Artioli GG, et al."
@@ -229,7 +229,7 @@ The amounts differ sharply between sports.
 
 **MMA.** In a survey of 637 athletes from seven combat sports, the prevalence and size of acute weight loss were greater in MMA than in any other [9]. The largest MMA survey found that professional men lost an average of 5.9% of body weight in the week before the weigh-in, against 4.2% for amateurs, and 3.7% in the final 24 hours, against 2.5% [3]. The Dublin fighters reported an average loss of 7.9% of their usual body mass [4].
 
-Those are self-reported figures. Measured ones are, if anything, higher. Weights recorded for 616 fighters in the Ultimate Fighting Championship between 2020 and 2022 showed an average loss of nearly 7% in the 72 hours before the official weigh-in, and a gain of nearly 10% between the weigh-in and the fight [10]. In a small UK study that weighed seven MMA fighters through fight week, the average loss was 5.6 kg, or 8% of body mass. Urine tests at the official weigh-in showed that all seven were dehydrated, three of them severely. In the 32 hours between the weigh-in and the fight they put back an average of 7.4 kg, more than they had lost [11].
+Those are self-reported figures. Figures based on scale weights taken during fight week point the same way, although in the largest data set the fighters reported their own readings in the days before the official weigh-in. Weights recorded for 616 fighters in the Ultimate Fighting Championship between 2020 and 2022 showed an average loss of nearly 7% in the 72 hours before the official weigh-in, and a gain of nearly 10% between the weigh-in and the fight [10]. In a small UK study that weighed seven MMA fighters through fight week, the average loss was 5.6 kg, or 8% of body mass. Urine tests at the official weigh-in showed that all seven were dehydrated, three of them severely. In the 32 hours between the weigh-in and the fight they put back an average of 7.4 kg, more than they had lost [11].
 
 ## How fighters do it
 
@@ -254,7 +254,7 @@ Advice comes mostly from inside the gym.
 
 Coaches do not always pull in a safer direction. In a survey of 68 judo and taekwondo coaches and trainers, 90% said they usually supervised their athletes through weight loss. Many recommended sweat suits (50.8%), restricted fluids (39.3%) and saunas (26.2%), and 21.3% reported recommending laxatives, diuretics, diet pills or vomiting [7].
 
-An interview study of seven non-professional Thai boxers in the UK describes how the habit spreads. Its themes were one-upmanship, conforming to what the gym expects, preparing without supervision and getting round the controls meant to limit cutting. The authors note that aggressive cutting happens at lower levels of the sport, where health interventions are hardest to deliver [15].
+An interview study of seven people involved in non-professional Thai boxing in the UK, six of them competitors and three of them coaches, describes how the habit spreads. Its themes were one-upmanship, conforming to what the gym expects, preparing without supervision and getting round the controls meant to limit cutting. The authors note that fighters may cut aggressively at lower levels of the sport, where health interventions are harder to deliver [15].
 
 ## When it goes wrong
 
@@ -268,7 +268,7 @@ Serious harm is rare in the published record, but it is documented.
 
 Case reports cannot tell us how often these things happen. They show what is possible at the extreme end.
 
-Supervision appears to make a difference, at least for moderate cuts. In a study of 21 Italian Muay Thai fighters who lost an average of 4.1% of body mass under a supervised nutrition plan, markers of kidney function and blood fats stayed within the normal range, although testosterone fell in the men [18]. That is a much smaller cut than those described in MMA, and it tells us nothing about a 10% loss. The study also had no comparison group of fighters cutting without supervision.
+One study describes what a moderate cut looks like when it is supervised. In a study of 21 Italian Muay Thai fighters who lost an average of 4.1% of body mass under a supervised nutrition plan, markers of kidney function and blood fats stayed within the normal range, although testosterone fell in the men [18]. That is a much smaller cut than those described in MMA, and it tells us nothing about a 10% loss. The study also had no comparison group of fighters cutting without supervision.
 
 ## What this means for fighters, coaches and promoters
 

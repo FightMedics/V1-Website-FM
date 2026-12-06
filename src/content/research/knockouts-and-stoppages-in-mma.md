@@ -11,7 +11,7 @@ keyPoints:
   - "Risk rises steeply with weight: 52.1% of men's heavyweight fights ended this way in one series, against 7.9% of women's strawweight fights [5]."
   - "Knocked-out fighters took an average of 2.6 further blows to the head in the 3.5 seconds before the referee stopped the fight [2]."
   - "Before a technical knockout the losing fighter took an average of 18.5 strikes in 30 seconds, nearly all to the head, so a technical knockout should be treated as a possible brain injury [2,10]."
-  - "A history of knockout losses is the best available predictor of another one [7]."
+  - "In one study of UFC fighters, a history of earlier knockout losses was the only independent predictor of a second knockout loss in a row [7]."
 limitations: "Most of the evidence comes from video and records of top professional events, largely from one promotion, and may not describe amateur or regional shows in the UK. Video analysis counts blows and stoppages but cannot diagnose concussion. The studies of concussion signs and of testing after fights are small. Every study was read as a PubMed abstract, and full texts were not checked."
 references:
   - id: 1
@@ -188,7 +188,7 @@ Four large video and records studies, covering three decades, give much the same
 
 | Study | Fights reviewed | Ended by blows to the head |
 | --- | --- | --- |
-| Buse 2006 [1] | 642 televised matches in the United States and Japan, 1993 to 2003 | 28.3% |
+| Buse 2006 [1] | 642 televised matches run by organisations based in the United States or Japan, 1993 to 2003 | 28.3% |
 | Hutchison 2014 [2] | 844 matches at Ultimate Fighting Championship (UFC) events, 2006 to 2012 | 31.9% (12.7% by KO and 19.1% by TKO from repeated strikes) |
 | Mańka-Malara 2022 [3] | 2,488 fights at numbered UFC events, 2000 to 2021 | 31.6% (32.2% of men's fights and 23.1% of women's) |
 | Brown 2025 [4] | 143 Australian events, 2020 to 2023 | 34% of men's fights and 23% of women's |
@@ -215,7 +215,7 @@ Knockouts are not the whole story. Across those 2,488 UFC fights, fighters took 
 
 Every knockout in the UFC video study came from a direct blow to the head, and the commonest target was the jaw, which accounted for 53.9% [2].
 
-The direction in which the head moves appears to matter more than where the blow lands. A case-control study compared 110 videos of UFC knockouts with strikes that did not cause a knockout. Rotation of the head in the horizontal plane, the movement of shaking your head to say no, was by far the strongest predictor of loss of consciousness, with an odds ratio of 45.3. Strikes to the jaw or cheekbone area, and strikes with something other than a fist, were also associated with knockouts [6].
+The direction in which the head moves appears to matter more than where the blow lands. A case-control study compared 110 videos of UFC knockouts with strikes that did not cause a knockout. Rotation of the head in the horizontal plane, the movement of shaking your head to say no, was by far the strongest predictor of loss of consciousness, with an odds ratio of 45.3. Strikes to the lower or upper jaw, and strikes with something other than a fist, were also associated with knockouts [6].
 
 A small study using sensor-fitted mouthguards supports this. Thirteen fighters wore the mouthguards through 19 sparring sessions and 11 competitive bouts, which recorded 451 confirmed head impacts. A doctor diagnosed five concussions after the bouts. The impacts linked to concussion had higher peak rotational acceleration than those that caused no injury [8].
 
@@ -235,7 +235,7 @@ A fighter who loses by TKO may never lose consciousness, and may walk back to th
 
 - In a study of 92 MMA fighters given a timed number-reading test (the King-Devick test) before and after a workout or match, most of the 21 who had been knocked out, stopped by TKO, choked or submitted were slower afterwards. Most fighters who had not been through such an event were faster. The authors conclude that these fighters may have sustained a brain injury similar to concussion [10].
 - In ringside physicians' reports from 503 MMA contests in Wisconsin and Arizona, concussion made up 17% of injuries in losers and 2% in winners [11].
-- In Calgary between 2010 and 2015, doctors recorded 14.7 concussions per 100 fighter appearances, and fighters whose bout ended by KO or TKO were more likely to be injured [12].
+- In Calgary between 2010 and 2015, a study that counted every KO and TKO on the post-bout medical record as a concussion reported 14.7 per 100 fighter appearances, a figure its authors say is probably an overestimate, and fighters whose bout ended by KO or TKO were more likely to have an injury recorded [12].
 - A systematic review of 25 studies concluded that MMA fighters experience concussion more often than athletes in other sports, and that deficits in memory, reaction time and processing speed have been found afterwards [13].
 
 A related analysis classed 990 rounds as ending through concussion and found that around 90% followed head trauma, with strikes to the head from distance the commonest scoring actions in those rounds [14].
@@ -256,4 +256,4 @@ When the doctor, not the referee, ends a fight, the reason is usually visible. I
 
 ## What we still do not know
 
-Nearly all of this evidence comes from the top professional level, and most of it from one promotion. The Australian series is the main source for amateurs, and none of the studies here comes from the UK. Video studies can count blows and stoppages, but they cannot diagnose concussion, so the study that judged fights should have been stopped earlier rests on visible signs alone. No study has tested whether earlier stoppages or tighter matchmaking rules reduce brain injury over a career.
+Most of this evidence comes from the top professional level, and much of it from one promotion. The Australian series is the main source for amateurs, and none of the studies here comes from the UK. Video studies can count blows and stoppages, but they cannot diagnose concussion, so the study that judged fights should have been stopped earlier rests on visible signs alone. No study has tested whether earlier stoppages or tighter matchmaking rules reduce brain injury over a career.

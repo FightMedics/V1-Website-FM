@@ -9,10 +9,10 @@ evidenceChecked: 2026-12-05
 keyPoints:
   - "In the Great Britain amateur boxing squad, the hand was injured more often than any other part of the body [1]."
   - "Hand and wrist injuries were far more frequent per hour in competition than in training: 347 against fewer than 0.5 per 1,000 hours [3]."
-  - "Boxer's knuckle and instability of the joints at the base of the hand were the two commonest diagnoses, and both can need surgery [3,11,14]."
+  - "In the Great Britain squad, boxer's knuckle and instability of the joints at the base of the hand were the two commonest hand and wrist diagnoses, and both can need surgery [3,11,14]."
   - "After surgery in UK series, 82% to 98% of elite boxers returned to the same level, typically after about eight months [11,14]."
   - "Punch bags accounted for more than a third of boxing injuries seen in American emergency departments [5]."
-limitations: "The strongest data come from one elite national squad and may not describe club boxers, women or juniors. Emergency department figures capture only injuries that reached hospital and include informal boxing and bag work. The surgical series come from specialist centres, describe boxers selected for surgery and have no comparison group. Studies of taping measured wrist movement, not injuries. Every study was read as a PubMed abstract, and full texts were not checked."
+limitations: "The strongest data come from one elite national squad and may not describe club boxers, women or juniors. Emergency department figures capture only injuries that reached hospital, and some of them include informal boxing and bag work. The surgical series come from specialist centres, describe boxers selected for surgery and have no comparison group. Studies of taping measured wrist movement, not injuries. Every study was read as a PubMed abstract, and full texts were not checked."
 references:
   - id: 1
     authors: "Loosemore M, Lightfoot J, Palmer-Green D, et al."
@@ -194,7 +194,7 @@ Hand injuries rarely make headlines, but the hand is reported to cost boxers mor
 
 **In the Great Britain squad.** Doctors and physiotherapists recorded every injury in the squad from 2005 to 2009, covering 66 boxers. The hand was the most commonly injured site overall, in training, in competition, and among both new and recurrent injuries. In competition there were 302 hand injuries for every 1,000 hours of boxing, out of 828 injuries of all kinds. The authors noted that concussion was comparatively uncommon and concluded that injury prevention should aim to protect the hands and wrists [1].
 
-**Over eight years.** A follow-up covering 2005 to 2012 put the competition rate for hand and wrist injuries at 347 per 1,000 hours, against fewer than 0.5 per 1,000 hours in training. Roughly as many injuries happened in competition as in training, even though boxers spend far more hours training [3].
+**Over eight years.** A follow-up covering 2005 to 2012 put the competition rate for hand and wrist injuries at 347 per 1,000 hours, against an estimated rate of fewer than 0.5 per 1,000 hours in training. Roughly as many injuries happened in competition as in training, even though boxers spend far more hours training [3].
 
 **In club boxing.** A prospective study of amateur boxers in Dublin found that hand, wrist and facial injuries came from direct impact and happened more often in competition than in training [4].
 
@@ -222,7 +222,7 @@ In the Great Britain squad, two diagnoses were significantly more common than an
 
 This is damage to the hood of tissue that holds the extensor tendon in place over the knuckle, often with a sprain or tear of the joint capsule beneath it [3]. The tendon may then slip to one side of the knuckle [10].
 
-A UK surgical series describes 57 injured fingers in elite boxers. The middle finger was affected in 61% and the index finger in 26%. The diagnosis was mostly made by examination, with scans kept for uncertain cases. After surgical repair, 98% returned to the same level of boxing, at an average of eight months [11]. An earlier American series of eight professional athletes reported that all returned to professional sport, at an average of five months, and described the injury as potentially career-ending if not treated appropriately [10].
+A UK surgical series describes 57 injured fingers in elite boxers. The middle finger was affected in 61% and the index finger in 26%. The diagnosis was mostly made by examination, with scans kept for uncertain cases. After surgery, 98% returned to the same level of boxing, at an average of eight months [11]. An earlier American series of eight professional athletes reported that all returned to professional sport, at an average of five months, and described the injury as potentially career-ending if not treated appropriately [10].
 
 ### Instability at the base of the knuckle bones
 
@@ -253,7 +253,7 @@ A small German study compared magnetic resonance scans of the painful hand in 11
 ## What this means for boxers, coaches and event medics
 
 - **Expect hand injuries on fight night.** They are the most common injury in competition [1,3].
-- **Do not dismiss a swollen knuckle.** Boxer's knuckle and instability at the base of the hand are the two commonest diagnoses in elite boxers, and both can need surgery [3,11,14].
+- **Do not dismiss a swollen knuckle.** Boxer's knuckle and instability at the base of the hand were the two commonest hand and wrist diagnoses in the Great Britain squad, and both can need surgery [3,11,14].
 - **Wrap for every session, including bag work.** More than a third of boxing injuries seen in emergency departments involved a punch bag [5], and hand protection reduces injury risk [9].
 - **Think fracture after a painful punch.** Fracture is the commonest diagnosis in boxing injuries that reach hospital, and the hand is the commonest site [5,7].
 - **Plan for time out.** Return to the same level after surgery took around eight months on average in the UK series [11,14].

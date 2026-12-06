@@ -7,12 +7,12 @@ audience: ["promoters", "clinicians", "fighters", "coaches"]
 publishDate: 2026-12-05
 evidenceChecked: 2026-12-05
 keyPoints:
-  - "The published record is two papers from one research group, with injuries recorded by the sport's own ringside medical team."
-  - "Cuts dominate: 98 lacerations in 282 fighter appearances, needing an average of 6.2 stitches each. That is roughly four times the rate in Nevada's gloved boxing records."
+  - "The published record is two papers that share an author, who is listed as chief medical officer of the Bare Knuckle Fighting Championship, with injuries recorded at ringside."
+  - "Cuts dominate: 98 lacerations in 282 fighter appearances, needing an average of 6.2 stitches each. That is roughly three to four times the rate of facial cuts in Nevada's gloved boxing records."
   - "Hand fractures were the commonest fracture, with 8 in 282 fighter appearances."
   - "Only 8 concussions with symptoms were recorded, yet about 70% of bouts in the larger series ended by knockout or technical knockout."
   - "No study has measured long-term brain health in bare-knuckle fighters, so the claim that the sport is safer for the brain is untested."
-limitations: "Both bare-knuckle studies come from the same group and the same events, were read in abstract only, and contain small inconsistencies in their published counts. Comparisons with gloved sports use records made by different doctors in different years. There is no UK data and no long-term follow-up."
+limitations: "Both bare-knuckle studies share an author and cover overlapping events, were read in abstract only, and contain small inconsistencies in their published counts. Comparisons with gloved sports use records made by different doctors in different years. There is no UK data and no long-term follow-up."
 references:
   - id: 1
     authors: "Muzzi D, Blaeser AM, Neidecker J, et al."
@@ -125,7 +125,7 @@ references:
 
 Professional bare-knuckle fighting came back as a legal, state-sanctioned sport in the United States in 2018, when the first modern event was held in Wyoming [1]. Two claims have followed it ever since. Critics call it a bloodbath. Supporters say it is easier on the brain than gloved boxing, because a fighter who punches a skull at full power with a bare fist breaks a hand.
 
-The published evidence is thin enough to list in a sentence: two papers from the same research group, covering one period of events in the United States, with injuries recorded at ringside [1,2]. They support the first claim in part, and they cannot settle the second.
+The published evidence is thin enough to list in a sentence: two papers with one author in common, covering one period of events in the United States, with injuries recorded at ringside [1,2]. They support the first claim in part, and they cannot settle the second.
 
 This article sets out what those papers found about cuts, hands and head injuries, how the figures sit beside gloved boxing and mixed martial arts (MMA), and what laboratory studies of gloves and padding add.
 
@@ -133,7 +133,7 @@ This article sets out what those papers found about cuts, hands and head injurie
 
 The first study covered every state-sanctioned professional bout from June 2018 to November 2020: 141 bouts and 282 fighter appearances [1]. It recorded 123 injuries, and 105 fighters had at least one.
 
-The second extended the series to March 2022 and looked only at injuries to the face and jaw. Across 301 matches, 177 fighters sustained 211 such injuries [2]. The data were collected by a single ringside doctor who attended every bout, and one of the authors is listed as chief medical officer of the Bare Knuckle Fighting Championship [2].
+The second extended the series to March 2022 and focused on injuries to the face and jaw, with traumatic brain injury as a secondary outcome. Across 301 matches, 177 fighters sustained 211 such injuries [2]. The data were collected by a single ringside doctor who attended every bout, and one of the authors is listed as chief medical officer of the Bare Knuckle Fighting Championship [2].
 
 Those details matter when reading the results. The sport's entire published injury record comes from its own medical team, which makes the data complete, since the same doctor saw every fight, but not independent. We found no published injury data from bare-knuckle events in the UK.
 
@@ -141,7 +141,7 @@ Those details matter when reading the results. The sport's entire published inju
 
 Lacerations dominate. In the first study there were 98, which is 34.8 for every 100 fighter appearances, and each needed an average of 6.2 stitches [1]. Of those with a recorded site, 80 were on the face and 5 on the hand [1]. In the larger series, 184 of the 211 face and jaw injuries were lacerations and 27 were fractures [2].
 
-Ringside records from Nevada allow a rough comparison with gloved sports. The figures for cuts below are our own arithmetic from each paper's injury rate and the share of injuries that were facial lacerations.
+Ringside records from Nevada allow a rough comparison with gloved sports. The boxing and MMA figures for cuts below are our own arithmetic from each paper's injury rate and the share of injuries that were facial lacerations, while the bare-knuckle figure counts all 98 lacerations, of which 80 were facial (28.4 per 100 fighter appearances).
 
 | Sport and study | Injuries per 100 fighter appearances | Cuts per 100 fighter appearances |
 | --- | --- | --- |
@@ -149,9 +149,9 @@ Ringside records from Nevada allow a rough comparison with gloved sports. The fi
 | Professional boxing, Nevada, 2001 to 2003 [3] | 17.1 | About 8.7 (51% of injuries were facial lacerations) |
 | Professional MMA, Nevada, 2001 to 2004 [4] | 28.6 | About 13.7 (47.9% of injuries were facial lacerations) |
 
-On these numbers a bare-knuckle fighter was cut about four times as often as a gloved boxer. The comparison is rough. The studies are 15 years apart, were recorded by different doctors with different thresholds for writing an injury down, and cover fights of different lengths.
+On these numbers a bare-knuckle fighter was cut between three and four times as often as a gloved boxer: about four times if every bare-knuckle laceration is counted, and about three times (28.4 against 8.7 per 100 fighter appearances) if only the 80 facial lacerations are counted, which is the like-for-like comparison. The comparison is rough. The studies are about 17 years apart, were recorded by different doctors with different thresholds for writing an injury down, and cover fights of different lengths.
 
-Length matters. In the larger bare-knuckle series the number of rounds fought was strongly linked with injury, and 83% of the fights that went to a decision produced at least one injury to the face or jaw [2].
+Length matters. In the larger bare-knuckle series the number of rounds fought was significantly associated with injury, and 83% of the fights that went to a decision produced at least one injury to the face or jaw [2].
 
 More cuts mean more blood on fighters, officials and the canvas. The Association of Ringside Physicians recommends testing all fighters for blood-borne infections in sports where bleeding is common [5]. Our articles on [facial cuts](/research/facial-cuts-in-combat-sports/) and [blood-borne infection screening](/research/bloodborne-infection-screening-for-fighters/) cover the detail.
 
@@ -161,7 +161,7 @@ The hand is the other characteristic injury. Of 17 fractures in the first study,
 
 Gloves and wraps do not make hands safe either. In Nevada's professional boxing records, hand injuries of all kinds made up 17% of the total [3]. In the Great Britain amateur boxing squad, followed from 2005 to 2012, hand and wrist injuries occurred at a rate of 347 per 1,000 hours of competition [6]. Because one figure counts fractures and the others count every kind of hand injury, they cannot be set side by side to say which sport is harder on the hand.
 
-A bare fist also meets teeth. A cut over a knuckle caused by a tooth is a recognised problem in hand surgery, and a systematic review of 14 studies found that delay in treatment and deep penetration predicted serious complications such as infection of the joint and bone [7]. None of those studies was in bare-knuckle fighters, but the five hand lacerations in the first study are the kind of wound to treat with that risk in mind [1].
+A bare fist also meets teeth. A cut over a knuckle caused by a tooth is a recognised problem in hand surgery, and a systematic review of 14 studies found that delay in treatment and deep penetration predicted serious complications such as infection of the joint and bone [7]. None of those studies was in bare-knuckle fighters, and the five hand lacerations in the first study were described as superficial, but a cut over a knuckle is still the kind of wound to assess with that risk in mind [1].
 
 ## Is it easier on the brain?
 

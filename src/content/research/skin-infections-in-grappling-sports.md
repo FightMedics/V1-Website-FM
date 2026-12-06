@@ -180,7 +180,7 @@ Most of the research comes from school and college wrestling in the United State
 
 ## How common they are
 
-**In college wrestling.** Athletic trainers at 17 American college programmes recorded 112 skin infections in 87 wrestlers over five seasons, a rate of 14.23 per 10,000 training sessions and matches. Three quarters of the infections kept the wrestler out for at least 24 hours, and 22.3% were recurrences. Almost two thirds of all the infections came from just five team-seasons, which shows how these infections cluster once they get into a squad [1].
+**In college wrestling.** Athletic trainers at 17 American college programmes recorded 112 skin infections in 87 wrestlers over five seasons, a rate of 14.23 per 10,000 athlete-exposures, where one exposure is one wrestler taking part in one training session or match. Three quarters of the infections kept the wrestler out for at least 24 hours, and 22.3% were recurrences. Almost two thirds of all the infections came from just five team-seasons, which suggests that these infections cluster within particular squads [1].
 
 **In club wrestling.** In a survey of 411 wrestlers chosen at random from clubs in Tehran, 52% had been diagnosed with a skin infection by a doctor in the previous year. The authors noted that wrestlers commonly carried on training while infected [2].
 
@@ -196,7 +196,7 @@ This is infection of the skin with herpes simplex virus, usually type 1, the vir
 
 **What it looks like.** Clusters of painful small blisters on a red base, which break down and then crust over. They appear on the parts of the body that touch an opponent most: the face, head, neck, ears and arms. Because training rubs the blisters away, the rash often looks unusual and is easily mistaken for something else [6].
 
-**How fast it spreads.** At a four-week training camp for 175 high-school wrestlers in 1989, 60 of them (34%) developed herpes. Most had lesions on the head. A quarter had a fever, 40% had a sore throat, and five had infection of the eyelids or the surface of the eye. Laboratory typing showed that different strains were passing within different practice groups, which points to spread by direct skin contact between training partners [7].
+**How fast it spreads.** At a four-week training camp for 175 high-school wrestlers in 1989, 60 of them (34%) developed herpes. Most had lesions on the head. A quarter had a fever, 40% had a sore throat, and five had infection of the eyelids or the surface of the eye. Laboratory typing found different strains of the virus in different practice groups, which suggests that it was passing between training partners by direct skin contact [7].
 
 **Why the eyes matter.** Herpes infection of the cornea can cause scarring and loss of vision, so anyone with suspected herpes near the eye needs prompt medical assessment [6].
 
@@ -210,7 +210,7 @@ This is infection of the skin with herpes simplex virus, usually type 1, the vir
 
 Ringworm, or tinea, is a fungal infection of the skin and has nothing to do with worms. In grapplers it is known as tinea gladiatorum.
 
-A meta-analysis of 13 studies covering 4,818 wrestlers in Turkey, Iran and the United States put the pooled prevalence at 34%, although individual studies ranged from 2.4% to 90.6%, which makes the average a rough guide at best. One fungus, *Trichophyton tonsurans*, caused 92% of cases. The fungus was found on only about 5% of mat samples [11].
+A meta-analysis of 13 studies covering 4,818 wrestlers in Turkey, Iran and the United States put the pooled prevalence at 34%, although individual studies ranged from 2.4% to 90.6%, which makes the average a rough guide at best. One fungus, *Trichophyton tonsurans*, caused 92% of cases. Dermatophyte fungi of any species were found on only about 5% of mat samples overall, although the figure ranged from 0% to 56% between studies [11].
 
 Judo is affected too. Between October 2004 and April 2005, 49 members of a 131-strong high-level judo squad in Orléans, France, developed ringworm. The outbreak hit 86% of the junior boys. Their personal hygiene was judged to be very good, but poor shower facilities at their gym meant that they showered several hours after training. Among the senior athletes, sharing an electric hair shaver was identified as a risk factor [12].
 
@@ -232,7 +232,7 @@ A bacterial infection that spreads quickly, makes the person feel unwell with fe
 - **Skin to skin.** This is the main route in every outbreak investigation cited here [5,7,8].
 - **Through broken skin.** Mat burns and grazes give bacteria and viruses a way in [6].
 - **Shared kit and surfaces.** Equipment and contaminated objects are a recognised risk factor [15], although environmental sampling suggests surfaces matter less than people [8,11].
-- **Training while infected.** It is common [2], and a single infected partner can seed a whole squad [1,7].
+- **Training while infected.** It was common among the wrestlers surveyed in Tehran [2], and the way infections cluster within particular teams and practice groups suggests that they pass on readily once they are in a squad [1,7].
 
 ## When can someone go back on the mat?
 
@@ -245,7 +245,7 @@ UK combat sports bodies set their own rules, and a fighter should follow those a
 | Ringworm of the body | At least 72 hours of antifungal cream |
 | Ringworm of the scalp | At least two weeks of antifungal tablets |
 
-One principle runs through all of them: a moist, active or draining lesion cannot simply be covered up to allow someone to take part [6].
+For herpes and bacterial infections the principle is the same: a moist, active or draining lesion cannot simply be covered up to allow someone to take part, whereas ringworm lesions can be covered with a dressing once the minimum period of treatment has been completed [6].
 
 ## What gyms and events can do
 

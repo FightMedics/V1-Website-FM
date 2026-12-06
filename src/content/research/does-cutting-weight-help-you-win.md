@@ -184,7 +184,7 @@ How common cutting is, and how much fighters lose, is covered in our article on 
 
 ## How much bigger fighters really are
 
-A systematic review of 16 studies and 4,432 athletes found that the weight regained after the weigh-in depends on the sport, the format of the competition and the recovery time allowed, which ranged from 3 to 32 hours. The largest regain recorded was in mixed martial arts (MMA), at an average of 7.4 kg, or 11.7% of body mass. The reviewers concluded that fighters can exploit the rules to compete up to three weight categories above the one they weighed in for [1].
+A systematic review of 16 studies and 4,432 athletes found that the weight regained after the weigh-in appears to be influenced by the sport, the format of the competition and the recovery time allowed, which ranged from 3 to 32 hours. The largest regain recorded was in mixed martial arts (MMA), at an average of 7.4 kg, or 11.7% of body mass. The reviewers concluded that fighters can exploit the rules to compete up to three weight categories above the one they weighed in for [1].
 
 In professional MMA in California, where fighters are weighed a second time just before the bout, they typically compete at least one to two divisions above their official class [2].
 
@@ -201,7 +201,7 @@ The evidence splits by the size of the study.
 | Daniele 2016 [6] | 142 boxers in 71 world title fights | No effect of weight gain or weight difference on result |
 | Doherty 2024 [7] | 185 fighters at 24 Muay Thai and MMA events | Muay Thai winners regained more (6.2% against 4.7%). No difference in MMA |
 
-The two largest studies both found an advantage. In the biggest, each additional 1% of body mass regained was associated with a 7% higher likelihood of winning in MMA and 13% in boxing, and the weight difference between opponents on the day predicted victory at international level in MMA and in boxing [3]. The smaller studies found nothing, which is what would be expected if the effect is real but modest, since a small study cannot detect a small difference.
+The two largest studies both found an advantage. In the biggest, each additional 1% of body mass regained was associated with a 7% higher likelihood of winning in MMA and 13% in boxing, and the weight difference between opponents on the day predicted victory at international level in MMA and in boxing [3]. Three of the smaller studies found no link and one found a link in Muay Thai but not in MMA, which is what would be expected if the effect is real but modest, since a small study may not detect a small difference.
 
 Three cautions apply.
 
@@ -247,7 +247,7 @@ Expert bodies take different positions on what is acceptable.
 
 ## What this means for fighters and coaches
 
-- **Regaining weight well matters more than cutting hard.** The association with winning is with weight regained, not with the size of the cut [3,4,8].
+- **Weight regained is linked to winning more consistently than the size of the cut.** In the two largest studies winning was associated with weight regained, and in one MMA study a bigger cut was associated with losing [3,4,8].
 - **Any edge is small**, around one percentage point of body mass between winners and losers in the largest study [3].
 - **Big, fast cuts cost performance.** Losing about 5% in under a day impairs the repeated high-intensity effort a fight demands [11].
 - **Expect to be under-recovered.** A large share of fighters are still dehydrated at fight time [12,13].

@@ -12,7 +12,7 @@ keyPoints:
   - "Referee stoppages for blows to the head were less frequent without headguards in the main study of the 2013 rule change, but a stoppage is not a diagnosis and other rules changed at the same time [2,3]."
   - "In laboratory tests headguards reduce the forces on a dummy head, though models vary widely and some fail standard impact tests [8-10]."
   - "The Association of Ringside Physicians recommends headguards for sparring, where avoiding cuts matters [5]."
-limitations: "No study has measured concussion directly in boxers with and without headguards, and there are no randomised trials. The competition studies count referee stoppages and cuts, and the 2013 headguard change coincided with other rule changes. The figures quoted from the main competition study come from a 2025 review that reports them, because the study's own abstract gives none. Laboratory tests use dummy heads and cannot capture how boxers change their behaviour. Apart from that 2025 review, which was read in full, studies were read as PubMed abstracts. Rules on headguards vary between governing bodies and change over time, and this article does not set out the current rules of any UK body."
+limitations: "No study has measured concussion directly in boxers with and without headguards, and there are almost no randomised trials. The competition studies count referee stoppages and cuts, and the 2013 headguard change coincided with other rule changes. The figures quoted from the main competition study come from a 2025 review that reports them, because the study's own abstract gives none. Laboratory tests use dummy heads and cannot capture how boxers change their behaviour. Apart from that 2025 review, which was read in full, studies were read as PubMed abstracts. Rules on headguards vary between governing bodies and change over time, and this article does not set out the current rules of any UK body."
 references:
   - id: 1
     authors: "Bianco M, Loosemore M, Daniele G, et al."
@@ -171,7 +171,7 @@ The abstract gives no figures, but the 2025 review reports them from the full pa
 | Cuts per 1,000 hours of boxing, across competitions | 60.5 | 320.4 |
 | Cuts per 1,000 hours, world championships | 36.7 in 2009 and 35.7 in 2011 | 320.7 in 2013 |
 
-That is roughly a fivefold increase. The historical series agrees: injury stoppages fell after headguards were introduced in 1984 [1]. A systematic review of 39 studies concluded that headguards protect well against cuts and skull fractures [4], and the Association of Ringside Physicians describes them as highly effective in reducing facial cuts in amateur boxers and in other striking sports [5].
+That is roughly a fivefold increase across competitions and close to a ninefold increase at the world championships. The historical series agrees: injury stoppages fell after headguards were introduced in 1984 [1]. A systematic review of 39 studies concluded that headguards protect well against cuts and skull fractures [4], and the Association of Ringside Physicians describes them as highly effective in reducing facial cuts in amateur boxers and in other striking sports [5].
 
 Cuts are not trivial for the boxer. A cut can end a tournament, and open wounds raise the question of exposure to blood. Our articles on [facial cuts](/research/facial-cuts-in-combat-sports/) and [bloodborne infection screening](/research/bloodborne-infection-screening-for-fighters/) cover both.
 
@@ -181,7 +181,7 @@ Here the evidence runs against intuition.
 
 In the same study of the 2013 change, stoppages for blows to the head were significantly less frequent without headguards [3]. The figures quoted in the 2025 review are 57.8 stoppages per 1,000 hours with headguards and 33.0 without, and at the world championships about 42 per 1,000 hours in 2009 and 2011 against 14.9 in 2013 [2]. The study's authors concluded that removing headguards may reduce the already small risk of acute brain injury in amateur boxing [3].
 
-Two other sources point the same way. Head-blow stoppages rose after headguards were introduced in 1984 [1]. And a 2023 meta-analysis found that wearing a headguard was associated with a higher risk of stoppage in amateur bouts [6].
+One other source points the same way, and a later meta-analysis repeats the finding from the main study. Head-blow stoppages rose after headguards were introduced in 1984 [1]. A 2023 meta-analysis also reported a higher risk of stoppage with headguards in amateur bouts, but it calculated that figure from the same study of the 2013 change, so it is not independent evidence [6].
 
 Not every study agrees. A video comparison of 29 Olympic bouts from before 2013 with 50 world championship bouts from afterwards found that the share of rounds with a standing count fell from 9% to 3%, but the share of bouts ended early by the referee rose from 1.7% to 4.2%. Its authors called any change in the risk of concussion or brain injury equivocal [7].
 
@@ -208,13 +208,13 @@ A dummy head does not change its behaviour when it is padded. A boxer might.
 
 The Association of Ringside Physicians notes that changes in behaviour towards more risk-taking when wearing a headguard may cancel out any protective effect [5]. The video study supports the idea that boxers fight differently without one. After 2013, boxers threw fewer punches, moved around the ring about 20% more and made more defensive movements, boxing at longer range and stepping in and out [7].
 
-An analysis of a national emergency department database found that bruises, fractures and bleeding of the nose and face in amateur boxers became less frequent after 2013, while cuts did not change and deviations of the nasal septum rose. Its authors suggest more cautious behaviour as a possible explanation [12]. The abstract does not say how many of these boxers were actually wearing headguards when they were hurt, so this is weak evidence on its own.
+An analysis of a national emergency department database found that bruises, fractures and bleeding of the nose and face in amateur boxers became less frequent after 2013, while cuts did not fall significantly and deviations of the nasal septum rose. Its authors suggest more cautious behaviour as a possible explanation [12]. The abstract does not say how many of these boxers were actually wearing headguards when they were hurt, so this is weak evidence on its own.
 
 None of this proves that headguards cause harm. It does mean that a laboratory reduction in force cannot be assumed to carry over into fewer brain injuries.
 
 ## What boxers think
 
-Opinion in the sport has not followed the federation. In an online poll of 636 members of the Canadian boxing community, 71.5% thought headguards should be mandatory at all levels and 5.8% supported prohibiting them. Parents of boxers were almost unanimously against a ban and said they would change sports as a result [13]. A poll of volunteers is not a representative sample, but it shows how far the rule change ran ahead of the people it affects.
+Opinion in the sport has not followed the federation. An online poll drew 636 responses, and among the 431 Canadian respondents whose answers were analysed, 71.5% thought headguards should be mandatory at all levels and 5.8% supported prohibiting them. Parents of boxers were almost unanimously against a ban and said they would change sports as a result [13]. A poll of volunteers is not a representative sample, but it shows how far the rule change ran ahead of the people it affects.
 
 ## What this means for clubs and events
 
@@ -226,4 +226,4 @@ Opinion in the sport has not followed the federation. In an online poll of 636 m
 
 ## What we still do not know
 
-No study has measured concussion itself, as opposed to stoppages, in boxers with and without headguards. There is no randomised trial. There is almost nothing on women, on juniors or on club-level boxing, and nothing on long-term brain health [2,4,5]. Until that work is done, the fair summary is that headguards prevent cuts, and that their effect on brain injury, in either direction, is unproven.
+No study has measured concussion itself, as opposed to stoppages, in boxers with and without headguards. There are almost no randomised trials. There is almost nothing on women, on juniors or on club-level boxing, and nothing on long-term brain health [2,4,5]. Until that work is done, the fair summary is that headguards prevent cuts, and that their effect on brain injury, in either direction, is unproven.
