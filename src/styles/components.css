@@ -1534,6 +1534,15 @@ html:has(.fm-consent) {
   color: var(--c-white);
   text-wrap: balance;
 }
+/* A dark foot behind the caption, so it reads on the bright end of any cover. */
+.cover__label::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4.5rem -2rem -1.75rem;
+  background: linear-gradient(180deg, rgb(4 6 10 / 0), rgb(4 6 10 / 0.34) 40%, rgb(4 6 10 / 0.62) 75%, rgb(4 6 10 / 0.7));
+  pointer-events: none;
+}
 .pcard .cover__label {
   left: 2rem;
   right: 2rem;
