@@ -1,27 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
-import { readdir, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { join, relative, sep } from 'node:path';
+import { join } from 'node:path';
 import remarkCite from './src/lib/remark-cite.mjs';
 import rehypeTables from './src/lib/rehype-tables.mjs';
 
-/** Lists every file under a directory, as paths relative to `root`. */
-async function listFiles(dir, root = dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map((entry) => {
-      const full = join(dir, entry.name);
-      return entry.isDirectory() ? listFiles(full, root) : ['/' + relative(root, full).split(sep).join('/')];
-    }),
-  );
-  return files.flat();
-}
-
 /**
  * Writes /sw.js after each build. The worker keeps the 3D scene's models and animations
- * (about 30 MB) in the browser cache so a repeat visit does not download them again.
+ * (about 10 MB) and the site's own scripts and styles in the browser cache, each from the first
+ * time a page asks for it, so a repeat visit does not download them again. Nothing is fetched
+ * ahead of need: a visitor who never opens the home page never downloads the arena.
  * Pages themselves are never cached. A new build gets a new cache name, which clears the old one.
  */
 function serviceWorker() {
@@ -30,15 +20,11 @@ function serviceWorker() {
     hooks: {
       'astro:build:done': async ({ dir }) => {
         const out = fileURLToPath(dir);
-        const assets = (await listFiles(join(out, 'assets'), out)).sort();
         const source = `/* Generated at build time by astro.config.mjs. Do not edit. */
 const VERSION = ${JSON.stringify('fm-' + Date.now())};
-const ASSETS = ${JSON.stringify(assets)};
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
-  // addAll fails wholesale if any one request fails, so cache one by one and ignore misses
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(ASSETS.map((u) => c.add(u).catch(() => {})))));
 });
 
 self.addEventListener('activate', (e) => {

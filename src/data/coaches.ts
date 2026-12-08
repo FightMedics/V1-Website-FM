@@ -86,10 +86,12 @@ export const suspensions = {
     timeOut: {
       indefinite: 'Until a specialist clears them',
       doctorSetsWithMinimum: 'At least {days} days; the doctor sets the period',
+      doctorSetsWithOneDay: 'At least 1 day; the doctor sets the period',
       doctorSets: 'Set by the doctor',
       notGiven: 'Set by the doctor',
       zero: 'No minimum',
       days: '{days} days',
+      oneDay: '1 day',
     },
     /** Added to the "Before they return" cell when the row has `staged_return`, after ". ". */
     stagedReturn: 'Staged return, see below',
@@ -149,10 +151,12 @@ export function minimumTimeOut(row: SuspensionMinimum): string {
   const t = suspensions.table.timeOut;
   if (row.indefinite) return t.indefinite;
   if (row.doctor_sets) {
+    if (row.min_days === 1) return t.doctorSetsWithOneDay;
     return row.min_days ? t.doctorSetsWithMinimum.replace('{days}', String(row.min_days)) : t.doctorSets;
   }
   if (row.min_days == null) return t.notGiven;
   if (row.min_days === 0) return t.zero;
+  if (row.min_days === 1) return t.oneDay;
   return t.days.replace('{days}', String(row.min_days));
 }
 

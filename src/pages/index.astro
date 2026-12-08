@@ -6,6 +6,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroStage from '../components/HeroStage.astro';
+import AccentTitle from '../components/AccentTitle.astro';
 import Cover from '../components/Cover.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import FilmCard from '../components/FilmCard.astro';
@@ -72,7 +73,16 @@ const jsonLd = [
           hero.opening.facts.map((fact) => (
             <div class="facts__item">
               <dt class="eyebrow eyebrow--sm">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>
+                {/* In a value with commas each part stays whole, so opening hours never split at the dash. */}
+                {fact.value.includes(', ')
+                  ? fact.value.split(', ').map((part, i, all) => (
+                      <>
+                        <span class="nowrap">{i < all.length - 1 ? `${part},` : part}</span>{' '}
+                      </>
+                    ))
+                  : fact.value}
+              </dd>
             </div>
           ))
         }
@@ -101,8 +111,9 @@ const jsonLd = [
         capability.items.map((item, i) => (
           <a class="row" href={`/services/${services[i].slug}/`}>
             <div class="row__text">
-              <h3 class="row__title">{item.title}</h3>
+              <h3 class="row__title"><AccentTitle title={item.title} accent={services[i].accent} /></h3>
               <p>{item.body}</p>
+              <span class="link" aria-hidden="true">Learn more <Icon name="arrow-right" size={14} /></span>
             </div>
             <div class="row__media">
               <Cover seed={services[i].slug} look={services[i].accent} />
@@ -333,6 +344,7 @@ const jsonLd = [
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   @media (min-width: 62em) {
     .facts {
@@ -436,6 +448,14 @@ const jsonLd = [
   .home-tiers .bcard {
     padding: 2.5rem 2rem 3rem;
     gap: 1rem;
+  }
+  /* The red card matches the white ones beside it: same text size, same 1px edge. */
+  .home-tiers .bcard {
+    border: 1px solid transparent;
+  }
+  .home-tiers .bcard__text {
+    font-size: inherit;
+    line-height: inherit;
   }
   .home-tiers .tile__title,
   .home-tiers .bcard__title {

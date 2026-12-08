@@ -27,9 +27,12 @@
 
   function close() {
     if (!box) return;
+    var hadFocus = box.contains(document.activeElement);
     box.remove();
     box = null;
-    if (opener && opener.focus) opener.focus();
+    /* Hand focus back to whatever opened the banner, or to the top of the page, never to nowhere. */
+    var next = opener || (hadFocus ? document.querySelector(".skip-link") : null);
+    if (next && next.focus) next.focus();
     opener = null;
   }
 
@@ -37,6 +40,7 @@
     var before = read();
     write(value);
     close();
+    try { document.dispatchEvent(new CustomEvent("fm:consent", { detail: value })); } catch (e) { /* non-fatal */ }
     if (value === "granted") loadGtm();
     /* A tag that is already running cannot be unloaded, so a withdrawal reloads. */
     else if (before === "granted") location.reload();
@@ -61,7 +65,12 @@
       var v = e.target.getAttribute && e.target.getAttribute("data-fm");
       if (v) choose(v);
     });
-    document.body.appendChild(box);
+    /* Escape puts the question away without answering it; it is asked again on the next page. */
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.stopPropagation(); close(); }
+    });
+    /* First in the page, so keyboard and screen-reader users meet it before the content, not after all of it. */
+    document.body.insertBefore(box, document.body.firstChild);
     if (fromElement) {
       var first = box.querySelector("button");
       if (first) first.focus();

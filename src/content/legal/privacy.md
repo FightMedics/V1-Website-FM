@@ -44,14 +44,15 @@ You can ask us for a copy of what we hold about you, to correct it, to delete it
 
 ## Cookies
 
-**By default this website sets no cookies.** Three things are stored in your browser to make the site work, and none is used to identify you:
+**By default this website sets no cookies.** Two things are stored in your browser to make the site work, and neither is used to identify you:
 
-- A note that you have already seen the opening animation, so it does not replay. It is cleared when you close the tab.
-- A copy of the 3D arena files, so the page loads faster next time. You can clear it at any time in your browser settings.
+- A copy of the 3D arena files and of the site's own scripts and styles, so pages load faster next time. You can clear it at any time in your browser settings.
 - Your answer to the cookie question below (`fm:consent`), kept in your browser so we do not ask again.
 
 ### Visitor statistics (only if you accept)
 
 We ask before using **Google Tag Manager**, a service from Google. If you press Accept, it loads from Google's servers, may set cookies in your browser, and sends information such as your IP address, the pages you view and your device type to Google, which may process it outside the UK. We use it to count visits and see which pages help. If you press Reject, or do not answer, nothing from Google loads.
+
+If you accept, your browser also keeps a short note of how you arrived: any campaign tag in the link you followed and the website that linked to you. It is cleared when you close the tab. If you send us an enquiry in that visit, the note goes with it, so we can see which channels work. If you reject, no such note is kept.
 
 You can change your mind at any time with the <a href="#cookies" data-cookie-settings>Cookie settings</a> link in the footer. Withdrawing consent reloads the page and stops the tag. To remove cookies already set, clear them in your browser settings.

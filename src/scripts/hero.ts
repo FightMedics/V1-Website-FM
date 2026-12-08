@@ -13,6 +13,9 @@ type Scene = {
   start(): void;
   dispose(): void;
   debug(): unknown;
+  reduced: boolean;
+  running: boolean;
+  kick(): void;
   onReady?: () => void;
   onError?: (error: unknown) => void;
 };
@@ -34,14 +37,38 @@ if (root && canvas) {
     from: Number(el.dataset.from),
     to: Number(el.dataset.to),
   }));
+  const pauseButton = root.querySelector<HTMLButtonElement>('[data-stage-pause]');
   let scene: Scene | null = null;
   let lastRail = '';
+  // "Still" means the card shows one frame and the story is set out as text underneath it.
+  let still = reduced;
+  let paused = false;
 
-  if (reduced) root.setAttribute('data-static', '');
+  /** What the still frame shows (the moving scene keeps the label the original canvas carried). */
+  const STILL_LABEL = 'Two fighters face each other in a three-dimensional octagon cage';
+
+  if (reduced) {
+    root.setAttribute('data-static', '');
+    canvas.setAttribute('aria-label', STILL_LABEL);
+  }
+
+  /** Fall back to the still layout when the scene cannot start, and undo anything the story had set. */
+  const goStatic = () => {
+    still = true;
+    root.setAttribute('data-static', '');
+    document.documentElement.removeAttribute('data-stage-active');
+    for (const el of [open, final, ...captions.map((caption) => caption.el)]) {
+      if (!el) continue;
+      el.style.opacity = '';
+      el.style.transform = '';
+      el.removeAttribute('inert');
+    }
+    if (pauseButton) pauseButton.hidden = true;
+  };
 
   /** Story progress, 0 to 1, across the pinned section (exactly the original mapping, offset to this section). */
   const progress = () => {
-    if (reduced) return 0;
+    if (still) return 0;
     const rect = root.getBoundingClientRect();
     const range = rect.height - window.innerHeight;
     return range > 0 ? clamp01(-rect.top / range) : 0;
@@ -49,18 +76,21 @@ if (root && canvas) {
 
   const paint = (p: number) => {
     scene?.story(p);
-    if (reduced) return;
+    if (still) return;
+    // With motion paused the scene draws only when the story moves, one frame at a time.
+    if (paused) scene?.render(performance.now());
     // The opening panel shares its corner with the captions here, so it clears before the first one arrives.
     if (open) {
       const o = Math.min(openPanelOpacity(p), 1 - clamp01((p - 0.04) / 0.05));
       open.style.opacity = String(o);
       open.style.transform = `translate3d(0, ${((1 - o) * -1.5).toFixed(3)}rem, 0)`;
     }
-    document.documentElement.toggleAttribute('data-stage-active', p > 0 && p < 1);
+    // "Active" while the pinned card fills the screen, so the back-to-top button stays out of its corner.
+    const box = root.getBoundingClientRect();
+    document.documentElement.toggleAttribute('data-stage-active', p > 0 && box.bottom > window.innerHeight * 0.6);
     if (final) {
       const o = finalPanelOpacity(p);
       final.style.opacity = String(o);
-      final.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
       final.toggleAttribute('inert', o <= 0.5);
     }
     for (const caption of captions) caption.el.style.opacity = String(captionOpacity(p, caption));
@@ -94,11 +124,17 @@ if (root && canvas) {
         scene = new CageScene(canvas, { reduced, coarse }) as Scene;
       } catch (error) {
         root.dataset.state = 'unsupported';
+        goStatic();
         console.warn('3D scene unavailable:', error);
         return;
       }
       scene.onReady = () => {
         root.dataset.state = 'ready';
+        // Now that something is moving, offer a way to stop it.
+        if (pauseButton && !still) {
+          pauseButton.hidden = false;
+          root.setAttribute('data-can-pause', '');
+        }
       };
       scene.onError = () => {
         root.dataset.state = 'ready';
@@ -117,7 +153,7 @@ if (root && canvas) {
             return;
           }
           scene?.resize();
-          if (reduced) scene?.render(performance.now());
+          if (reduced || paused) scene?.render(performance.now());
         }).observe(canvas);
       }
 
@@ -136,6 +172,18 @@ if (root && canvas) {
     })
     .catch((error) => {
       root.dataset.state = 'unsupported';
+      goStatic();
       console.warn('3D scene failed to load:', error);
     });
+
+  pauseButton?.addEventListener('click', () => {
+    if (!scene || still) return;
+    paused = !paused;
+    pauseButton.setAttribute('aria-pressed', String(paused));
+    // Paused, the scene behaves as it does under reduced motion: no loop, and the story jumps to the scroll position.
+    scene.reduced = paused;
+    scene.running = !paused;
+    if (paused) scene.render(performance.now());
+    else scene.kick();
+  });
 }

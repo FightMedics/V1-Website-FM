@@ -1,0 +1,18 @@
+---
+/**
+ * A service title with its closing accent word set in the italic serif, as the row titles of the
+ * design do. "cage-side" is kept on one line so a narrow screen never splits it at the hyphen.
+ */
+interface Props {
+  title: string;
+  /** The last word (or words) of the title to set as the accent. */
+  accent?: string;
+}
+const { title, accent } = Astro.props;
+const at = accent ? title.lastIndexOf(accent) : -1;
+const head = at > 0 ? title.slice(0, at) : title;
+const tail = at > 0 ? title.slice(at) : '';
+const pieces = head.split(/(cage-side)/);
+---
+
+{pieces.map((piece) => (piece === 'cage-side' ? <span class="nowrap">{piece}</span> : piece))}{tail && <em class="accent">{tail}</em>}

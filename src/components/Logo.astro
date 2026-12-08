@@ -36,11 +36,13 @@ const { class: className } = Astro.props;
     color: var(--c-brand-bright);
   }
   /* The header can sit over red bands as well as dark ones, where a red word would vanish. */
-  :global(.site-nav.is-over-dark) .logo {
-    color: var(--c-white);
-  }
-  :global(.site-nav.is-over-dark) .logo__word b {
-    color: inherit;
+  @media (min-width: 75em) {
+    :global(.site-nav.is-over-dark) .logo {
+      color: var(--c-white);
+    }
+    :global(.site-nav.is-over-dark) .logo__word b {
+      color: inherit;
+    }
   }
   :global(.site-nav.is-open) .logo {
     color: var(--c-ink);

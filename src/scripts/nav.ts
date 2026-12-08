@@ -33,10 +33,23 @@ if (nav) {
     closeTimer = window.setTimeout(() => closePanels(), 180);
   };
 
+  const focusable = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+  const pillItems = [...nav.querySelectorAll<HTMLElement>('.site-nav__pill .site-nav__link')];
+
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
       if (toggle.getAttribute('aria-expanded') === 'true') closePanels();
       else openPanel(toggle);
+    });
+    // The panels sit after the whole bar in the page, so Tab is steered: from an open menu's button
+    // straight into its links, and from its last link on to the next item in the bar.
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || e.shiftKey || toggle.getAttribute('aria-expanded') !== 'true') return;
+      const panel = panels.find((p) => p.id === toggle.getAttribute('aria-controls'));
+      const first = panel && focusable(panel)[0];
+      if (!first) return;
+      e.preventDefault();
+      first.focus();
     });
     toggle.addEventListener('pointerenter', () => hoverCapable.matches && openPanel(toggle));
     toggle.addEventListener('pointerleave', () => hoverCapable.matches && scheduleClose());
@@ -44,6 +57,22 @@ if (nav) {
   panels.forEach((panel) => {
     panel.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
     panel.addEventListener('pointerleave', () => hoverCapable.matches && scheduleClose());
+    panel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const links = focusable(panel);
+      const toggle = toggles.find((t) => t.getAttribute('aria-controls') === panel.id);
+      if (!toggle || !links.length) return;
+      if (e.shiftKey && document.activeElement === links[0]) {
+        e.preventDefault();
+        toggle.focus();
+      } else if (!e.shiftKey && document.activeElement === links[links.length - 1]) {
+        const next = pillItems[pillItems.indexOf(toggle) + 1] ?? nav.querySelector<HTMLElement>('.site-nav__actions a');
+        if (!next) return;
+        e.preventDefault();
+        closePanels();
+        next.focus();
+      }
+    });
   });
   nav.querySelectorAll<HTMLElement>('.site-nav__pill a.site-nav__link').forEach((link) => {
     link.addEventListener('pointerenter', () => hoverCapable.matches && closePanels());
@@ -56,17 +85,31 @@ if (nav) {
   // Mobile menu
   const setMenu = (open: boolean) => {
     if (!menu || !burger) return;
+    if (open) {
+      // Always start from the top with the groups closed.
+      menu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((group) => (group.open = false));
+    }
     burger.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     nav.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) nav.dataset.hidden = 'false';
+    document.documentElement.toggleAttribute('data-menu-open', open);
+    // The menu covers the page, so the page behind it is taken out of reach of the keyboard and screen readers.
+    for (const el of document.body.children) {
+      if (el === nav || el.classList.contains('fm-consent') || el.tagName === 'SCRIPT') continue;
+      el.toggleAttribute('inert', open);
+    }
+    if (open) {
+      nav.dataset.hidden = 'false';
+      const scroller = menu.querySelector<HTMLElement>('[data-menu-scroll]');
+      if (scroller) scroller.scrollTop = 0;
+    }
   };
   burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   menu?.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setMenu(false);
   });
-  window.matchMedia('(min-width: 68em)').addEventListener('change', (e) => e.matches && setMenu(false));
+  window.matchMedia('(min-width: 75em)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -77,8 +120,13 @@ if (nav) {
   });
   // Close a panel when focus leaves the header
   nav.addEventListener('focusout', (e) => {
+    if (burger?.getAttribute('aria-expanded') === 'true') return;
     const next = e.relatedTarget as Node | null;
     if (next && !nav.contains(next)) closePanels();
+  });
+  // A header that has slid away comes back as soon as the keyboard reaches it.
+  nav.addEventListener('focusin', () => {
+    nav.dataset.hidden = 'false';
   });
 
   // Hide while scrolling down, return when scrolling up. Light logo over dark bands.

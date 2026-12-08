@@ -1,7 +1,7 @@
 ---
 /**
  * Site header: logo, a floating glass pill of links with drop-down panels, and the
- * main call to action. Below 68em it collapses to a full-screen menu.
+ * main call to action. Below 75em it collapses to a full-screen menu.
  * Behaviour lives in src/scripts/nav.ts.
  */
 import Logo from './Logo.astro';
@@ -10,6 +10,12 @@ import { mainNav } from '../data/nav';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.split('?')[0]));
+/** A menu is current on its own page and on any of the pages listed inside it. */
+const isItemCurrent = (item: (typeof mainNav)[number]) =>
+  isCurrent(item.href) || (item.children ?? []).some((link) => link.href.startsWith('/') && isCurrent(link.href));
+/** The first link of a group in the mobile menu: the group's own page, under its proper name. */
+const ownLabel = (item: (typeof mainNav)[number]) =>
+  item.children?.find((link) => link.href === item.href)?.label ?? `All ${item.label.toLowerCase()}`;
 const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
@@ -23,7 +29,7 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
           mainNav.map((item) => (
             <li>
               {item.children ? (
-                <button type="button" class="site-nav__link" aria-expanded="false" aria-controls={id(item.label)} data-nav-toggle data-current={isCurrent(item.href) ? 'true' : undefined}>
+                <button type="button" class="site-nav__link" aria-expanded="false" aria-controls={id(item.label)} data-nav-toggle data-current={isItemCurrent(item) ? 'true' : undefined} aria-current={isItemCurrent(item) ? 'true' : undefined}>
                   <span>{item.label}</span>
                   <Icon name="chevron-down" size={14} />
                 </button>
@@ -54,7 +60,7 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
         .filter((item) => item.children)
         .map((item) => (
           <div class="nav-panel" id={id(item.label)} data-nav-panel hidden>
-            <div class="nav-panel__inner">
+            <div class:list={['nav-panel__inner', { 'nav-panel__inner--wide': !item.feature }]}>
               <ul class="nav-panel__links" role="list">
                 {item.children!.map((link) => (
                   <li>
@@ -62,6 +68,7 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
                       <span class="nav-panel__label">
                         {link.label}
                         {link.external && <Icon name="external" size={13} />}
+                        {link.external && <span class="sr-only"> (opens in a new tab)</span>}
                       </span>
                       {link.note && <span class="nav-panel__note">{link.note}</span>}
                     </a>
@@ -81,8 +88,8 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     }
   </div>
 
-  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
-    <div class="mobile-menu__scroll">
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
+    <nav class="mobile-menu__scroll" aria-label="Main" data-menu-scroll>
       <ul class="mobile-menu__list" role="list">
         {
           mainNav.map((item) => (
@@ -95,21 +102,22 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
                   </summary>
                   <ul role="list">
                     <li>
-                      <a href={item.href}>{item.label === 'Fighters & coaches' ? 'For fighters' : `All ${item.label.toLowerCase()}`}</a>
+                      <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{ownLabel(item)}</a>
                     </li>
                     {item.children
                       .filter((link) => link.href !== item.href)
                       .map((link) => (
                         <li>
-                          <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                          <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined} aria-current={path === link.href ? 'page' : undefined}>
                             {link.label}
+                            {link.external && <span class="sr-only"> (opens in a new tab)</span>}
                           </a>
                         </li>
                       ))}
                   </ul>
                 </details>
               ) : (
-                <a class="mobile-menu__link" href={item.href}>
+                <a class="mobile-menu__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                   {item.label}
                 </a>
               )}
@@ -121,7 +129,7 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
         <a class="btn btn--block" href="/contact/">Request cover</a>
         <a class="btn btn--secondary btn--block" href="tel:+447421354999">Call 07421 354999</a>
       </div>
-    </div>
+    </nav>
   </div>
 </header>
 <div class="nav-backdrop" data-nav-backdrop hidden></div>
@@ -204,6 +212,13 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
   .site-nav__link[data-current='true'] {
     color: var(--c-brand);
   }
+  /* The current section is underlined as well, so it does not rely on colour alone. */
+  .site-nav__link[aria-current='page'] span,
+  .site-nav__link[data-current='true'] span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+  }
   .site-nav__link :global(svg) {
     transition: transform 0.4s var(--ease);
   }
@@ -214,6 +229,10 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
   /* Light logo and button when the header sits over a dark or coloured band */
   .site-nav.is-over-dark .site-nav__logo {
     color: var(--c-white);
+  }
+  /* Over colour the glass is made more solid, so the links keep their contrast. */
+  .site-nav.is-over-dark .site-nav__pill {
+    background: rgb(255 255 255 / 0.92);
   }
   .site-nav.is-over-dark .site-nav__actions .btn {
     --btn-bg: var(--c-white);
@@ -267,6 +286,13 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     gap: 0.5rem;
     margin: 0;
     align-content: start;
+  }
+  /* A menu with no feature card uses the full width of the panel. */
+  .nav-panel__inner--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav-panel__inner--wide .nav-panel__links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .nav-panel__link {
     display: flex;
@@ -373,6 +399,9 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: calc(var(--nav-h) + var(--nav-top) + 1.5rem) var(--margin) 2rem;
+    /* A link brought into view by the keyboard stops below the header bar, never under it. */
+    scroll-padding-top: calc(var(--nav-h) + var(--nav-top) + 1rem);
+    scroll-padding-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -405,12 +434,25 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
   }
   .mobile-menu__group ul {
     margin: 0;
-    padding-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
     display: grid;
-    gap: 0.85rem;
   }
   .mobile-menu__group ul a {
+    display: block;
+    padding-block: 0.65rem;
     font-size: 1.125rem;
+  }
+  .mobile-menu__link[aria-current='page'],
+  .mobile-menu__group ul a[aria-current='page'] {
+    color: var(--c-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  /* Until the cookie question is answered its banner sits over the foot of the menu; leave room to scroll clear of it. */
+  :global(body:has(.fm-consent)) .mobile-menu__scroll {
+    padding-bottom: 16rem;
+    scroll-padding-bottom: 16rem;
   }
   .mobile-menu__foot {
     margin-top: auto;
@@ -431,7 +473,7 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     }
   }
 
-  @media (max-width: 67.99em) {
+  @media (max-width: 74.99em) {
     .site-nav__pill,
     .site-nav__actions,
     .site-nav__panels {
@@ -439,12 +481,30 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     }
     .site-nav__burger {
       display: grid;
+      background: transparent;
+      border-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
+    /* On small screens the bar itself is the glass pill, so the logo never sits straight on the page. */
     .site-nav__bar {
-      padding-inline: var(--margin);
+      margin-inline: var(--margin);
+      padding-inline: 1rem 0.5rem;
+      border-radius: var(--r-pill);
+      background: rgb(255 255 255 / 0.88);
+      border: 1px solid rgb(255 255 255 / 0.7);
+      box-shadow: 0 0.75rem 1.75rem -1.25rem rgb(27 13 2 / 0.4);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .site-nav.is-over-dark .site-nav__logo {
+      color: var(--c-ink);
+    }
+    .site-nav.is-over-dark .site-nav__burger {
+      background: transparent;
     }
   }
-  @media (min-width: 68em) {
+  @media (min-width: 75em) {
     .mobile-menu {
       display: none;
     }

@@ -32,15 +32,13 @@ const config = {
 <div class="panel enquiry" id="register" data-enquiry={JSON.stringify(config)}>
   <h2 class="h3 enquiry__title" id="register-title">{form.heading}</h2>
 
-  <noscript>
-    <div class="enquiry__noscript">
-      <p class="h5">This form needs JavaScript to send.</p>
-      <p>
-        It is switched off in your browser, so please email <a href={mailSubject}>{site.email}</a> or call
-        <a href={site.phone.href}>{site.phone.display}</a> ({site.hours.inText}) instead.
-      </p>
-    </div>
-  </noscript>
+  <div class="enquiry__noscript" data-enquiry-fallback>
+    <p class="h5">This form needs JavaScript to send.</p>
+    <p>
+      It has not loaded in your browser, so please email <a href={mailSubject}>{site.email}</a> or call{' '}
+      <a href={site.phone.href}>{site.phone.display}</a> ({site.hours.inText}) instead.
+    </p>
+  </div>
 
   <!-- method="dialog" makes an unscripted submit do nothing, so what was typed never ends up in the address bar. -->
   <form class="form enquiry__form" method="dialog" aria-labelledby="register-title" data-enquiry-form>
@@ -228,14 +226,16 @@ const config = {
 
   /* Without scripting the request cannot be sent, so show the note and nothing that looks sendable. */
   .enquiry__noscript {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: var(--sp-3);
     max-width: 38rem;
   }
-  @media (scripting: none) {
-    .enquiry__form {
-      display: none;
-    }
+  /* html.js is set by boot.js and withdrawn if the script bundle never arrives. */
+  :global(html:not(.js)) .enquiry__noscript {
+    display: flex;
+  }
+  :global(html:not(.js)) .enquiry__form {
+    display: none;
   }
 </style>

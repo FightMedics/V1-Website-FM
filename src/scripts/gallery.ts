@@ -21,12 +21,21 @@ const EAGER = 6;
 const fill = (pattern: string, values: Record<string, string | number>): string =>
   pattern.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 
+/** A request that hangs ends in the error state after this long. */
+const TIMEOUT_MS = 20000;
+
 async function loadPhotos(endpoint: string): Promise<GalleryPhoto[]> {
-  const response = await fetch(endpoint);
-  if (!response.ok) throw new Error(String(response.status));
-  const body = (await response.json()) as EventsCoveredResponse | null;
-  const events = body && Array.isArray(body.events) ? body.events : [];
-  return toGalleryPhotos(events).filter((photo) => typeof photo.src === 'string' && photo.src !== '');
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(endpoint, { signal: controller.signal });
+    if (!response.ok) throw new Error(String(response.status));
+    const body = (await response.json()) as EventsCoveredResponse | null;
+    const events = body && Array.isArray(body.events) ? body.events : [];
+    return toGalleryPhotos(events).filter((photo) => typeof photo.src === 'string' && photo.src !== '');
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 function init(root: HTMLElement): void {

@@ -22,6 +22,7 @@ const isExternal = (href: string) => /^https?:/.test(href) && !href.startsWith('
           data-cookie-settings={part.cookieSettings ? '' : undefined}
         >
           {part.text}
+          {part.newTab && <span class="sr-only"> (opens in a new tab)</span>}
         </a>
       );
     }

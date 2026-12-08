@@ -1400,7 +1400,11 @@ export class CageScene {
       getSize: () => ({ w: this.W, h: this.H }),
       onChange: () => {
         this.lastInteract = performance.now();
-        return this.reduced ? this.render(performance.now()) : this.kick();
+        if (!this.reduced) return this.kick();
+        // No loop to ease the camera in this mode, so it goes straight to where the drag points.
+        this.orbit.yaw = this.orbit.yawTarget;
+        this.orbit.pitch = this.orbit.pitchTarget;
+        return this.render(performance.now());
       },
     });
 

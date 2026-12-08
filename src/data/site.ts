@@ -248,8 +248,8 @@ export const analytics = {
 export const storage = {
   /** localStorage: "granted" or "denied". */
   consentKey: 'fm:consent',
-  /** sessionStorage: "1" once the opening animation has played in this tab. */
-  introSeenKey: 'fm:intro-seen',
+  /** sessionStorage: how the visit arrived (campaign tags, referring site); kept only once analytics is accepted. */
+  arrivalKey: 'fm:arrival',
   /** Cache Storage name prefix used by the service worker (/sw.js), e.g. "fm-1796303758564". */
   serviceWorkerCachePrefix: 'fm-',
   serviceWorkerUrl: '/sw.js',

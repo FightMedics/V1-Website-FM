@@ -40,21 +40,43 @@ type InterestConfig = {
 type Config = CoverConfig | InterestConfig;
 
 /** POSTs an enquiry and returns the reference. Throws on any failure. */
+/** A request the CRM never answers ends in the failure message, as the coaches page already does. */
+const TIMEOUT_MS = 20000;
+
+type Arrival = { utm_source: string | null; utm_medium: string | null; referrer: string | null };
+
+/** What the first page of this visit recorded (only present when analytics was accepted; see site.ts). */
+function arrival(): Arrival | null {
+  try {
+    return JSON.parse(sessionStorage.getItem('fm:arrival') || 'null') as Arrival | null;
+  } catch {
+    return null;
+  }
+}
+
 async function sendEnquiry(fields: Record<string, unknown>): Promise<string> {
   const query = new URLSearchParams(window.location.search);
-  const response = await fetch(crm.endpoints.enquiries, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...fields,
-      utm_source: query.get('utm_source'),
-      utm_medium: query.get('utm_medium'),
-      referrer: document.referrer || null,
-    }),
-  });
-  const result = (await response.json().catch(() => ({}))) as EnquiryResponse;
-  if (!response.ok || !result.ok) throw new Error(('error' in result && result.error) || 'Request failed');
-  return String(result.ref ?? '');
+  const first = arrival();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(crm.endpoints.enquiries, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        ...fields,
+        utm_source: query.get('utm_source') ?? first?.utm_source ?? null,
+        utm_medium: query.get('utm_medium') ?? first?.utm_medium ?? null,
+        referrer: first ? first.referrer : document.referrer || null,
+      }),
+    });
+    const result = (await response.json().catch(() => ({}))) as EnquiryResponse;
+    if (!response.ok || !result.ok) throw new Error(('error' in result && result.error) || 'Request failed');
+    return String(result.ref ?? '');
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 /** The form's values by field name, as typed. */
@@ -206,6 +228,9 @@ function enhance(root: HTMLElement): void {
       if (link) link.href = mailto(config, form);
       // A disabled button drops focus in some browsers: give it back so the keyboard is not lost.
       if (buttonHadFocus || document.activeElement === document.body) button.focus();
+      // The message sits under the button, which is often the bottom of the screen: bring it into view.
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      alertBox.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
     }
   });
 

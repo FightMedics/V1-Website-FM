@@ -50,7 +50,9 @@ function init(root: HTMLElement): void {
 
   /** Keeps the address bar in step with the filters, without adding history entries. */
   function writeUrl(): void {
-    const next = new URLSearchParams();
+    // Start from the address as it is, so campaign tags and anything else in it are left alone.
+    const next = new URLSearchParams(window.location.search);
+    for (const key of ['topic', 'audience', 'q']) next.delete(key);
     if (state.topic) next.set('topic', state.topic);
     if (state.audience) next.set('audience', state.audience);
     if (state.q.trim()) next.set('q', state.q.trim());

@@ -10,6 +10,8 @@ html {
   text-size-adjust: 100%;
   background-color: var(--c-canvas);
   scroll-padding-top: calc(var(--nav-h) + var(--nav-top) + 1rem);
+  /* Keeps whatever has keyboard focus clear of the floating back-to-top button. */
+  scroll-padding-bottom: 5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -99,8 +101,10 @@ textarea {
 }
 
 :focus-visible {
+  /* Two tones, so the ring shows on light and dark backgrounds alike: the outline in the text colour, a pale halo inside it. */
   outline: 0.125rem solid var(--fg);
   outline-offset: 0.1875rem;
+  box-shadow: 0 0 0 0.1875rem rgb(255 255 255 / 0.92);
   border-radius: 0.25rem;
 }
 
@@ -221,6 +225,13 @@ em.accent,
   display: inline-block;
   z-index: 0;
   padding-inline: 0.02em 0.06em;
+}
+/* On narrow screens a long accent phrase may wrap, so it can never push the page sideways. */
+@media (max-width: 30em) {
+  em.accent,
+  .accent {
+    white-space: normal;
+  }
 }
 /* Hand-drawn underline or loop behind an accent phrase. */
 .accent[data-mark]::after {
@@ -370,6 +381,9 @@ em.accent,
 }
 
 /* ---------- Helpers ---------- */
+.nowrap {
+  white-space: nowrap;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -393,7 +407,9 @@ em.accent,
   color: var(--c-ink);
   transform: translateY(-200%);
 }
-.skip-link:focus {
+/* Shown for keyboard focus only: a mouse click that hands focus here (back to top, closing the
+   cookie banner) leaves it out of sight. */
+.skip-link:focus-visible {
   transform: none;
 }
 

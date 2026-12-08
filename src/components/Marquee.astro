@@ -9,8 +9,15 @@ interface Props {
 const { items, label, reverse = false, class: className } = Astro.props;
 ---
 
-<div class:list={['marquee', 'marquee--words', className]} data-marquee data-direction={reverse ? 'reverse' : undefined}>
-  <ul class="marquee__track" role="list" aria-label={label}>
-    {items.map((item) => <li class="marquee__item">{item}</li>)}
-  </ul>
+<div class="marquee-wrap">
+  <div class:list={['marquee', 'marquee--words', className]} data-marquee data-direction={reverse ? 'reverse' : undefined}>
+    <ul class="marquee__track" role="list" aria-label={label}>
+      {items.map((item) => <li class="marquee__item">{item}</li>)}
+    </ul>
+  </div>
+  <button class="marquee__pause" type="button" data-marquee-pause aria-pressed="false" hidden>
+    <svg class="marquee__pause-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg>
+    <svg class="marquee__pause-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.2v11.6L13.5 8z" fill="currentColor"></path></svg>
+    <span class="sr-only">Pause the moving list: {label}</span>
+  </button>
 </div>

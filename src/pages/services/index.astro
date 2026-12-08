@@ -4,6 +4,7 @@
  * Every statement about what FightMedics does comes from the original site's copy (src/data/services.ts).
  */
 import Base from '../../layouts/Base.astro';
+import AccentTitle from '../../components/AccentTitle.astro';
 import Cover from '../../components/Cover.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
@@ -61,8 +62,9 @@ const jsonLd = [
         serviceDetails.map((service) => (
           <a class="row" href={`/services/${service.slug}/`}>
             <div class="row__text">
-              <h3 class="row__title">{service.title}</h3>
+              <h3 class="row__title"><AccentTitle title={service.title} accent={services.find((entry) => entry.slug === service.slug)?.accent} /></h3>
               <p>{service.summary}</p>
+              <span class="link" aria-hidden="true">Learn more <Icon name="arrow-right" size={14} /></span>
             </div>
             <div class="row__media">
               <Cover seed={service.slug} look={services.find((entry) => entry.slug === service.slug)?.accent} />

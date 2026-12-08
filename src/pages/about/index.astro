@@ -105,7 +105,16 @@ const jsonLd = [
           hero.opening.facts.map((fact) => (
             <div class="facts__item">
               <dt class="eyebrow eyebrow--sm">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              <dd>
+                {/* In a value with commas each part stays whole, so opening hours never split at the dash. */}
+                {fact.value.includes(', ')
+                  ? fact.value.split(', ').map((part, i, all) => (
+                      <>
+                        <span class="nowrap">{i < all.length - 1 ? `${part},` : part}</span>{' '}
+                      </>
+                    ))
+                  : fact.value}
+              </dd>
             </div>
           ))
         }
@@ -250,8 +259,8 @@ const jsonLd = [
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: var(--sp-2);
-    width: 118%;
-    margin: 0 -9%;
+    width: 112%;
+    margin: 0 -6%;
     padding: 0;
   }
   .about-strip__item {
@@ -267,6 +276,23 @@ const jsonLd = [
   .about-strip {
     padding-bottom: 1.5rem;
   }
+  /* A dark foot under each label, so white text reads on the bright end of any cover. */
+  .about-strip__item::after {
+    content: '';
+    position: absolute;
+    inset: 25% 0 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgb(4 6 10 / 0),
+      rgb(4 6 10 / 0.06) 18%,
+      rgb(4 6 10 / 0.24) 38%,
+      rgb(4 6 10 / 0.52) 58%,
+      rgb(4 6 10 / 0.76) 76%,
+      rgb(4 6 10 / 0.86)
+    );
+    pointer-events: none;
+  }
   .about-strip__label {
     position: absolute;
     z-index: 2;
@@ -279,11 +305,18 @@ const jsonLd = [
     line-height: 1;
     letter-spacing: -0.01em;
   }
+  /* The first and last covers run off the screen: their labels start inside the part that shows. */
+  @media (min-width: 62em) {
+    .about-strip__item:first-child .about-strip__label {
+      left: calc(34% + 0.75rem);
+    }
+    .about-strip__item:last-child .about-strip__label {
+      right: calc(34% + 0.75rem);
+    }
+  }
   @media (max-width: 61.99em) {
     .about-strip__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: 112%;
-      margin: 0 -6%;
     }
     .about-strip__item:nth-child(even) {
       translate: none;
@@ -296,9 +329,17 @@ const jsonLd = [
       right: 0.9rem;
       bottom: 0.8rem;
     }
-    /* Keep the labels of the outer tiles clear of the screen edge. */
+    /* Keep the labels of the outer tiles clear of the screen edge: about a sixth of each runs off it. */
     .about-strip__item:nth-child(3n + 1) .about-strip__label {
-      left: 1.75rem;
+      left: calc(17% + 0.5rem);
+    }
+    .about-strip__item:nth-child(3n) .about-strip__label {
+      right: calc(17% + 0.5rem);
+    }
+  }
+  @media (max-width: 30em) {
+    .about-strip__label {
+      font-size: clamp(1rem, 5.2vw, 1.375rem);
     }
   }
 
@@ -325,6 +366,7 @@ const jsonLd = [
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   @media (min-width: 62em) {
     .facts {
@@ -357,8 +399,9 @@ const jsonLd = [
     .about-why {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
+    /* Six columns, so the heading keeps its last word; the paragraphs hold their own measure. */
     .about-why__text {
-      grid-column: 1 / span 5;
+      grid-column: 1 / span 6;
     }
     .about-why__art {
       grid-column: 7 / span 6;

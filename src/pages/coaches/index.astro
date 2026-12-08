@@ -147,7 +147,7 @@ const jsonLd = [
 
       <div class="panel coach-minimums" data-standard="minimums" data-reveal>
         <p class="coach-status coach-status--live" data-standard-status role="status">{suspensions.states.loading}</p>
-        <noscript><p class="coach-status">{suspensions.states.error}</p></noscript>
+        <p class="coach-status coach-status--fallback">{suspensions.states.error}</p>
         <div class="coach-table-wrap" data-standard-table hidden>
           <!-- Explicit roles keep the table a table for screen readers when it is laid out as cards on small screens. -->
           <table class="coach-table" role="table">
@@ -325,9 +325,13 @@ const jsonLd = [
   .coach-status {
     color: var(--fg-muted);
   }
-  /* Without scripts nothing is loading: the <noscript> line is shown instead. */
+  /* Without scripts (switched off, or never arrived) nothing is loading: the fallback line is shown instead. */
+  .coach-status--fallback,
   :global(html:not(.js)) .coach-status--live {
     display: none;
+  }
+  :global(html:not(.js)) .coach-status--fallback {
+    display: block;
   }
   .coach-table-wrap {
     overflow-x: auto;

@@ -30,6 +30,31 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
   revealEls.forEach((el) => io.observe(el));
 }
 root.setAttribute('data-ready', '');
+// boot.js drops this class if the bundle is slow to arrive; now that it has, put it back.
+root.classList.add('js');
+
+// ---- How the visit arrived ----
+// The enquiry forms tell the CRM which campaign or site sent the visitor. The forms are on their own
+// pages, so the first page's campaign tags and referring site are kept for the tab, and only for
+// visitors who have accepted analytics (see /privacy/#cookies).
+const ARRIVAL_KEY = 'fm:arrival';
+const noteArrival = () => {
+  try {
+    if (localStorage.getItem('fm:consent') !== 'granted') {
+      sessionStorage.removeItem(ARRIVAL_KEY);
+      return;
+    }
+    if (sessionStorage.getItem(ARRIVAL_KEY)) return;
+    const query = new URLSearchParams(window.location.search);
+    let referrer: string | null = null;
+    if (document.referrer && new URL(document.referrer).origin !== window.location.origin) referrer = document.referrer;
+    sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ utm_source: query.get('utm_source'), utm_medium: query.get('utm_medium'), referrer }));
+  } catch {
+    /* Storage can be blocked; the forms then send what the form page itself knows. */
+  }
+};
+noteArrival();
+document.addEventListener('fm:consent', noteArrival);
 
 // ---- Marquees: clone the track so the loop is seamless ----
 document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
@@ -41,6 +66,15 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
     clone.setAttribute('aria-hidden', 'true');
     clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
     marquee.appendChild(clone);
+  }
+  // A visible control to stop the movement (hover alone is no use on a keyboard or a touch screen).
+  const pause = marquee.parentElement?.querySelector<HTMLButtonElement>('[data-marquee-pause]');
+  if (pause) {
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      const paused = marquee.toggleAttribute('data-paused');
+      pause.setAttribute('aria-pressed', String(paused));
+    });
   }
 });
 
@@ -55,15 +89,17 @@ document.querySelectorAll<HTMLElement>('[data-slider]').forEach((slider) => {
     const gap = parseFloat(getComputedStyle(list).columnGap || '16') || 16;
     return first ? first.getBoundingClientRect().width + gap : list.clientWidth * 0.8;
   };
+  // aria-disabled, not disabled: a button that vanished from the tab order mid-press would drop keyboard focus.
+  const off = (button: HTMLButtonElement) => button.getAttribute('aria-disabled') === 'true';
   const sync = () => {
     const max = list.scrollWidth - list.clientWidth - 2;
-    prev.disabled = list.scrollLeft <= 2;
-    next.disabled = list.scrollLeft >= max;
+    prev.setAttribute('aria-disabled', String(list.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(list.scrollLeft >= max));
     const controls = slider.querySelector<HTMLElement>('.slider__controls');
     if (controls) controls.hidden = max <= 2;
   };
-  prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
-  next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
+  prev.addEventListener('click', () => off(prev) || list.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
+  next.addEventListener('click', () => off(next) || list.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
   list.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
   window.addEventListener('resize', sync);
   sync();
@@ -94,7 +130,7 @@ if (toTop) {
 // ---- Footer year ----
 document.querySelectorAll<HTMLElement>('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
-// ---- Service worker: caches the 3D assets for repeat visits ----
+// ---- Service worker: keeps the 3D assets and build files for repeat visits ----
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
