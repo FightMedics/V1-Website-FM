@@ -186,6 +186,8 @@ export const SCROLL_HINT_UNTIL = 0.03;
 
 /** Accessible label the original canvas carried. */
 export const STAGE_LABEL = 'Two fighters in a three-dimensional octagon; a doctor treats the fallen fighter';
+/** What the still frame shows: used wherever the story is not playing (no scripting, reduced motion, no WebGL). */
+export const STILL_LABEL = 'Two fighters face each other in a three-dimensional octagon cage';
 
 /** Intro / loader overlay timings (milliseconds). */
 export const INTRO = {

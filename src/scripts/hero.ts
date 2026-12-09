@@ -3,7 +3,7 @@
  * times the captions against it, and passes pointer movement to the camera.
  * The scene and its timings are the original site's, ported in src/hero/.
  */
-import { MEDIA, captionOpacity, clamp01, finalPanelOpacity, openPanelOpacity, pointerToAim, scrollHintVisible } from '../hero/story.js';
+import { MEDIA, STAGE_LABEL, STILL_LABEL, captionOpacity, clamp01, finalPanelOpacity, openPanelOpacity, pointerToAim, scrollHintVisible } from '../hero/story.js';
 
 type Scene = {
   story(p: number): void;
@@ -23,9 +23,24 @@ type Scene = {
 const root = document.querySelector<HTMLElement>('[data-stage]');
 const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
 
+/** Can this browser draw the scene at all? Asked of a spare canvas, before any of the 3D code is fetched. */
+const canDraw = () => {
+  try {
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 if (root && canvas) {
-  const reduced = window.matchMedia(MEDIA.reduced).matches;
+  const reducedQuery = window.matchMedia(MEDIA.reduced);
+  const reduced = reducedQuery.matches;
   const coarse = window.matchMedia(MEDIA.coarse).matches;
+  const loading = root.querySelector<HTMLElement>('[data-stage-loading]');
   const open = root.querySelector<HTMLElement>('[data-stage-open]');
   const final = root.querySelector<HTMLElement>('[data-stage-final]');
   const hint = root.querySelector<HTMLElement>('[data-stage-hint]');
@@ -40,31 +55,63 @@ if (root && canvas) {
   const pauseButton = root.querySelector<HTMLButtonElement>('[data-stage-pause]');
   let scene: Scene | null = null;
   let lastRail = '';
-  // "Still" means the card shows one frame and the story is set out as text underneath it.
-  let still = reduced;
   let paused = false;
+  // The visitor is already looking at the still layout because this script was slow to arrive
+  // (the page's own safety nets put it there). It stays, so nothing moves under them.
+  const html = document.documentElement;
+  const stalled = root.dataset.state === 'unsupported' || (!html.classList.contains('js') && performance.now() > 4000);
+  const supported = !stalled && canDraw();
+  // "Still" means the card shows one frame and the story is set out as text underneath it.
+  let still = reduced || !supported;
 
-  /** What the still frame shows (the moving scene keeps the label the original canvas carried). */
-  const STILL_LABEL = 'Two fighters face each other in a three-dimensional octagon cage';
+  type Box = { top: number; bottom: number; height: number };
+  const measure = (): Box => {
+    const { top, bottom, height } = root.getBoundingClientRect();
+    return { top, bottom, height };
+  };
+  // Where the live stage last stood in the window (kept by paint), for the one case in which the
+  // stylesheet has already collapsed it by the time the script hears about it.
+  let lastBox: Box | null = null;
 
-  if (reduced) {
+  /**
+   * Fall back to the still layout when the scene cannot run, and undo anything the story had set.
+   * `before` is where the stage stood while it was still several screens tall.
+   */
+  const goStatic = (before: Box = measure()) => {
+    // The browser's own scroll anchoring is held off for a frame, so the correction below is the only one made.
+    html.style.setProperty('overflow-anchor', 'none');
+    requestAnimationFrame(() => html.style.removeProperty('overflow-anchor'));
+    still = true;
+    lastBox = null;
+    root.removeAttribute('data-live');
+    root.removeAttribute('data-can-pause');
     root.setAttribute('data-static', '');
     canvas.setAttribute('aria-label', STILL_LABEL);
-  }
-
-  /** Fall back to the still layout when the scene cannot start, and undo anything the story had set. */
-  const goStatic = () => {
-    still = true;
-    root.setAttribute('data-static', '');
-    document.documentElement.removeAttribute('data-stage-active');
+    html.removeAttribute('data-stage-active');
     for (const el of [open, final, ...captions.map((caption) => caption.el)]) {
       if (!el) continue;
       el.style.opacity = '';
       el.style.transform = '';
       el.removeAttribute('inert');
     }
+    if (loading) loading.style.opacity = '';
     if (pauseButton) pauseButton.hidden = true;
+    // If that made the stage several screens shorter above the reader, a reader who was past it keeps
+    // their place, and one who was part-way through the story is taken back to its start.
+    const after = measure();
+    if (before.top >= 0 || Math.abs(after.height - before.height) < 2) return;
+    if (before.bottom <= 0) window.scrollBy({ top: after.bottom - before.bottom, behavior: 'instant' });
+    else root.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
+
+  if (!still) {
+    // From here the story runs this card, whatever the page-wide safety nets decide later.
+    root.setAttribute('data-live', '');
+    canvas.setAttribute('aria-label', STAGE_LABEL);
+  } else {
+    if (!supported) root.dataset.state = 'unsupported';
+    goStatic();
+  }
 
   /** Story progress, 0 to 1, across the pinned section (exactly the original mapping, offset to this section). */
   const progress = () => {
@@ -85,13 +132,17 @@ if (root && canvas) {
       open.style.opacity = String(o);
       open.style.transform = `translate3d(0, ${((1 - o) * -1.5).toFixed(3)}rem, 0)`;
     }
-    // "Active" while the pinned card fills the screen, so the back-to-top button stays out of its corner.
-    const box = root.getBoundingClientRect();
-    document.documentElement.toggleAttribute('data-stage-active', p > 0 && box.bottom > window.innerHeight * 0.6);
+    // "Active" while the card fills the screen or is about to, so the back-to-top button and the
+    // cookie question keep out of the corners where it puts its own text and controls.
+    const box = measure();
+    lastBox = box;
+    html.toggleAttribute('data-stage-active', box.top < window.innerHeight * 0.4 && box.bottom > window.innerHeight * 0.6);
     if (final) {
       const o = finalPanelOpacity(p);
       final.style.opacity = String(o);
       final.toggleAttribute('inert', o <= 0.5);
+      // A late "loading" notice does not sit behind the closing panel.
+      if (loading) loading.style.opacity = o > 0.05 ? '0' : '';
     }
     for (const caption of captions) caption.el.style.opacity = String(captionOpacity(p, caption));
     if (hint) hint.style.opacity = scrollHintVisible(p) ? '1' : '0';
@@ -118,63 +169,67 @@ if (root && canvas) {
   window.addEventListener('resize', onScroll, { passive: true });
   paint(progress());
 
-  import('../hero/cage-scene.js')
-    .then(({ CageScene }) => {
-      try {
-        scene = new CageScene(canvas, { reduced, coarse }) as Scene;
-      } catch (error) {
-        root.dataset.state = 'unsupported';
-        goStatic();
-        console.warn('3D scene unavailable:', error);
-        return;
-      }
-      scene.onReady = () => {
-        root.dataset.state = 'ready';
-        // Now that something is moving, offer a way to stop it.
+  const loadScene = () =>
+    import('../hero/cage-scene.js')
+      .then(({ CageScene }) => {
+        try {
+          scene = new CageScene(canvas, { reduced: still, coarse }) as Scene;
+        } catch (error) {
+          root.dataset.state = 'unsupported';
+          goStatic();
+          console.warn('3D scene unavailable:', error);
+          return;
+        }
+        scene.onReady = () => {
+          root.dataset.state = 'ready';
+        };
+        scene.onError = () => {
+          root.dataset.state = 'ready';
+        };
+        scene.story(progress());
+        scene.start();
+        // The arena moves from this moment, before the fighters have arrived, so the way to stop it is offered now.
         if (pauseButton && !still) {
           pauseButton.hidden = false;
           root.setAttribute('data-can-pause', '');
         }
-      };
-      scene.onError = () => {
-        root.dataset.state = 'ready';
-      };
-      scene.story(progress());
-      scene.start();
-      // The same debugging hook the original page exposed.
-      (window as unknown as Record<string, unknown>).__fm = { story: (p: number) => scene?.story(p), debug: () => scene?.debug(), arena: scene };
+        // The same debugging hook the original page exposed.
+        (window as unknown as Record<string, unknown>).__fm = { story: (p: number) => scene?.story(p), debug: () => scene?.debug(), arena: scene };
 
-      // The card can change size without the window doing so (address bar, layout), so watch the canvas itself.
-      if ('ResizeObserver' in window) {
-        let first = true;
-        new ResizeObserver(() => {
-          if (first) {
-            first = false;
-            return;
-          }
-          scene?.resize();
-          if (reduced || paused) scene?.render(performance.now());
-        }).observe(canvas);
-      }
+        // The card can change size without the window doing so (address bar, layout), so watch the canvas itself.
+        if ('ResizeObserver' in window) {
+          let first = true;
+          new ResizeObserver(() => {
+            if (first) {
+              first = false;
+              return;
+            }
+            scene?.resize();
+            if (still || paused) scene?.render(performance.now());
+          }).observe(canvas);
+        }
 
-      // Pointer position nudges the camera (desktop only, as on the original).
-      if (!reduced && !coarse) {
-        let frame = 0;
-        canvas.addEventListener('pointermove', (event) => {
-          if (frame) return;
-          frame = requestAnimationFrame(() => {
-            frame = 0;
-            const [x, y] = pointerToAim(event.clientX, event.clientY, canvas.getBoundingClientRect());
-            scene?.aim(x, y);
+        // Pointer position nudges the camera (desktop only, as on the original).
+        if (!still && !coarse) {
+          let frame = 0;
+          canvas.addEventListener('pointermove', (event) => {
+            if (frame || still) return;
+            frame = requestAnimationFrame(() => {
+              frame = 0;
+              const [x, y] = pointerToAim(event.clientX, event.clientY, canvas.getBoundingClientRect());
+              scene?.aim(x, y);
+            });
           });
-        });
-      }
-    })
-    .catch((error) => {
-      root.dataset.state = 'unsupported';
-      goStatic();
-      console.warn('3D scene failed to load:', error);
-    });
+        }
+      })
+      .catch((error) => {
+        root.dataset.state = 'unsupported';
+        goStatic();
+        console.warn('3D scene failed to load:', error);
+      });
+
+  // Nothing is fetched where the scene could not be drawn, or where the still layout has already taken over.
+  if (supported) loadScene();
 
   pauseButton?.addEventListener('click', () => {
     if (!scene || still) return;
@@ -185,5 +240,16 @@ if (root && canvas) {
     scene.running = !paused;
     if (paused) scene.render(performance.now());
     else scene.kick();
+  });
+
+  // Reduced motion switched on while the story is running: change to the still layout there and then.
+  reducedQuery.addEventListener?.('change', (event) => {
+    if (!event.matches || still) return;
+    goStatic(lastBox ?? measure());
+    if (!scene) return;
+    scene.reduced = true;
+    scene.running = false;
+    scene.story(0);
+    scene.render(performance.now());
   });
 }

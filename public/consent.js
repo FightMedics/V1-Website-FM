@@ -24,14 +24,24 @@
 
   var box = null;
   var opener = null;
+  var watcher = null;
+
+  /* Tells the stylesheet how tall the banner is, so the page can keep focused content clear of it. */
+  function measure() {
+    if (box) document.documentElement.style.setProperty("--fm-consent-h", box.offsetHeight + "px");
+  }
 
   function close() {
     if (!box) return;
     var hadFocus = box.contains(document.activeElement);
+    if (watcher) { watcher.disconnect(); watcher = null; }
     box.remove();
     box = null;
-    /* Hand focus back to whatever opened the banner, or to the top of the page, never to nowhere. */
+    document.documentElement.style.removeProperty("--fm-consent-h");
+    /* Hand focus back to whatever opened the banner, or to the top of the page, never to nowhere.
+       With the mobile menu open the page behind it is out of reach, so focus goes to the menu's own button. */
     var next = opener || (hadFocus ? document.querySelector(".skip-link") : null);
+    if (next && next.closest && next.closest("[inert]")) next = document.querySelector("[data-menu-toggle]");
     if (next && next.focus) next.focus();
     opener = null;
   }
@@ -69,8 +79,11 @@
     box.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.stopPropagation(); close(); }
     });
-    /* First in the page, so keyboard and screen-reader users meet it before the content, not after all of it. */
-    document.body.insertBefore(box, document.body.firstChild);
+    /* Straight after the skip link, so keyboard and screen-reader users meet it before the content, not after all of it. */
+    var skip = document.querySelector("body > .skip-link");
+    document.body.insertBefore(box, skip ? skip.nextSibling : document.body.firstChild);
+    measure();
+    if (window.ResizeObserver) { watcher = new ResizeObserver(measure); watcher.observe(box); }
     if (fromElement) {
       var first = box.querySelector("button");
       if (first) first.focus();

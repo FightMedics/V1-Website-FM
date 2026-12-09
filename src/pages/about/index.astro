@@ -407,6 +407,12 @@ const jsonLd = [
       grid-column: 7 / span 6;
     }
   }
+  /* Just above the two-column breakpoint the column is a few pixels short of the heading, so it steps down a touch. */
+  @media (min-width: 62em) and (max-width: 66.49em) {
+    .about-why__text h2 {
+      font-size: calc(var(--fs-h2) * 0.93);
+    }
+  }
 
   /* ---------- How we work ---------- */
   .about-how {

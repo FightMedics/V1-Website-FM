@@ -6,6 +6,7 @@
  * InterestForm component carries the id="register" anchor that other pages link to.
  */
 import Base from '../../layouts/Base.astro';
+import NoBreak from '../../components/NoBreak.astro';
 import Cover from '../../components/Cover.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import InterestForm from '../../components/InterestForm.astro';
@@ -134,7 +135,7 @@ const jsonLd = [
           delivery.steps.map((step) => (
             <li class="nrow" data-reveal>
               <span class="nrow__num" aria-hidden="true">{step.n}</span>
-              <h3 class="nrow__title">{step.title}</h3>
+              <h3 class="nrow__title"><NoBreak text={step.title} /></h3>
               <p class="nrow__text">{step.body}</p>
             </li>
           ))
@@ -170,7 +171,7 @@ const jsonLd = [
           syllabus.modules.map((module) => (
             <li class="course-modules__item">
               <span class="course-modules__num" aria-hidden="true">{module.n}</span>
-              <span class="course-modules__title">{module.title}</span>
+              <span class="course-modules__title"><NoBreak text={module.title} /></span>
             </li>
           ))
         }

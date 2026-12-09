@@ -4,6 +4,7 @@
  * Content is in src/data/services.ts and comes from the original site's copy.
  */
 import { getCollection } from 'astro:content';
+import NoBreak from '../../components/NoBreak.astro';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -61,7 +62,7 @@ const jsonLd = [
         <span aria-current="page">{service.title}</span>
       </nav>
       <h1 class="h1">
-        {service.heading.before}{' '}<em class="accent" data-mark="underline">{service.heading.accent}</em>{service.heading.after ? ` ${service.heading.after}` : ''}
+        <NoBreak text={service.heading.before} />{' '}<em class="accent" data-mark="underline">{service.heading.accent}</em>{service.heading.after ? ` ${service.heading.after}` : ''}
       </h1>
       <p class="text-lg service-summary">{service.summary}</p>
     </div>
@@ -94,7 +95,7 @@ const jsonLd = [
           service.covers.map((cover, index) => (
             <li class="nrow" data-reveal>
               <span class="nrow__num" aria-hidden="true">{twoDigits(index + 1)}</span>
-              <h3 class="nrow__title">{cover.title}</h3>
+              <h3 class="nrow__title"><NoBreak text={cover.title} /></h3>
               <p class="nrow__text">{cover.text}</p>
             </li>
           ))
@@ -117,7 +118,7 @@ const jsonLd = [
               <p class="eyebrow">{step.when}</p>
               <div class="gcard">
                 <span class="tile__num" aria-hidden="true">{twoDigits(index + 1)}</span>
-                <h3 class="gcard__title">{step.title}</h3>
+                <h3 class="gcard__title"><NoBreak text={step.title} /></h3>
                 <p class="gcard__text">{step.text}</p>
               </div>
             </li>
@@ -190,7 +191,7 @@ const jsonLd = [
             <li class="tile card-link">
               <h3 class="tile__title h5">
                 <a class="stretched" href={`/services/${other.slug}/`}>
-                  {other.title}
+                  <NoBreak text={other.title} />
                 </a>
               </h3>
               <p>{services.find((entry) => entry.slug === other.slug)?.short}</p>

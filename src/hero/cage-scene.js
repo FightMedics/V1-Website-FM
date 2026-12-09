@@ -1423,8 +1423,13 @@ export class CageScene {
     };
     this._onContextRestored = () => {
       this.resize();
-      this.running = true;
       this.pausedAt = 0;
+      // Reduced motion, or motion paused by the visitor: redraw the one frame and leave the loop stopped.
+      if (this.reduced) {
+        this.render(performance.now());
+        return;
+      }
+      this.running = true;
       this.kick();
     };
     window.addEventListener('resize', this._onResize, { passive: true });

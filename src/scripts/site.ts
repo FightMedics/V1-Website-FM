@@ -33,6 +33,27 @@ root.setAttribute('data-ready', '');
 // boot.js drops this class if the bundle is slow to arrive; now that it has, put it back.
 root.classList.add('js');
 
+// ---- The home page's 3D stage, if its own script never arrives ----
+// That script marks the card as live or static as soon as it runs. If neither has happened after a
+// few seconds, the still layout takes over, so the page is not left pinned on "Loading the arena".
+const stage = document.querySelector<HTMLElement>('[data-stage]');
+if (stage) {
+  window.setTimeout(() => {
+    if (stage.hasAttribute('data-live') || stage.hasAttribute('data-static')) return;
+    const before = stage.getBoundingClientRect();
+    root.style.setProperty('overflow-anchor', 'none');
+    requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
+    stage.dataset.state = 'unsupported';
+    stage.setAttribute('data-static', '');
+    // The card has just become several screens shorter: a reader already past it keeps their place,
+    // and one who was inside it is taken back to its start.
+    const after = stage.getBoundingClientRect();
+    if (before.top >= 0 || Math.abs(after.height - before.height) < 2) return;
+    if (before.bottom <= 0) window.scrollBy({ top: after.bottom - before.bottom, behavior: 'instant' });
+    else stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, 6000);
+}
+
 // ---- How the visit arrived ----
 // The enquiry forms tell the CRM which campaign or site sent the visitor. The forms are on their own
 // pages, so the first page's campaign tags and referring site are kept for the tab, and only for

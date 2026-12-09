@@ -5,6 +5,7 @@
  * /course/ rather than the old home page anchor.
  */
 import Base from '../../layouts/Base.astro';
+import NoBreak from '../../components/NoBreak.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
 import { audience, course, delivery, modulesCta, modulesMeta, pathway, syllabus } from '../../data/modules';
@@ -63,7 +64,7 @@ const jsonLd = [
           delivery.steps.map((step) => (
             <li class="tile modules-step">
               <span class="tile__num" aria-hidden="true">{step.n}</span>
-              <h3 class="h5">{step.title}</h3>
+              <h3 class="h5"><NoBreak text={step.title} /></h3>
               <p>{step.body}</p>
             </li>
           ))
@@ -87,7 +88,7 @@ const jsonLd = [
           syllabus.modules.map((module) => (
             <li class="nrow" data-reveal>
               <span class="nrow__num" aria-hidden="true">{module.n}</span>
-              <h3 class="nrow__title">{module.title}</h3>
+              <h3 class="nrow__title"><NoBreak text={module.title} /></h3>
               <p class="nrow__text">{module.covers}</p>
             </li>
           ))

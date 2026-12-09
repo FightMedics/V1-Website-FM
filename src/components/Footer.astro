@@ -1,6 +1,7 @@
 ---
 /** Dark site footer: a brand card for the course, link columns, contact details and the legal bar. */
 import Logo from './Logo.astro';
+import NoBreak from './NoBreak.astro';
 import Icon from './Icon.astro';
 import { footerNav } from '../data/nav';
 import { footer as footerCopy } from '../data/site';
@@ -22,11 +23,11 @@ const [emailName, emailHost] = site.email.split('@');
         <a class="btn btn--sun" href="/course/#register">Register interest</a>
       </aside>
 
-      <nav class="site-footer__cols" aria-label="Footer">
+      <nav class="site-footer__cols" id="footer-nav" aria-label="Footer">
         <div>
           <h2 class="site-footer__title">Medical cover</h2>
           <ul role="list">
-            {footerNav.services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            {footerNav.services.map((l) => <li><a href={l.href}><span><NoBreak text={l.label} /></span></a></li>)}
             <li><a href="/contact/">Request cover</a></li>
           </ul>
         </div>
@@ -43,7 +44,7 @@ const [emailName, emailHost] = site.email.split('@');
               <a class="site-footer__email" href={site.emailHref}>{emailName}@<wbr />{emailHost}</a>
             </li>
             <li><a href={site.phone.href}>{site.phone.display}</a></li>
-            <li class="site-footer__plain">{site.hours.linesOpen}</li>
+            <li class="site-footer__plain">{site.hours.linesOpen.replace(/(\d) (days)/, '$1\u00a0$2')}</li>
             <li>
               <a href={site.instagram.url} target="_blank" rel="noopener">
                 {site.instagram.label}
@@ -209,7 +210,7 @@ const [emailName, emailHost] = site.email.split('@');
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* Larger hit areas for thumbs, without moving anything. */
+  /* Hit areas of 44px for thumbs: the rows sit a little further apart so the areas never overlap. */
   @media (pointer: coarse) {
     .site-footer__cols a,
     .site-footer__legal a {
@@ -219,10 +220,16 @@ const [emailName, emailHost] = site.email.split('@');
     .site-footer__legal a::after {
       content: '';
       position: absolute;
-      inset: -0.375rem -0.25rem;
+      inset: -0.625rem -0.25rem;
+    }
+    .site-footer__legal a::after {
+      inset-block: -0.8125rem;
+    }
+    .site-footer__cols ul {
+      gap: 1.25rem;
     }
     .site-footer__legal {
-      row-gap: 0.75rem;
+      row-gap: 1.625rem;
     }
   }
   @media (min-width: 68em) {

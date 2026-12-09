@@ -8,6 +8,8 @@ if (nav) {
   const menu = nav.querySelector<HTMLElement>('[data-menu]');
   const burger = nav.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   let closeTimer = 0;
+  // The button whose panel was opened by the pointer merely passing over it, if any.
+  let hoverOpened: HTMLButtonElement | null = null;
 
   const closePanels = (focusToggle = false) => {
     const open = toggles.find((t) => t.getAttribute('aria-expanded') === 'true');
@@ -15,6 +17,7 @@ if (nav) {
     panels.forEach((p) => (p.hidden = true));
     if (backdrop && burger?.getAttribute('aria-expanded') !== 'true') backdrop.hidden = true;
     nav.classList.remove('is-open');
+    hoverOpened = null;
     if (focusToggle) open?.focus();
   };
 
@@ -34,12 +37,22 @@ if (nav) {
   };
 
   const focusable = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
-  const pillItems = [...nav.querySelectorAll<HTMLElement>('.site-nav__pill .site-nav__link')];
+  const pillItems = [...nav.querySelectorAll<HTMLElement>('.site-nav__pill .site-nav__link:not(.site-nav__link--plain)')];
 
   toggles.forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      if (toggle.getAttribute('aria-expanded') === 'true') closePanels();
-      else openPanel(toggle);
+    toggle.addEventListener('click', (e) => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      // A mouse click that follows a hover keeps the panel the hover opened; only the next click closes it.
+      // (A click from the keyboard reports detail 0 and always toggles.)
+      if (expanded && hoverOpened === toggle && e.detail > 0) {
+        hoverOpened = null;
+        return;
+      }
+      if (expanded) closePanels();
+      else {
+        openPanel(toggle);
+        hoverOpened = null;
+      }
     });
     // The panels sit after the whole bar in the page, so Tab is steered: from an open menu's button
     // straight into its links, and from its last link on to the next item in the bar.
@@ -51,7 +64,12 @@ if (nav) {
       e.preventDefault();
       first.focus();
     });
-    toggle.addEventListener('pointerenter', () => hoverCapable.matches && openPanel(toggle));
+    toggle.addEventListener('pointerenter', () => {
+      if (!hoverCapable.matches) return;
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      openPanel(toggle);
+      if (!wasOpen) hoverOpened = toggle;
+    });
     toggle.addEventListener('pointerleave', () => hoverCapable.matches && scheduleClose());
   });
   panels.forEach((panel) => {
@@ -109,7 +127,11 @@ if (nav) {
   menu?.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setMenu(false);
   });
-  window.matchMedia('(min-width: 75em)').addEventListener('change', (e) => e.matches && setMenu(false));
+  // Crossing the breakpoint swaps one kind of menu for the other, so whichever was open is closed.
+  window.matchMedia('(min-width: 75em)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+    else closePanels();
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

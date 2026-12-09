@@ -29,10 +29,16 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
           mainNav.map((item) => (
             <li>
               {item.children ? (
-                <button type="button" class="site-nav__link" aria-expanded="false" aria-controls={id(item.label)} data-nav-toggle data-current={isItemCurrent(item) ? 'true' : undefined} aria-current={isItemCurrent(item) ? 'true' : undefined}>
-                  <span>{item.label}</span>
-                  <Icon name="chevron-down" size={14} />
-                </button>
+                <>
+                  <button type="button" class="site-nav__link" aria-expanded="false" aria-controls={id(item.label)} data-nav-toggle data-current={isItemCurrent(item) ? 'true' : undefined} aria-current={isItemCurrent(item) ? 'true' : undefined}>
+                    <span>{item.label}</span>
+                    <Icon name="chevron-down" size={14} />
+                  </button>
+                  {/* Without scripts the drop-down cannot open, so the section's own page is linked instead. */}
+                  <a class="site-nav__link site-nav__link--plain" href={item.href} data-current={isItemCurrent(item) ? 'true' : undefined}>
+                    <span>{item.label}</span>
+                  </a>
+                </>
               ) : (
                 <a class="site-nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                   <span>{item.label}</span>
@@ -52,6 +58,11 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
       <span class="sr-only">Menu</span>
       <span class="site-nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
     </button>
+    {/* Without scripts the menu cannot open, so the same button leads to the full list of links in the footer. */}
+    <a class="site-nav__burger site-nav__burger--plain" href="#footer-nav">
+      <span class="sr-only">Menu</span>
+      <span class="site-nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
+    </a>
   </div>
 
   <div class="site-nav__panels">
@@ -221,6 +232,14 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
   }
   .site-nav__link :global(svg) {
     transition: transform 0.4s var(--ease);
+  }
+  /* Plain links that stand in for the drop-down buttons when scripting is off or the bundle never arrived. */
+  .site-nav__link--plain,
+  :global(html:not(.js)) .site-nav__pill button.site-nav__link {
+    display: none;
+  }
+  :global(html:not(.js)) .site-nav__link--plain {
+    display: flex;
   }
   .site-nav__link[aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
@@ -485,6 +504,14 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
       border-color: transparent;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+    /* The link to the footer's list takes the button's place while there is no script to open the menu. */
+    .site-nav__burger--plain,
+    :global(html:not(.js)) button.site-nav__burger {
+      display: none;
+    }
+    :global(html:not(.js)) .site-nav__burger--plain {
+      display: grid;
     }
     /* On small screens the bar itself is the glass pill, so the logo never sits straight on the page. */
     .site-nav__bar {

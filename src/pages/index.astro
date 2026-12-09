@@ -4,6 +4,7 @@
  * design language. Section ids match the old page's anchors so existing links keep working.
  */
 import { getCollection } from 'astro:content';
+import NoBreak from '../components/NoBreak.astro';
 import Base from '../layouts/Base.astro';
 import HeroStage from '../components/HeroStage.astro';
 import AccentTitle from '../components/AccentTitle.astro';
@@ -157,7 +158,7 @@ const jsonLd = [
             standard.curriculum.items.map((item) => (
               <li>
                 <span class="serif" aria-hidden="true">{item.n}</span>
-                <span>{item.text}</span>
+                <span><NoBreak text={item.text} /></span>
               </li>
             ))
           }
@@ -442,6 +443,10 @@ const jsonLd = [
     text-decoration: underline;
     text-underline-offset: 0.2em;
     color: var(--c-white);
+    transition: color var(--t-fast);
+  }
+  .home-record__coaches :global(a:hover) {
+    color: var(--c-sun);
   }
 
   .home-tiers .tile,
