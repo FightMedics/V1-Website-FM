@@ -169,21 +169,55 @@ if (root && canvas) {
   window.addEventListener('resize', onScroll, { passive: true });
   paint(progress());
 
-  const loadScene = () =>
-    import('../hero/cage-scene.js')
+  // A slow connection: the story's words do not wait for ever for the 3D files.
+  const SLOW_MS = 6000;
+  const GIVE_UP_MS = 30000;
+  let slowTimer = 0;
+  let giveUpTimer = 0;
+  const settled = () => {
+    window.clearTimeout(slowTimer);
+    window.clearTimeout(giveUpTimer);
+    root.removeAttribute('data-slow');
+  };
+
+  const loadScene = () => {
+    slowTimer = window.setTimeout(() => {
+      if (root.dataset.state !== 'loading') return;
+      if (!scene) {
+        // Not even the scene's own code has arrived: the still picture and the story as text take over,
+        // and the 3D files are not fetched at all.
+        root.dataset.state = 'unsupported';
+        goStatic();
+        return;
+      }
+      // The arena is drawn but the fighters are still on their way: the captions are shown meanwhile.
+      root.setAttribute('data-slow', '');
+    }, SLOW_MS);
+    giveUpTimer = window.setTimeout(() => {
+      // A file that never arrives does not leave "Loading the arena" up for good.
+      if (root.dataset.state === 'loading') root.dataset.state = 'ready';
+      root.removeAttribute('data-slow');
+    }, GIVE_UP_MS);
+
+    return import('../hero/cage-scene.js')
       .then(({ CageScene }) => {
+        // The still layout took over while this was on its way: leave it be.
+        if (root.dataset.state === 'unsupported') return;
         try {
           scene = new CageScene(canvas, { reduced: still, coarse }) as Scene;
         } catch (error) {
+          settled();
           root.dataset.state = 'unsupported';
           goStatic();
           console.warn('3D scene unavailable:', error);
           return;
         }
         scene.onReady = () => {
+          settled();
           root.dataset.state = 'ready';
         };
         scene.onError = () => {
+          settled();
           root.dataset.state = 'ready';
         };
         scene.story(progress());
@@ -223,10 +257,12 @@ if (root && canvas) {
         }
       })
       .catch((error) => {
+        settled();
         root.dataset.state = 'unsupported';
         goStatic();
         console.warn('3D scene failed to load:', error);
       });
+  };
 
   // Nothing is fetched where the scene could not be drawn, or where the still layout has already taken over.
   if (supported) loadScene();

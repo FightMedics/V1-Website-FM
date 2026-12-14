@@ -325,12 +325,16 @@ const jsonLd = [
   .coach-status {
     color: var(--fg-muted);
   }
-  /* Without scripts (switched off, or never arrived) nothing is loading: the fallback line is shown instead. */
+  /* Without scripts (switched off, never arrived, or this page's own script failed: data-dead, set by
+     site.ts) nothing is loading, so the fallback line is shown instead. Once the script has started it
+     sets data-state on the block and speaks for itself. */
   .coach-status--fallback,
-  :global(html:not(.js)) .coach-status--live {
+  :global(html:not(.js)) [data-standard]:not([data-state]) .coach-status--live,
+  [data-standard][data-dead]:not([data-state]) .coach-status--live {
     display: none;
   }
-  :global(html:not(.js)) .coach-status--fallback {
+  :global(html:not(.js)) [data-standard]:not([data-state]) .coach-status--fallback,
+  [data-standard][data-dead]:not([data-state]) .coach-status--fallback {
     display: block;
   }
   .coach-table-wrap {

@@ -191,7 +191,6 @@ export const STILL_LABEL = 'Two fighters face each other in a three-dimensional 
 
 /** Intro / loader overlay timings (milliseconds). */
 export const INTRO = {
-  STORAGE_KEY: 'fm:intro-seen', // sessionStorage flag: the full intro plays once per session
   MIN_MS: 1600, // the full intro stays up at least this long
   MAX_MS: 6000, // hard timeout: the overlay goes away even if the scene never reports ready
   SKIP_AFTER_MS: 1200, // the Skip button appears after this

@@ -33,13 +33,17 @@ root.setAttribute('data-ready', '');
 // boot.js drops this class if the bundle is slow to arrive; now that it has, put it back.
 root.classList.add('js');
 
-// ---- The home page's 3D stage, if its own script never arrives ----
-// That script marks the card as live or static as soon as it runs. If neither has happened after a
-// few seconds, the still layout takes over, so the page is not left pinned on "Loading the arena".
-const stage = document.querySelector<HTMLElement>('[data-stage]');
-if (stage) {
-  window.setTimeout(() => {
-    if (stage.hasAttribute('data-live') || stage.hasAttribute('data-static')) return;
+// ---- Blocks whose own script never arrives ----
+// The home page's 3D stage, the header menus, the enquiry forms, the gallery, the coaches' tables and the
+// research filter each have a script of their own, and each marks its block when it starts. A block still
+// unmarked is given the plain fallback its stylesheet keeps for visitors without scripting: after a few
+// seconds, or as soon as the page has loaded if a script file is known to have failed (boot.js notes that).
+// A script that turns up late simply takes over again.
+const flagStragglers = () => {
+  // The 3D stage marks itself live or static. With neither, the still layout takes over, so the page is
+  // not left pinned on "Loading the arena".
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (stage && !stage.hasAttribute('data-live') && !stage.hasAttribute('data-static')) {
     const before = stage.getBoundingClientRect();
     root.style.setProperty('overflow-anchor', 'none');
     requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
@@ -48,11 +52,22 @@ if (stage) {
     // The card has just become several screens shorter: a reader already past it keeps their place,
     // and one who was inside it is taken back to its start.
     const after = stage.getBoundingClientRect();
-    if (before.top >= 0 || Math.abs(after.height - before.height) < 2) return;
-    if (before.bottom <= 0) window.scrollBy({ top: after.bottom - before.bottom, behavior: 'instant' });
-    else stage.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }, 6000);
-}
+    if (before.top < 0 && Math.abs(after.height - before.height) >= 2) {
+      if (before.bottom <= 0) window.scrollBy({ top: after.bottom - before.bottom, behavior: 'instant' });
+      else stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  const waiting = '[data-enquiry]:not([data-enhanced]), [data-gallery]:not([data-started]), [data-standard]:not([data-state]), [data-research-filter]:not([data-started])';
+  for (const block of document.querySelectorAll<HTMLElement>(waiting)) block.setAttribute('data-dead', '');
+  if (!root.hasAttribute('data-nav-ready')) root.setAttribute('data-nav-dead', '');
+};
+window.setTimeout(flagStragglers, 6000);
+// Scripts that come before this one have already run or failed; the rest have by the time the document
+// has been parsed, and anything they import by the time the page has loaded.
+const afterScripts = () => root.hasAttribute('data-script-error') && flagStragglers();
+afterScripts();
+document.addEventListener('DOMContentLoaded', afterScripts);
+window.addEventListener('load', afterScripts);
 
 // ---- How the visit arrived ----
 // The enquiry forms tell the CRM which campaign or site sent the visitor. The forms are on their own
@@ -155,3 +170,5 @@ document.querySelectorAll<HTMLElement>('[data-year]').forEach((el) => (el.textCo
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+
+export {};

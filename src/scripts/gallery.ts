@@ -39,6 +39,8 @@ async function loadPhotos(endpoint: string): Promise<GalleryPhoto[]> {
 }
 
 function init(root: HTMLElement): void {
+  // Tells the page's stylesheet that this script is in charge, so the plain fallback line stays away.
+  root.setAttribute('data-started', '');
   const endpoint = root.dataset.endpoint;
   const count = root.querySelector<HTMLElement>('[data-gallery-count]');
   const status = root.querySelector<HTMLElement>('[data-gallery-status]');

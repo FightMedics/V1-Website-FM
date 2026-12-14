@@ -1446,6 +1446,11 @@ html:has(.fm-consent) .back-to-top {
     0 1.5rem 3rem -1rem rgb(27 13 2 / 0.45);
   font-size: 0.9375rem;
   line-height: 1.5;
+  /* It is never taller than the window: if a reader's own text settings make it so, it scrolls inside itself. */
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .fm-consent h2 {
   font-size: 1.25rem;
@@ -1547,15 +1552,35 @@ html:has(.fm-consent) .back-to-top {
   html[data-stage-active]:not([data-menu-open]) .fm-consent {
     top: calc(var(--nav-h) + var(--nav-top) + 0.75rem);
     bottom: auto;
+    max-height: calc(100vh - var(--nav-h) - var(--nav-top) - 1.25rem);
+    max-height: calc(100dvh - var(--nav-h) - var(--nav-top) - 1.25rem);
   }
 }
 /* While the question is open, focused content scrolls clear of it, and the page ends with room to spare
-   so the last links in the footer are never underneath it. (consent.js reports the question's height.) */
-html:has(.fm-consent) {
-  scroll-padding-bottom: calc(var(--fm-consent-h, 15rem) + 2rem);
+   so the last links in the footer are never underneath it. (consent.js reports the question's height.)
+   Not in a very short window, where the question is part of the page instead (next rule). */
+@media (min-height: 18.01em) {
+  html:has(.fm-consent) {
+    scroll-padding-bottom: calc(var(--fm-consent-h, 15rem) + 2rem);
+  }
+  html:has(.fm-consent) .site-footer {
+    padding-bottom: calc(var(--fm-consent-h, 15rem) + 2.5rem);
+  }
 }
-html:has(.fm-consent) .site-footer {
-  padding-bottom: calc(var(--fm-consent-h, 15rem) + 2.5rem);
+/* A very short window (a desktop zoomed to 400%, say) has no room for a fixed box that leaves the page
+   readable behind it. There the question takes its place at the top of the page and scrolls away with it. */
+@media (max-height: 18em) {
+  .fm-consent,
+  html[data-stage-active]:not([data-menu-open]) .fm-consent {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: calc(var(--nav-h) + var(--nav-top) + 0.5rem) 0.5rem 0;
+  }
 }
 
 /* ---------- Generated cover art (see components/Cover.astro) ---------- */

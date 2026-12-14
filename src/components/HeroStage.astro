@@ -14,6 +14,14 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
 ---
 
 <section class="stage" id="hero" aria-label={hero.ariaLabel} data-stage data-state="loading" data-nav-light>
+  <!-- The control that stops the scene's movement. It comes before the scene and stays at the foot of whatever part of the card is on screen. -->
+  <div class="stage__controls">
+    <button class="stage__pause" type="button" data-stage-pause aria-pressed="false" hidden>
+      <svg class="stage__pause-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg>
+      <svg class="stage__pause-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.2v11.6L13.5 8z" fill="currentColor"></path></svg>
+      <span class="sr-only">Pause motion</span>
+    </button>
+  </div>
   <div class="stage__pin">
     <div class="stage__card theme-dark">
       <div class="stage__backdrop" aria-hidden="true"></div>
@@ -66,11 +74,6 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
         <span class="stage__rail-bar"><i data-stage-bar></i></span>
       </div>
       <p class="stage__hint" data-stage-hint aria-hidden="true">{hero.scrollHint}<i></i></p>
-      <button class="stage__pause" type="button" data-stage-pause aria-pressed="false" hidden>
-        <svg class="stage__pause-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg>
-        <svg class="stage__pause-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.2v11.6L13.5 8z" fill="currentColor"></path></svg>
-        <span class="sr-only">Pause motion</span>
-      </button>
     </div>
   </div>
 </section>
@@ -171,6 +174,11 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     opacity: 0;
     visibility: hidden;
   }
+  /* In the story the notice sits at the top of the card: on screen as soon as the page opens, and clear of the words below. */
+  .stage[data-live] .stage__loading {
+    place-items: start center;
+    padding-top: calc(var(--nav-h) + var(--nav-top) + 1.25rem);
+  }
 
   .stage__panel,
   .stage__caption {
@@ -191,8 +199,8 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     z-index: 4;
     pointer-events: none;
   }
-  /* Nothing is said about the fight until the fighters have loaded. */
-  .stage[data-live][data-state='loading'] .stage__captions {
+  /* Nothing is said about the fight until the fighters have loaded, unless they are slow to arrive (data-slow, set by hero.ts). */
+  .stage[data-live][data-state='loading']:not([data-slow]) .stage__captions {
     visibility: hidden;
   }
   .stage__caption,
@@ -371,12 +379,24 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
       right: calc(1.25rem + 30rem + 1.5rem);
     }
   }
-  /* Stops the scene's idle movement; the story still follows the scroll. */
-  .stage__pause {
+  /* Stops the scene's idle movement; the story still follows the scroll.
+     The button is sticky inside a rail as tall as the whole story: it holds to the foot of the window while
+     any of the card is on screen, and ends up in the card's bottom left corner once the card is pinned. */
+  .stage__controls {
+    --pause-foot: calc(var(--stage-pad) + clamp(1.5rem, 4vh, 2.5rem) - 0.95rem);
     position: absolute;
-    z-index: 5;
-    left: clamp(1.25rem, 4vw, 3.5rem);
-    bottom: calc(clamp(1.5rem, 4vh, 2.5rem) - 0.95rem);
+    inset: 0;
+    z-index: 2;
+    padding-bottom: var(--pause-foot);
+    pointer-events: none;
+  }
+  .stage__pause {
+    position: sticky;
+    top: calc(100vh - var(--pause-foot) - 2.75rem);
+    top: calc(100svh - var(--pause-foot) - 2.75rem);
+    margin-top: calc(var(--stage-pad) + 0.75rem);
+    margin-left: calc(var(--stage-pad) + clamp(1.25rem, 4vw, 3.5rem));
+    pointer-events: auto;
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -402,6 +422,13 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage__pause[aria-pressed='false'] .stage__pause-off,
   .stage__pause[aria-pressed='true'] .stage__pause-on {
     display: none;
+  }
+  /* A first-time visitor on a narrower screen has the cookie question in that corner until the card is pinned, so the button sits above it. */
+  @media (max-width: 79.99em) {
+    :global(html:has(.fm-consent):not([data-stage-active])) .stage__pause {
+      top: calc(100vh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
+      top: calc(100svh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
+    }
   }
 
   @media (min-width: 48em) {
@@ -489,10 +516,14 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage[data-static] .stage__panel--final::before,
   .stage[data-static] .stage__rail,
   .stage[data-static] .stage__hint,
-  .stage[data-static] .stage__pause,
-  .stage[data-state='unsupported'] .stage__hud,
-  .stage[data-state='unsupported'] .stage__canvas {
+  .stage[data-static] .stage__controls,
+  .stage[data-state='unsupported'] .stage__hud {
     display: none;
+  }
+  /* Where the scene cannot draw, the empty canvas is only made invisible: it still carries the description of the picture that stands in for it. */
+  .stage[data-state='unsupported'] .stage__canvas {
+    opacity: 0;
+    pointer-events: none;
   }
   /* While the one frame loads, the notice sits over the picture, not over the text below it. */
   .stage[data-static] .stage__loading {
@@ -557,7 +588,7 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     .stage__panel--final::before,
     .stage__rail,
     .stage__hint,
-    .stage__pause {
+    .stage__controls {
       display: none;
     }
     .stage__loading {

@@ -248,11 +248,24 @@ const config = {
     gap: var(--sp-3);
     max-width: 38rem;
   }
-  /* html.js is set by boot.js and withdrawn if the script bundle never arrives. */
-  :global(html:not(.js)) .enquiry__noscript {
+  /* html.js is set by boot.js and withdrawn if the script bundle never arrives; data-dead is set by site.ts
+     when the form's own script is the one that failed. Once that script has taken the form over
+     (data-enhanced) neither applies. A form someone is typing in is never taken away from them. */
+  :global(html:not(.js)) .enquiry:not([data-enhanced]) .enquiry__noscript,
+  .enquiry[data-dead]:not([data-enhanced]) .enquiry__noscript {
     display: flex;
   }
-  :global(html:not(.js)) .enquiry__form {
+  :global(html:not(.js)) .enquiry:not([data-enhanced]) .enquiry__form:not(:focus-within),
+  .enquiry[data-dead]:not([data-enhanced]) .enquiry__form:not(:focus-within) {
     display: none;
+  }
+  /* While someone is typing in it, the note goes underneath the form, so the field they are in does not move. */
+  .enquiry:not([data-enhanced]):has(.enquiry__form:focus-within) {
+    display: flex;
+    flex-direction: column;
+  }
+  .enquiry:not([data-enhanced]):has(.enquiry__form:focus-within) .enquiry__noscript {
+    order: 1;
+    margin-top: var(--sp-6);
   }
 </style>

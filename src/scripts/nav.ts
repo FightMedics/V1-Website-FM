@@ -183,4 +183,8 @@ if (nav) {
   );
   window.addEventListener('resize', update);
   update();
+  // From here the menu buttons work, so the plain links that stand in for them are not needed.
+  document.documentElement.setAttribute('data-nav-ready', '');
 }
+
+export {};

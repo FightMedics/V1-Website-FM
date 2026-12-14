@@ -209,10 +209,13 @@ const jsonLd = [
     min-width: 0;
   }
   .profile__name {
+    min-width: 0;
+    max-width: 100%;
     font-size: var(--fs-h4);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
   }
   .profile__role {
     color: var(--fg-muted);
@@ -429,11 +432,16 @@ const jsonLd = [
   .gallery-fallback {
     display: none;
   }
-  :global(html:not(.js)) .gallery-fallback {
+  /* "Without scripts" also covers the one case where only this page's script failed (data-dead, set by
+     site.ts). Once that script is running (data-started) it reports its own progress and errors. */
+  :global(html:not(.js)) .gallery:not([data-started]) .gallery-fallback,
+  .gallery[data-dead]:not([data-started]) .gallery-fallback {
     display: block;
   }
-  :global(html:not(.js)) .gallery-status,
-  :global(html:not(.js)) .gallery-grid--ghost {
+  :global(html:not(.js)) .gallery:not([data-started]) .gallery-status,
+  :global(html:not(.js)) .gallery:not([data-started]) .gallery-grid--ghost,
+  .gallery[data-dead]:not([data-started]) .gallery-status,
+  .gallery[data-dead]:not([data-started]) .gallery-grid--ghost {
     display: none;
   }
   .gallery-message :global(strong) {

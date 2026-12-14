@@ -296,9 +296,12 @@ const method = [
     }
   }
 
-  /* Filter controls only do something with the script running. */
-  :global(html:not(.js)) .library-filters,
-  :global(html:not(.js)) .library-search {
+  /* Filter controls only do something with the script running: they go when scripting is off, when the
+     bundle never arrived, or when the filter's own script is the one that failed (data-dead, set by site.ts). */
+  :global(html:not(.js)) [data-research-filter]:not([data-started]) .library-filters,
+  :global(html:not(.js)) [data-research-filter]:not([data-started]) .library-search,
+  [data-research-filter][data-dead]:not([data-started]) .library-filters,
+  [data-research-filter][data-dead]:not([data-started]) .library-search {
     display: none;
   }
 

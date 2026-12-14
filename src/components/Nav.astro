@@ -218,27 +218,39 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     transition: color 0.3s;
   }
   .site-nav__link:hover,
-  .site-nav__link[aria-expanded='true'],
-  .site-nav__link[aria-current='page'],
-  .site-nav__link[data-current='true'] {
+  .site-nav__link[aria-expanded='true'] {
     color: var(--c-brand);
   }
-  /* The current section is underlined as well, so it does not rely on colour alone. */
+  /* Red on the glass only reads when the glass is nearly solid, so it is made so while the pointer or the
+     keyboard is in the pill or one of its panels is open. */
+  .site-nav__pill {
+    transition: background-color 0.2s;
+  }
+  .site-nav__pill:hover,
+  .site-nav__pill:focus-within,
+  .site-nav.is-open .site-nav__pill {
+    background: rgb(255 255 255 / 0.96);
+  }
+  /* The current section keeps the ink colour, which reads over anything the glass lets through, and is
+     marked by a red underline. */
   .site-nav__link[aria-current='page'] span,
   .site-nav__link[data-current='true'] span {
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--c-brand);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
   .site-nav__link :global(svg) {
     transition: transform 0.4s var(--ease);
   }
-  /* Plain links that stand in for the drop-down buttons when scripting is off or the bundle never arrived. */
+  /* Plain links that stand in for the drop-down buttons when scripting is off, when the bundle never arrived,
+     or when the header's own script is the one that failed (data-nav-dead, set by site.ts). Once that
+     script is running (data-nav-ready, set by nav.ts) the buttons work and stay. */
   .site-nav__link--plain,
-  :global(html:not(.js)) .site-nav__pill button.site-nav__link {
+  :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) .site-nav__pill button.site-nav__link {
     display: none;
   }
-  :global(html:not(.js)) .site-nav__link--plain {
+  :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) .site-nav__link--plain {
     display: flex;
   }
   .site-nav__link[aria-expanded='true'] :global(svg) {
@@ -507,10 +519,10 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     }
     /* The link to the footer's list takes the button's place while there is no script to open the menu. */
     .site-nav__burger--plain,
-    :global(html:not(.js)) button.site-nav__burger {
+    :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) button.site-nav__burger {
       display: none;
     }
-    :global(html:not(.js)) .site-nav__burger--plain {
+    :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) .site-nav__burger--plain {
       display: grid;
     }
     /* On small screens the bar itself is the glass pill, so the logo never sits straight on the page. */

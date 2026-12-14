@@ -17,6 +17,8 @@ const fold = (value: string): string =>
     .trim();
 
 function init(root: HTMLElement): void {
+  // Tells the page's stylesheet that the filter works, so its controls are shown.
+  root.setAttribute('data-started', '');
   const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
   const chips = [...root.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
   const search = root.querySelector<HTMLInputElement>('[data-search]');
@@ -159,3 +161,5 @@ function init(root: HTMLElement): void {
 
 const root = document.querySelector<HTMLElement>('[data-research-filter]');
 if (root) init(root);
+
+export {};

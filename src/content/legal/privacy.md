@@ -1,7 +1,7 @@
 ---
 title: "Privacy and cookies"
 description: "How FightMedics uses the details you send through this website, and the cookies it does not set."
-updated: "2 December 2026"
+updated: "14 December 2026"
 # The keys below are carried over verbatim from the previous page.
 seoTitle: "Privacy and cookies | FightMedics"
 ogDescription: "How FightMedics uses the details you send through this website."
@@ -21,7 +21,7 @@ FightMedics provides medical cover for combat sports events. We are the controll
 | When you | We collect | So that we can |
 | --- | --- | --- |
 | Request cover | Your name, email, phone, organisation, the event details you give us, how you heard about us, and the page that sent you here | Reply, plan medical cover for your event and, if you book, run it. We also count where enquiries come from, so we know which channels work. |
-| Register interest in the course | Your name, email, your role and any note you add | Tell you when course dates are set. |
+| Register interest in the course | Your name, email, your role, any note you add, and the page that sent you here | Tell you when course dates are set. We also count where enquiries come from, so we know which channels work. |
 
 Our lawful basis is our **legitimate interest** in answering the enquiries people send us and, when you ask for cover, taking the **steps you request before a contract**. We do not sell your details or use them for anything else, and we do not send marketing unless you ask for it.
 

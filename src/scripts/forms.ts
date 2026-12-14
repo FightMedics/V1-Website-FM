@@ -68,7 +68,7 @@ async function sendEnquiry(fields: Record<string, unknown>): Promise<string> {
         ...fields,
         utm_source: query.get('utm_source') ?? first?.utm_source ?? null,
         utm_medium: query.get('utm_medium') ?? first?.utm_medium ?? null,
-        referrer: first ? first.referrer : document.referrer || null,
+        referrer: first?.referrer ?? (document.referrer || null),
       }),
     });
     const result = (await response.json().catch(() => ({}))) as EnquiryResponse;
