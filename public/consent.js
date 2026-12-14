@@ -35,9 +35,14 @@
     if (!box) return;
     var hadFocus = box.contains(document.activeElement);
     if (watcher) { watcher.disconnect(); watcher = null; }
+    /* The footer keeps room for the question at the end of the page. Answered down there, that room stays
+       for this page view (the stylesheet reads data-fm-answered), so nothing on screen drops as the question goes. */
+    var root = document.documentElement;
+    var atEnd = window.innerHeight + window.scrollY > root.scrollHeight - box.offsetHeight - 40;
     box.remove();
     box = null;
-    document.documentElement.style.removeProperty("--fm-consent-h");
+    if (atEnd) root.setAttribute("data-fm-answered", "");
+    else if (!root.hasAttribute("data-fm-answered")) root.style.removeProperty("--fm-consent-h");
     /* Hand focus back to whatever opened the banner, or to the top of the page, never to nowhere.
        With the mobile menu open the page behind it is out of reach, so focus goes to the menu's own button. */
     var next = opener || (hadFocus ? document.querySelector(".skip-link") : null);

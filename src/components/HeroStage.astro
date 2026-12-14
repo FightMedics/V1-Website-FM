@@ -179,6 +179,19 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     place-items: start center;
     padding-top: calc(var(--nav-h) + var(--nav-top) + 1.25rem);
   }
+  /* A first-time visitor on a narrower screen has the cookie question in the notice's way: at the foot of the
+     window before the card is pinned, and under the header once it is. The notice keeps clear of both where
+     there is room for it (a short window has no free band, and the question comes first there). */
+  @media (min-width: 22.51em) and (max-width: 79.99em) {
+    :global(html:has(.fm-consent):not([data-stage-active])) .stage[data-live] .stage__loading {
+      padding-top: 1.25rem;
+    }
+  }
+  @media (max-width: 79.99em) and (min-height: 37.5em) {
+    :global(html[data-stage-active]:has(.fm-consent)) .stage[data-live] .stage__loading {
+      padding-top: calc(var(--nav-h) + var(--nav-top) + var(--fm-consent-h, 15rem) + 1.5rem);
+    }
+  }
 
   .stage__panel,
   .stage__caption {
@@ -423,11 +436,23 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage__pause[aria-pressed='true'] .stage__pause-on {
     display: none;
   }
+  /* Until the card reaches the top of the window (data-approach, set by hero.ts) its opening words travel up
+     through that corner, so the button rides above where they will come to rest and drops into the corner
+     as the card pins. */
+  .stage[data-approach] .stage__pause {
+    --pause-clear: calc(var(--pause-foot) + 2.75rem + clamp(4.5rem, 11vh, 7rem) + 6.75rem);
+    top: calc(100vh - var(--pause-clear));
+    top: calc(100svh - var(--pause-clear));
+  }
   /* A first-time visitor on a narrower screen has the cookie question in that corner until the card is pinned, so the button sits above it. */
   @media (max-width: 79.99em) {
     :global(html:has(.fm-consent):not([data-stage-active])) .stage__pause {
       top: calc(100vh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
       top: calc(100svh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
+    }
+    :global(html:has(.fm-consent):not([data-stage-active])) .stage[data-approach] .stage__pause {
+      top: min(calc(100vh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem), calc(100vh - var(--pause-clear)));
+      top: min(calc(100svh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem), calc(100svh - var(--pause-clear)));
     }
   }
 
@@ -535,8 +560,10 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage[data-state='unsupported'] .stage__backdrop {
     background: #04060a url('/assets/arena-still.jpg') center / cover no-repeat;
   }
-  /* The same still layout before the script has had a chance to mark the stage as static. */
-  @media (prefers-reduced-motion: reduce) {
+  /* The same still layout before the script has had a chance to mark the stage as static: for reduced motion,
+     and for a window too small for the pinned card to hold the story's closing words (MEDIA.cramped in
+     src/hero/story.js, which must say the same). */
+  @media (prefers-reduced-motion: reduce), (max-height: 28em) and (max-width: 30em), (max-height: 20em), (max-height: 22em) and (min-width: 64em) {
     .stage {
       height: auto;
     }

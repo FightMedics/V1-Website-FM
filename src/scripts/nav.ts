@@ -129,8 +129,17 @@ if (nav) {
   });
   // Crossing the breakpoint swaps one kind of menu for the other, so whichever was open is closed.
   window.matchMedia('(min-width: 75em)').addEventListener('change', (e) => {
-    if (e.matches) setMenu(false);
-    else closePanels();
+    if (e.matches) {
+      // Only an open menu is closed: closing a closed one would take the open state off a panel the pointer is resting on.
+      if (burger?.getAttribute('aria-expanded') === 'true') setMenu(false);
+      return;
+    }
+    // The bar's links and their panels are about to go (the window was narrowed or zoomed), so focus that
+    // was among them passes to the menu button instead of being dropped.
+    const active = document.activeElement;
+    const lost = !!active && (pillItems.some((item) => item === active) || panels.some((panel) => panel.contains(active)));
+    closePanels();
+    if (lost) burger?.focus();
   });
 
   document.addEventListener('keydown', (e) => {

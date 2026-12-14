@@ -199,8 +199,8 @@ const [emailName, emailHost] = site.email.split('@');
     /* Room for the back-to-top button, which rests in this corner. */
     padding-right: 3.75rem;
   }
-  /* On a phone this sentence is the one in the corner where the back-to-top button rests. */
-  @media (max-width: 47.99em) {
+  /* On a phone, and on a tablet held upright, this sentence is the one in the corner where the back-to-top button rests. */
+  @media (max-width: 51em) {
     .site-footer__about {
       padding-right: 4.5rem;
     }
@@ -224,6 +224,13 @@ const [emailName, emailHost] = site.email.split('@');
     }
     .site-footer__legal a::after {
       inset-block: -0.8125rem;
+    }
+    /* The address is an inline box one line tall, and the logo is 40px: both are brought up to the same 44px. */
+    .site-footer__cols a.site-footer__email::after {
+      inset-block: -0.75rem;
+    }
+    .site-footer :global(.site-footer__logo) {
+      min-height: 2.75rem;
     }
     .site-footer__cols ul {
       gap: 1.25rem;

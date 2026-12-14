@@ -39,6 +39,7 @@ const canDraw = () => {
 if (root && canvas) {
   const reducedQuery = window.matchMedia(MEDIA.reduced);
   const reduced = reducedQuery.matches;
+  const crampedQuery = window.matchMedia(MEDIA.cramped);
   const coarse = window.matchMedia(MEDIA.coarse).matches;
   const loading = root.querySelector<HTMLElement>('[data-stage-loading]');
   const open = root.querySelector<HTMLElement>('[data-stage-open]');
@@ -62,7 +63,7 @@ if (root && canvas) {
   const stalled = root.dataset.state === 'unsupported' || (!html.classList.contains('js') && performance.now() > 4000);
   const supported = !stalled && canDraw();
   // "Still" means the card shows one frame and the story is set out as text underneath it.
-  let still = reduced || !supported;
+  let still = reduced || !supported || crampedQuery.matches;
 
   type Box = { top: number; bottom: number; height: number };
   const measure = (): Box => {
@@ -84,6 +85,7 @@ if (root && canvas) {
     still = true;
     lastBox = null;
     root.removeAttribute('data-live');
+    root.removeAttribute('data-approach');
     root.removeAttribute('data-can-pause');
     root.setAttribute('data-static', '');
     canvas.setAttribute('aria-label', STILL_LABEL);
@@ -136,7 +138,14 @@ if (root && canvas) {
     // cookie question keep out of the corners where it puts its own text and controls.
     const box = measure();
     lastBox = box;
-    html.toggleAttribute('data-stage-active', box.top < window.innerHeight * 0.4 && box.bottom > window.innerHeight * 0.6);
+    // On a tall, narrow screen the card is already that close before any scrolling, with the page's opening
+    // words still above it; there it counts only once it has reached the header.
+    const near = window.innerHeight * 0.4;
+    const reach = box.top + window.scrollY < near ? 96 : near;
+    html.toggleAttribute('data-stage-active', box.top < reach && box.bottom > window.innerHeight * 0.6);
+    // Until the card reaches the top of the window its opening words travel up through the corner where the
+    // pause button rests, so the button rides above them meanwhile (see HeroStage.astro).
+    root.toggleAttribute('data-approach', box.top > 1);
     if (final) {
       const o = finalPanelOpacity(p);
       final.style.opacity = String(o);
@@ -194,8 +203,9 @@ if (root && canvas) {
       root.setAttribute('data-slow', '');
     }, SLOW_MS);
     giveUpTimer = window.setTimeout(() => {
-      // A file that never arrives does not leave "Loading the arena" up for good.
-      if (root.dataset.state === 'loading') root.dataset.state = 'ready';
+      // A file that never arrives does not leave "Loading the arena" up for good. The story carries on over
+      // the arena as it is; the still layout, which has only its one frame to show, takes the picture instead.
+      if (root.dataset.state === 'loading') root.dataset.state = still ? 'unsupported' : 'ready';
       root.removeAttribute('data-slow');
     }, GIVE_UP_MS);
 
@@ -214,11 +224,20 @@ if (root && canvas) {
         }
         scene.onReady = () => {
           settled();
+          // The still picture has already taken over (the files were too slow): it stays.
+          if (root.dataset.state === 'unsupported') return;
           root.dataset.state = 'ready';
         };
         scene.onError = () => {
+          // The fighters cannot be loaded. An empty cage would contradict every line of the story, so the
+          // still picture and the story as text take over.
           settled();
-          root.dataset.state = 'ready';
+          root.dataset.state = 'unsupported';
+          if (scene) {
+            scene.reduced = true;
+            scene.running = false;
+          }
+          if (!still) goStatic(lastBox ?? measure());
         };
         scene.story(progress());
         scene.start();
@@ -278,8 +297,9 @@ if (root && canvas) {
     else scene.kick();
   });
 
-  // Reduced motion switched on while the story is running: change to the still layout there and then.
-  reducedQuery.addEventListener?.('change', (event) => {
+  // Reduced motion switched on while the story is running, or the window made too small to hold it
+  // (zooming in): change to the still layout there and then.
+  const toStill = (event: MediaQueryListEvent) => {
     if (!event.matches || still) return;
     goStatic(lastBox ?? measure());
     if (!scene) return;
@@ -287,5 +307,7 @@ if (root && canvas) {
     scene.running = false;
     scene.story(0);
     scene.render(performance.now());
-  });
+  };
+  reducedQuery.addEventListener?.('change', toStill);
+  crampedQuery.addEventListener?.('change', toStill);
 }

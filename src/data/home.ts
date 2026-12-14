@@ -419,7 +419,7 @@ export const interestForm = {
       label: 'Anything we should know',
       type: 'text',
       required: false,
-      placeholder: 'e.g. level, region, team booking',
+      placeholder: 'e.g. region, team size',
       row: 1,
     },
   ],
@@ -666,7 +666,7 @@ export const requestCover = {
         label: 'Venue and town',
         type: 'text',
         required: false,
-        placeholder: 'e.g. Motorpoint Arena, Nottingham',
+        placeholder: 'e.g. York Hall, London',
         row: 4,
       },
       {
@@ -675,7 +675,7 @@ export const requestCover = {
         label: 'Card size / attendance',
         type: 'text',
         required: false,
-        placeholder: 'e.g. 14 bouts, 600 spectators',
+        placeholder: 'e.g. 14 bouts, 600 seats',
         row: 4,
       },
       {

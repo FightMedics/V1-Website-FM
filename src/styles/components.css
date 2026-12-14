@@ -445,7 +445,8 @@ a:hover > .link,
   overflow: clip;
   position: relative;
 }
-.row__media > * {
+/* Two classes, so that this outranks the cover's own position: relative, which is declared later. */
+.row .row__media > * {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1558,18 +1559,22 @@ html:has(.fm-consent) .back-to-top {
 }
 /* While the question is open, focused content scrolls clear of it, and the page ends with room to spare
    so the last links in the footer are never underneath it. (consent.js reports the question's height.)
+   That room stays for the rest of the page view when the question is answered at the very end of a page
+   (data-fm-answered, set by consent.js), so nothing on screen drops as it goes.
    Not in a very short window, where the question is part of the page instead (next rule). */
-@media (min-height: 18.01em) {
+@media (min-height: 21.26em), (min-height: 18.01em) and (min-width: 30.01em) {
   html:has(.fm-consent) {
     scroll-padding-bottom: calc(var(--fm-consent-h, 15rem) + 2rem);
   }
-  html:has(.fm-consent) .site-footer {
+  html:has(.fm-consent) .site-footer,
+  html[data-fm-answered] .site-footer {
     padding-bottom: calc(var(--fm-consent-h, 15rem) + 2.5rem);
   }
 }
 /* A very short window (a desktop zoomed to 400%, say) has no room for a fixed box that leaves the page
-   readable behind it. There the question takes its place at the top of the page and scrolls away with it. */
-@media (max-height: 18em) {
+   readable behind it: up to 288px tall at any width, and up to 340px where it is narrow too. There the
+   question takes its place at the top of the page and scrolls away with it. */
+@media (max-height: 18em), (max-height: 21.25em) and (max-width: 30em) {
   .fm-consent,
   html[data-stage-active]:not([data-menu-open]) .fm-consent {
     position: relative;
@@ -1580,6 +1585,10 @@ html:has(.fm-consent) .back-to-top {
     max-height: none;
     overflow: visible;
     margin: calc(var(--nav-h) + var(--nav-top) + 0.5rem) 0.5rem 0;
+  }
+  /* The open menu covers the page, and the question with it: its controls are taken out of reach until the menu closes. */
+  html[data-menu-open] .fm-consent {
+    visibility: hidden;
   }
 }
 
@@ -1702,6 +1711,15 @@ html:has(.fm-consent) .back-to-top {
 .tile.card-link:hover {
   border-color: var(--c-line);
   translate: 0 -0.25rem;
+}
+/* A strip under the tile that travels with it, so a pointer on its bottom edge is still on the tile once it has lifted. */
+.tile.card-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.375rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .tile.card-link:hover {

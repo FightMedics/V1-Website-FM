@@ -384,7 +384,8 @@ em.accent,
 .nowrap {
   white-space: nowrap;
 }
-/* On the narrowest screens a kept-together fact may break after all, for readers who widen the letter spacing. */
+/* On the narrowest screens a kept-together fact may break after all, for readers who widen the letter spacing.
+   (The pages put a word joiner after the dash in opening hours, so that is never where it breaks.) */
 @media (max-width: 22.5em) {
   .facts .nowrap {
     white-space: normal;

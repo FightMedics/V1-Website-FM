@@ -118,6 +118,10 @@ export const STORY_HEIGHT_VH = { desktop: 520, mobile: 420 };
 export const MEDIA = {
   reduced: '(prefers-reduced-motion: reduce)',
   coarse: '(max-width: 767px)', // "coarse" means the small-screen quality tier, not pointer type
+  // A window too small for the pinned card to hold the story's closing words (a desktop zoomed to 400%, say):
+  // narrow and under 448px tall, any width under 320px tall, or wide (where the type is largest) under 352px.
+  // The same query is written out in HeroStage.astro, where the still layout is styled.
+  cramped: '(max-height: 28em) and (max-width: 30em), (max-height: 20em), (max-height: 22em) and (min-width: 64em)',
 };
 
 /** Rail label thresholds: the label is the last entry whose threshold is <= progress. */

@@ -44,6 +44,16 @@ const { class: className } = Astro.props;
       color: inherit;
     }
   }
+  /* Without its script the header cannot tell what it is passing over (scripting off, or data-nav-dead from
+     site.ts), so the word carries its own light backing and reads over red and dark bands alike. */
+  @media (min-width: 75em) {
+    :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready]) .site-nav) .logo__word {
+      margin-left: -0.25rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.94);
+    }
+  }
   :global(.site-nav.is-open) .logo {
     color: var(--c-ink);
   }

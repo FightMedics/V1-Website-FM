@@ -217,6 +217,12 @@ const jsonLd = [
     letter-spacing: -0.05em;
     overflow-wrap: anywhere;
   }
+  /* On the narrowest phones the name is set a little smaller, so it stays on one line beside the picture. */
+  @media (max-width: 22.5em) {
+    .profile__name {
+      font-size: 1.625rem;
+    }
+  }
   .profile__role {
     color: var(--fg-muted);
     line-height: 1.3;

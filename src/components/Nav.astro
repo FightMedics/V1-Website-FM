@@ -547,6 +547,14 @@ const id = (label: string) => 'nav-' + label.toLowerCase().replace(/[^a-z]+/g, '
     .mobile-menu {
       display: none;
     }
+    /* Without its script the header cannot tell what it is passing over: the glass is made nearly solid and
+       the button gets a light edge, so both read over red and dark bands. (The wordmark's backing is in Logo.astro.) */
+    :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) .site-nav__pill {
+      background: rgb(255 255 255 / 0.92);
+    }
+    :global(html:is(:not(.js), [data-nav-dead]):not([data-nav-ready])) .site-nav__actions .btn {
+      box-shadow: 0 0 0 2px rgb(255 255 255 / 0.94);
+    }
   }
 </style>
 

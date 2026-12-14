@@ -110,7 +110,7 @@ const jsonLd = [
                 {fact.value.includes(', ')
                   ? fact.value.split(', ').map((part, i, all) => (
                       <>
-                        <span class="nowrap">{i < all.length - 1 ? `${part},` : part}</span>{' '}
+                        <span class="nowrap">{(i < all.length - 1 ? `${part},` : part).replace(/–/g, '–\u2060')}</span>{' '}
                       </>
                     ))
                   : fact.value}
@@ -368,6 +368,8 @@ const jsonLd = [
     line-height: 1.1;
     letter-spacing: -0.03em;
     text-wrap: balance;
+    /* A fact too long for its column (letter spacing widened by the reader) breaks inside the word, not out of the page. */
+    overflow-wrap: break-word;
   }
   @media (min-width: 62em) {
     .facts {
