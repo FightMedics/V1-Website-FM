@@ -47,7 +47,13 @@
        With the mobile menu open the page behind it is out of reach, so focus goes to the menu's own button. */
     var next = opener || (hadFocus ? document.querySelector(".skip-link") : null);
     if (next && next.closest && next.closest("[inert]")) next = document.querySelector("[data-menu-toggle]");
-    if (next && next.focus) next.focus();
+    if (next && next.focus) {
+      /* A link that is already in view (it was pressed a moment ago) takes focus where it stands: the page does not move. */
+      var r = next.getBoundingClientRect ? next.getBoundingClientRect() : null;
+      var inView = r && r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
+      if (inView) next.focus({ preventScroll: true });
+      else next.focus();
+    }
     opener = null;
   }
 
@@ -104,6 +110,18 @@
   if (saved === "granted") loadGtm();
   else if (saved !== "denied") {
     if (document.readyState === "complete") open();
-    else window.addEventListener("load", function () { open(); });
+    /* The question may have been asked for and answered while the page was still loading: it is not asked twice. */
+    else window.addEventListener("load", function () { var now = read(); if (now !== "granted" && now !== "denied") open(); });
   }
+
+  /* A page brought back by the Back button exactly as it was left (the browser's back/forward cache) catches up
+     with an answer given on a later page: the question goes, the tag loads once accepted, and a page still
+     carrying the tag after consent was withdrawn elsewhere reloads without it. */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    var now = read();
+    if (now === "granted") { close(); loadGtm(); }
+    else if (now === "denied") { if (loaded) location.reload(); else close(); }
+    else if (!box) open();
+  });
 })();

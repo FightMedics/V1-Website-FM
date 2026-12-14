@@ -217,6 +217,13 @@ const jsonLd = [
     padding: 0;
     margin: 0;
   }
+  /* A long label may take a second line on a narrow screen (a reader's own wider letter spacing), and the arrow keeps its size. */
+  .service-links :global(.link) {
+    white-space: normal;
+  }
+  .service-links :global(.link svg) {
+    flex: none;
+  }
   .service-covers {
     margin-top: var(--sp-8);
     padding: 0;

@@ -232,6 +232,12 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage__panel--final {
     max-width: 44rem;
   }
+  /* The pause button holds the bottom left corner of the window while the card comes up the screen, and the
+     card's opening words rise through that corner on their way to rest above it. They are set in from the edge
+     by the button's width, in line with the progress rail, so the two never meet and the button never moves. */
+  .stage[data-live] .stage__panel--open {
+    left: calc(clamp(1.25rem, 4vw, 3.5rem) + 3.5rem);
+  }
   .stage__panel--final:not([inert]) .btn {
     pointer-events: auto;
   }
@@ -386,6 +392,13 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     height: 1.4rem;
     background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.8));
   }
+  /* On a phone the opening words, set in beside the pause button, reach across to this side of the card, so the
+     cue sits lower there: just above the end of the progress rail, clear of them. */
+  @media (max-width: 30em) {
+    .stage__hint {
+      bottom: calc(clamp(1.5rem, 4vh, 2.5rem) + 1.125rem);
+    }
+  }
   /* On a wide screen a first-time visitor has the cookie question in this corner, so the cue steps to its left. */
   @media (min-width: 80em) {
     :global(html:has(.fm-consent)) .stage__hint {
@@ -436,23 +449,11 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
   .stage__pause[aria-pressed='true'] .stage__pause-on {
     display: none;
   }
-  /* Until the card reaches the top of the window (data-approach, set by hero.ts) its opening words travel up
-     through that corner, so the button rides above where they will come to rest and drops into the corner
-     as the card pins. */
-  .stage[data-approach] .stage__pause {
-    --pause-clear: calc(var(--pause-foot) + 2.75rem + clamp(4.5rem, 11vh, 7rem) + 6.75rem);
-    top: calc(100vh - var(--pause-clear));
-    top: calc(100svh - var(--pause-clear));
-  }
   /* A first-time visitor on a narrower screen has the cookie question in that corner until the card is pinned, so the button sits above it. */
   @media (max-width: 79.99em) {
     :global(html:has(.fm-consent):not([data-stage-active])) .stage__pause {
       top: calc(100vh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
       top: calc(100svh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem);
-    }
-    :global(html:has(.fm-consent):not([data-stage-active])) .stage[data-approach] .stage__pause {
-      top: min(calc(100vh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem), calc(100vh - var(--pause-clear)));
-      top: min(calc(100svh - var(--fm-consent-h, 15rem) - 2rem - 2.75rem), calc(100svh - var(--pause-clear)));
     }
   }
 
@@ -495,12 +496,16 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     bottom: auto;
     height: var(--still-h);
   }
+  /* The opening words sit at the foot of the picture. Words too tall for it (a very short window with a reader's
+     own wider text spacing) start at its top and run on below it; they are never cut off above it. */
   :global(html:not(.js)) .stage:not([data-live]) .stage__panel--open,
   .stage[data-static] .stage__panel--open {
     top: 0;
     bottom: auto;
     height: var(--still-h);
     justify-content: flex-end;
+    justify-content: safe flex-end;
+    padding-top: 0.75rem;
     padding-bottom: clamp(2rem, 6vh, 3.5rem);
   }
   :global(html:not(.js)) .stage:not([data-live]) .stage__captions,
@@ -586,6 +591,8 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
       bottom: auto;
       height: var(--still-h);
       justify-content: flex-end;
+      justify-content: safe flex-end;
+      padding-top: 0.75rem;
       padding-bottom: clamp(2rem, 6vh, 3.5rem);
     }
     .stage__captions {
@@ -621,6 +628,14 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
     .stage__loading {
       bottom: auto;
       height: var(--still-h);
+    }
+  }
+  /* In a very short window the still picture is short too, and its centre is where the opening words begin:
+     the loading notice sits at the top of the picture there. */
+  @media (max-height: 20em) {
+    .stage:not([data-live]) .stage__loading {
+      place-items: start center;
+      padding-top: 0.75rem;
     }
   }
 </style>

@@ -323,13 +323,16 @@ const jsonLd = [
     max-width: 15em;
   }
 
+  /* Two facts to a row. A fact whose longest word will not fit in half the width (a reader's own wider letter
+     spacing on a narrow phone) takes a row to itself, so it is neither broken inside the word nor run into its neighbour. */
   .facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem var(--gutter);
     margin: 0;
   }
   .facts__item {
+    flex: 1 1 calc(50% - var(--gutter));
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -346,11 +349,12 @@ const jsonLd = [
     line-height: 1.1;
     letter-spacing: -0.03em;
     text-wrap: balance;
-    /* A fact too long for its column (letter spacing widened by the reader) breaks inside the word, not out of the page. */
+    /* Only a word wider than the whole row is ever broken. */
     overflow-wrap: break-word;
   }
   @media (min-width: 62em) {
     .facts {
+      display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }

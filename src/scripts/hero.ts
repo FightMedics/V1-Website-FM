@@ -85,7 +85,6 @@ if (root && canvas) {
     still = true;
     lastBox = null;
     root.removeAttribute('data-live');
-    root.removeAttribute('data-approach');
     root.removeAttribute('data-can-pause');
     root.setAttribute('data-static', '');
     canvas.setAttribute('aria-label', STILL_LABEL);
@@ -134,18 +133,13 @@ if (root && canvas) {
       open.style.opacity = String(o);
       open.style.transform = `translate3d(0, ${((1 - o) * -1.5).toFixed(3)}rem, 0)`;
     }
-    // "Active" while the card fills the screen or is about to, so the back-to-top button and the
-    // cookie question keep out of the corners where it puts its own text and controls.
+    // "Active" while the card fills the screen, so the back-to-top button and the cookie question keep out of
+    // the corners where it puts its own text and controls. It counts from the moment the card reaches the
+    // header and no sooner: until then the page's opening words and buttons are still on screen above it, and
+    // a cookie question moved up under the header would land on them.
     const box = measure();
     lastBox = box;
-    // On a tall, narrow screen the card is already that close before any scrolling, with the page's opening
-    // words still above it; there it counts only once it has reached the header.
-    const near = window.innerHeight * 0.4;
-    const reach = box.top + window.scrollY < near ? 96 : near;
-    html.toggleAttribute('data-stage-active', box.top < reach && box.bottom > window.innerHeight * 0.6);
-    // Until the card reaches the top of the window its opening words travel up through the corner where the
-    // pause button rests, so the button rides above them meanwhile (see HeroStage.astro).
-    root.toggleAttribute('data-approach', box.top > 1);
+    html.toggleAttribute('data-stage-active', box.top < 96 && box.bottom > window.innerHeight * 0.6);
     if (final) {
       const o = finalPanelOpacity(p);
       final.style.opacity = String(o);

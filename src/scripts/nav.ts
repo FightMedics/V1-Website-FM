@@ -109,7 +109,9 @@ if (nav) {
     }
     burger.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
-    nav.classList.toggle('is-open', open);
+    // A panel can already be open as the menu closes (the window was widened with the pointer resting where
+    // one of the bar's buttons appears): the header keeps its open look for it.
+    nav.classList.toggle('is-open', open || toggles.some((t) => t.getAttribute('aria-expanded') === 'true'));
     document.documentElement.style.overflow = open ? 'hidden' : '';
     document.documentElement.toggleAttribute('data-menu-open', open);
     // The menu covers the page, so the page behind it is taken out of reach of the keyboard and screen readers.
@@ -128,18 +130,21 @@ if (nav) {
     if ((e.target as HTMLElement).closest('a')) setMenu(false);
   });
   // Crossing the breakpoint swaps one kind of menu for the other, so whichever was open is closed.
-  window.matchMedia('(min-width: 75em)').addEventListener('change', (e) => {
-    if (e.matches) {
+  const wide = window.matchMedia('(min-width: 75em)');
+  /** True for a control that belongs to the layout the window has just left: the menu and its button on a wide screen, the bar's links, button and panels on a narrow one. */
+  const gone = (el: Element) => (wide.matches ? el === burger || !!menu?.contains(el) : !!el.closest('.site-nav__pill, .site-nav__actions, [data-nav-panel]'));
+  /** Where focus goes instead: the first item of the bar, or the menu button. */
+  const heir = () => (wide.matches ? pillItems[0] : burger);
+  wide.addEventListener('change', () => {
+    // Focus that was on a control which is about to go (the window was resized or zoomed) passes to its
+    // counterpart in the new layout instead of being dropped. The logo stays where it is and keeps its focus.
+    const active = document.activeElement;
+    const lost = !!active && nav.contains(active) && gone(active);
+    if (wide.matches) {
       // Only an open menu is closed: closing a closed one would take the open state off a panel the pointer is resting on.
       if (burger?.getAttribute('aria-expanded') === 'true') setMenu(false);
-      return;
-    }
-    // The bar's links and their panels are about to go (the window was narrowed or zoomed), so focus that
-    // was among them passes to the menu button instead of being dropped.
-    const active = document.activeElement;
-    const lost = !!active && (pillItems.some((item) => item === active) || panels.some((panel) => panel.contains(active)));
-    closePanels();
-    if (lost) burger?.focus();
+    } else closePanels();
+    if (lost) heir()?.focus();
   });
 
   document.addEventListener('keydown', (e) => {
@@ -151,8 +156,16 @@ if (nav) {
   });
   // Close a panel when focus leaves the header
   nav.addEventListener('focusout', (e) => {
-    if (burger?.getAttribute('aria-expanded') === 'true') return;
+    const from = e.target as HTMLElement;
     const next = e.relatedTarget as Node | null;
+    // A browser may drop focus the moment the control under it disappears, before the page hears that the
+    // window crossed the breakpoint. That focus is passed on in the same way, unless something has taken it by then.
+    if (!next && gone(from) && !from.getClientRects().length) {
+      requestAnimationFrame(() => {
+        if (!document.activeElement || document.activeElement === document.body) heir()?.focus();
+      });
+    }
+    if (burger?.getAttribute('aria-expanded') === 'true') return;
     if (next && !nav.contains(next)) closePanels();
   });
   // A header that has slid away comes back as soon as the keyboard reaches it.

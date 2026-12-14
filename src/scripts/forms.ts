@@ -54,6 +54,20 @@ function arrival(): Arrival | null {
   }
 }
 
+/**
+ * The page that sent the visitor to this one. Another page of this site is named without its query string,
+ * so a campaign tag in an earlier address never travels with an enquiry unless analytics was accepted.
+ */
+function sentFrom(): string | null {
+  if (!document.referrer) return null;
+  try {
+    const from = new URL(document.referrer);
+    return from.origin === window.location.origin ? from.origin + from.pathname : document.referrer;
+  } catch {
+    return null;
+  }
+}
+
 async function sendEnquiry(fields: Record<string, unknown>): Promise<string> {
   const query = new URLSearchParams(window.location.search);
   const first = arrival();
@@ -68,7 +82,7 @@ async function sendEnquiry(fields: Record<string, unknown>): Promise<string> {
         ...fields,
         utm_source: query.get('utm_source') ?? first?.utm_source ?? null,
         utm_medium: query.get('utm_medium') ?? first?.utm_medium ?? null,
-        referrer: first?.referrer ?? (document.referrer || null),
+        referrer: first?.referrer ?? sentFrom(),
       }),
     });
     const result = (await response.json().catch(() => ({}))) as EnquiryResponse;

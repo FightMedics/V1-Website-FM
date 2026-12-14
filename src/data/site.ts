@@ -186,7 +186,7 @@ export type EnquiryPayload = {
   utm_source: string | null;
   /** ?utm_medium= of the page the form was sent from, or null. */
   utm_medium: string | null;
-  /** document.referrer, or null when empty. */
+  /** The page that sent the visitor here (another page of this site is given without its query string), or null. */
   referrer: string | null;
 };
 

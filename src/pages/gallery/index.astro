@@ -67,7 +67,14 @@ const jsonLd = [
             galleryProfile.stats.fixed.map((stat) => (
               <div class="profile__stat">
                 <dt class="eyebrow eyebrow--sm">{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dd>
+                  {/* Each part of a value stays whole, and opening hours never split at the dash (as on the home page). */}
+                  {stat.value.split(', ').map((part, i, all) => (
+                    <>
+                      <span class="nowrap">{(i < all.length - 1 ? `${part},` : part).replace(/–/g, '–\u2060')}</span>{' '}
+                    </>
+                  ))}
+                </dd>
               </div>
             ))
           }
@@ -230,13 +237,16 @@ const jsonLd = [
   .profile__link {
     margin-top: 0.5rem;
   }
+  /* The count on a row of its own, then two facts to a row. A fact whose longest word will not fit in half the
+     width (a reader's own wider letter spacing on a narrow phone) takes a row to itself, so it never runs into its neighbour. */
   .profile__stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--sp-4) var(--gutter);
     margin: 0;
   }
   .profile__stat {
+    flex: 1 1 calc(50% - var(--gutter));
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
@@ -244,7 +254,7 @@ const jsonLd = [
     border-top: 1px solid var(--c-line-soft);
   }
   .profile__stat:first-child {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
   .profile__stat dt {
     color: var(--c-ink-50);
@@ -266,10 +276,8 @@ const jsonLd = [
   }
   @media (min-width: 40em) {
     .profile__stats {
+      display: grid;
       grid-template-columns: minmax(0, 0.6fr) repeat(2, minmax(0, 1fr));
-    }
-    .profile__stat:first-child {
-      grid-column: auto;
     }
   }
   @media (min-width: 62em) {
