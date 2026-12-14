@@ -1325,6 +1325,21 @@ html:not(.js) .marquee__track {
     grid-column: 5 / span 8;
   }
 }
+/* A first-time visitor has the cookie question over the foot of that column wherever the question sits on the
+   left or spans the window. The column then stops above the question and scrolls inside itself, so a link in
+   it never takes keyboard focus out of sight. (The side padding leaves room for focus rings.) */
+@media (min-width: 62em) and (max-width: 79.99em), (min-width: 62em) and (max-height: 30em) {
+  html:has(.fm-consent) .article-layout > .article-meta {
+    max-height: max(8rem, calc(100vh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem));
+    max-height: max(8rem, calc(100dvh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scroll-padding-block: 0.5rem;
+    padding-inline: 0.375rem;
+    margin-inline: -0.375rem;
+    padding-bottom: 0.375rem;
+  }
+}
 
 /* Rounded cover with the title laid over it (article pages). */
 .cover-hero {
@@ -1737,6 +1752,10 @@ html:has(.fm-consent) .back-to-top {
 @media (prefers-reduced-motion: reduce) {
   .tile.card-link:hover {
     translate: none;
+  }
+  /* A tile that does not lift has no edge to follow. */
+  .tile.card-link:hover .stretched::after {
+    bottom: 0;
   }
 }
 .theme-dark a:not([class]):hover {

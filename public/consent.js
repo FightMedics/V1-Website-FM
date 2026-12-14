@@ -51,6 +51,11 @@
       /* A link that is already in view (it was pressed a moment ago) takes focus where it stands: the page does not move. */
       var r = next.getBoundingClientRect ? next.getBoundingClientRect() : null;
       var inView = r && r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
+      /* In view means seen: a link that has slipped under the header since it was pressed is brought out again. */
+      if (inView && document.elementFromPoint) {
+        var top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        inView = !!top && (top === next || next.contains(top));
+      }
       if (inView) next.focus({ preventScroll: true });
       else next.focus();
     }
@@ -100,6 +105,51 @@
       if (first) first.focus();
     }
   }
+
+  /* Keyboard focus is never left underneath the question. The stylesheet keeps focused things clear of it
+     wherever the question stays put. On the home page it changes place as the stage comes and goes, sometimes
+     while the page is still travelling to the thing just focused, and lands on it. So once the page has come
+     to rest, a focused thing that lies under the question, and that fits beside it, is moved out the short way. */
+  var resting = null;
+  function uncover() {
+    if (!box) return;
+    var a = document.activeElement;
+    if (!a || a === document.body || box.contains(a) || !a.getBoundingClientRect) return;
+    try { if (!a.matches(":focus-visible")) return; } catch (e) { /* an older browser: carry on */ }
+    if (getComputedStyle(box).position !== "fixed") return;
+    var q = box.getBoundingClientRect();
+    var r = a.getBoundingClientRect();
+    if (!q.height || !r.height || r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom) return;
+    var gap = 12;
+    var nav = document.querySelector("[data-nav]");
+    var head = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+    var up = q.top + q.height / 2 < window.innerHeight / 2;
+    var room = up ? window.innerHeight - q.bottom - 2 * gap : q.top - head - 2 * gap;
+    if (r.height > room) return;
+    /* Something fixed to the window does not move with the page, so moving the page would not help it. */
+    for (var n = a; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return;
+    var by = up ? r.top - q.bottom - gap : r.bottom - q.top + gap;
+    /* One pixel first, unseen and put straight back: a thing that is held in place as the page moves (a side
+       column that follows the reader down the page) would not come out, and then the page is left where it is. */
+    try {
+      var from = window.scrollY, step = by > 0 ? 1 : -1;
+      window.scrollBy({ top: step, behavior: "instant" });
+      var went = r.top - a.getBoundingClientRect().top;
+      window.scrollTo({ top: from, behavior: "instant" });
+      if (Math.abs(went - step) > 0.5) return;
+    } catch (e) { return; }
+    window.scrollBy(0, by);
+  }
+  document.addEventListener("focusin", function () {
+    if (!box) return;
+    var last = window.scrollY, still = 0, tries = 0;
+    if (resting) clearInterval(resting);
+    resting = setInterval(function () {
+      var y = window.scrollY;
+      if (y === last) still++; else { still = 0; last = y; }
+      if (still >= 2 || ++tries > 40) { clearInterval(resting); resting = null; uncover(); }
+    }, 80);
+  });
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-cookie-settings]");

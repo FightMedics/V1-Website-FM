@@ -638,4 +638,12 @@ const railLabels = RAIL_SECTIONS.map(([from, label]) => ({ from, label: String(l
       padding-top: 0.75rem;
     }
   }
+  /* Where the window is narrow as well, the notice lies across the stretch the opening words use, and words
+     made as tall as the picture by a reader's own text spacing would begin underneath it: they begin below it.
+     Words that fit at the foot of the picture are not moved by this. */
+  @media (max-height: 20em) and (max-width: 37.5em) {
+    .stage:not([data-live]) .stage__panel--open {
+      padding-top: 4rem;
+    }
+  }
 </style>
