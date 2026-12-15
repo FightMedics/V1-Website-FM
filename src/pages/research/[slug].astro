@@ -383,11 +383,11 @@ const jsonLd = [
       max-height: calc(100vh - 8rem);
       max-height: calc(100dvh - 8rem);
       overflow-y: auto;
-      overscroll-behavior: contain;
+      /* (Scrolling is not held inside it: at its end, or with nothing of its own to scroll, the wheel moves the page.) */
       scrollbar-width: thin;
       /* Room for focus rings, which the scroll container would otherwise clip. */
-      padding: 4px;
-      margin: -4px;
+      padding: 0.375rem;
+      margin: -0.375rem;
     }
     .article-aside .article-meta__group {
       gap: 0.6rem;

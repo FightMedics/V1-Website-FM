@@ -1326,18 +1326,36 @@ html:not(.js) .marquee__track {
   }
 }
 /* A first-time visitor has the cookie question over the foot of that column wherever the question sits on the
-   left or spans the window. The column then stops above the question and scrolls inside itself, so a link in
-   it never takes keyboard focus out of sight. (The side padding leaves room for focus rings.) */
+   left or spans the window. The column is then held in place only while the window has room for it above the
+   question; with less, it scrolls away with the rest of the page, so nothing in it stays hidden for the length
+   of the read. A column with links in it needs the least room, because it stops above the question and scrolls
+   inside itself, and a link never takes keyboard focus out of sight.
+   --room is the height between the column's resting place and the question, --least the room the column asks
+   for. Their difference, multiplied by a large number, gives "7rem while there is room, far out of reach when
+   there is not" for the resting place, and "the room while there is room, no limit when there is not" for the
+   height. The half pixel settles the case where the two are equal. */
 @media (min-width: 62em) and (max-width: 79.99em), (min-width: 62em) and (max-height: 30em) {
   html:has(.fm-consent) .article-layout > .article-meta {
-    max-height: max(8rem, calc(100vh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem));
-    max-height: max(8rem, calc(100dvh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem));
+    --room: calc(100vh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem);
+    --least: 21rem;
+    top: min(7rem, calc((var(--room) - var(--least) + 0.5px) * 99999));
+  }
+  html:has(.fm-consent) .article-layout > .article-meta:has(a, button) {
+    --least: 10rem;
+    max-height: max(var(--room), calc((var(--least) - var(--room) - 0.5px) * 99999));
     overflow-y: auto;
     scrollbar-width: thin;
     scroll-padding-block: 0.5rem;
     padding-inline: 0.375rem;
     margin-inline: -0.375rem;
     padding-bottom: 0.375rem;
+  }
+}
+@supports (height: 100dvh) {
+  @media (min-width: 62em) and (max-width: 79.99em), (min-width: 62em) and (max-height: 30em) {
+    html:has(.fm-consent) .article-layout > .article-meta {
+      --room: calc(100dvh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem);
+    }
   }
 }
 
@@ -1753,9 +1771,9 @@ html:has(.fm-consent) .back-to-top {
   .tile.card-link:hover {
     translate: none;
   }
-  /* A tile that does not lift has no edge to follow. */
+  /* A tile that does not lift has no edge to follow: its link reaches to its own border and no further. */
   .tile.card-link:hover .stretched::after {
-    bottom: 0;
+    bottom: -1px;
   }
 }
 .theme-dark a:not([class]):hover {
