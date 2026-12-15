@@ -51,10 +51,15 @@
       /* A link that is already in view (it was pressed a moment ago) takes focus where it stands: the page does not move. */
       var r = next.getBoundingClientRect ? next.getBoundingClientRect() : null;
       var inView = r && r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
-      /* In view means seen: a link that has slipped under the header since it was pressed is brought out again. */
+      /* In view means seen: a link that has slipped under the header since it was pressed, or half way under it,
+         is brought out again. (Its middle and its top edge are tried, on its first line if it runs to a second.) */
       if (inView && document.elementFromPoint) {
-        var top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        inView = !!top && (top === next || next.contains(top));
+        var line = (next.getClientRects && next.getClientRects()[0]) || r;
+        var seen = function (y) {
+          var at = document.elementFromPoint(line.left + line.width / 2, y);
+          return !!at && (at === next || next.contains(at));
+        };
+        inView = seen(line.top + line.height / 2) && seen(line.top + 1);
       }
       if (inView) next.focus({ preventScroll: true });
       else next.focus();
@@ -111,15 +116,24 @@
      while the page is still travelling to the thing just focused, and lands on it. So once the page has come
      to rest, a focused thing that lies under the question, and that fits beside it, is moved out the short way. */
   var resting = null;
+  /* Focus that follows a key press is keyboard focus whatever the browser makes of it (a date field reached
+     backwards is not counted as such by every browser); focus that follows a press of the pointer is not. */
+  var keyed = false;
+  document.addEventListener("keydown", function () { keyed = true; }, true);
+  ["pointerdown", "mousedown", "touchstart"].forEach(function (type) {
+    document.addEventListener(type, function () { keyed = false; }, { capture: true, passive: true });
+  });
   function uncover() {
     if (!box) return;
     var a = document.activeElement;
     if (!a || a === document.body || box.contains(a) || !a.getBoundingClientRect) return;
-    try { if (!a.matches(":focus-visible")) return; } catch (e) { /* an older browser: carry on */ }
+    if (!keyed) { try { if (!a.matches(":focus-visible")) return; } catch (e) { /* an older browser: carry on */ } }
     if (getComputedStyle(box).position !== "fixed") return;
     var q = box.getBoundingClientRect();
     var r = a.getBoundingClientRect();
-    if (!q.height || !r.height || r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom) return;
+    /* Under the question by a whole pixel each way at least: edges that only touch hide nothing. */
+    if (!q.height || !r.height) return;
+    if (Math.min(r.right, q.right) - Math.max(r.left, q.left) < 1 || Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) < 1) return;
     var gap = 12;
     var nav = document.querySelector("[data-nav]");
     var head = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;

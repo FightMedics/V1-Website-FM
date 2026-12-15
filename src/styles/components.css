@@ -992,7 +992,10 @@ html:not(.js) .marquee__track {
   color: var(--c-ink-50);
   text-overflow: ellipsis;
 }
+/* (A date field shows it wherever focus is inside it: reached backwards with the keyboard, the browser gives
+   focus to the little calendar button within the field and does not count the field itself as focused.) */
 .input:focus-visible,
+.input[type='date']:focus-within,
 .select:focus-visible,
 .textarea:focus-visible {
   outline: none;
@@ -1333,16 +1336,17 @@ html:not(.js) .marquee__track {
    --room is the height between the column's resting place and the question, --least the room the column asks
    for. Their difference, multiplied by a large number, gives "7rem while there is room, far out of reach when
    there is not" for the resting place, and "the room while there is room, no limit when there is not" for the
-   height. The half pixel settles the case where the two are equal. */
+   height. Where the two are exactly equal the difference is nothing, and the column is held with just the
+   least room. */
 @media (min-width: 62em) and (max-width: 79.99em), (min-width: 62em) and (max-height: 30em) {
   html:has(.fm-consent) .article-layout > .article-meta {
     --room: calc(100vh - 8.5rem - var(--fm-consent-h, 15rem) - 1.25rem);
     --least: 21rem;
-    top: min(7rem, calc((var(--room) - var(--least) + 0.5px) * 99999));
+    top: min(7rem, calc(7rem + (var(--room) - var(--least)) * 99999));
   }
   html:has(.fm-consent) .article-layout > .article-meta:has(a, button) {
     --least: 10rem;
-    max-height: max(var(--room), calc((var(--least) - var(--room) - 0.5px) * 99999));
+    max-height: max(var(--room), calc((var(--least) - var(--room)) * 99999));
     overflow-y: auto;
     scrollbar-width: thin;
     scroll-padding-block: 0.5rem;
@@ -1761,9 +1765,13 @@ html:has(.fm-consent) .back-to-top {
   border-color: var(--c-line);
   translate: 0 -0.25rem;
 }
+/* A tile's link covers its 1px border as well, so a click on the very edge is not lost. */
+.tile.card-link .stretched::after {
+  inset: -1px;
+}
 /* Lifted, the tile's link reaches down past where the tile's bottom edge was, so a pointer resting on that edge
-   stays on the tile and a click there still follows the link. Nothing is added while the tile is at rest, so a
-   pointer just below it never starts the lift. */
+   stays on the tile and a click there still follows the link. Nothing beyond the tile's own edge is added while
+   it is at rest, so a pointer just below it never starts the lift. */
 .tile.card-link:hover .stretched::after {
   bottom: -0.375rem;
 }
