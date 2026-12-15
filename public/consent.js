@@ -119,10 +119,14 @@
   /* Focus that follows a key press is keyboard focus whatever the browser makes of it (a date field reached
      backwards is not counted as such by every browser); focus that follows a press of the pointer is not. */
   var keyed = false;
-  document.addEventListener("keydown", function () { keyed = true; }, true);
+  /* A modifier on its own moves no focus (it may be the start of Alt+Tab or Cmd+Tab). */
+  var modifier = /^(Alt|AltGraph|Control|Meta|Shift|OS|Fn|FnLock|Hyper|Super|Symbol|SymbolLock|CapsLock|NumLock|ScrollLock)$/;
+  document.addEventListener("keydown", function (e) { if (!modifier.test(e.key)) keyed = true; }, true);
   ["pointerdown", "mousedown", "touchstart"].forEach(function (type) {
     document.addEventListener(type, function () { keyed = false; }, { capture: true, passive: true });
   });
+  /* Focus handed back as the window comes to the front again is not a new move, whatever keys came before. */
+  window.addEventListener("blur", function (e) { if (e.target === window) keyed = false; });
   function uncover() {
     if (!box) return;
     var a = document.activeElement;
